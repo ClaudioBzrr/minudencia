@@ -20,9 +20,13 @@ export function RouteTransition({
       return;
     }
 
-    const update = () => {
+    const update = (sync = false) => {
       renderedPath.current = location.pathname;
-      flushSync(() => setRenderLocation(location));
+      if (sync) {
+        flushSync(() => setRenderLocation(location));
+      } else {
+        setRenderLocation(location);
+      }
       window.scrollTo(0, 0);
     };
 
@@ -36,7 +40,7 @@ export function RouteTransition({
 
     activeTransition.current?.skipTransition();
     try {
-      const transition = document.startViewTransition(update);
+      const transition = document.startViewTransition(() => update(true));
       activeTransition.current = transition;
       void transition.finished
         .catch(() => {
