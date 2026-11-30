@@ -9,7 +9,7 @@
 
 ## A demo
 
-- **Investidor:** [http://localhost:5173](http://localhost:5173) → *Entrar como investidor* (Marina)
+- **Investidor:** [http://localhost:5173](http://localhost:5173) → *Ver o extrato da Marina*
 - **Assessor:** *Sou assessor* (Ana, Aurora) ou *Bruno* (Meridiano)
 - **Gestor:** *Sou gestor* (Carla, as duas agências)
 - **Sem login, sem instalação, sem cadastro.** Todos os dados são fictícios e o ambiente é read-only.

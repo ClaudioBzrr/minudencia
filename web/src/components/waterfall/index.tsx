@@ -42,7 +42,7 @@ export function Waterfall({ summary }: { summary: Summary }) {
               <div className={`wf-value ${positive ? "positive" : "negative"}`}>{signed(value)}</div>
             </div>
             <Link className="wf-link" to={`/app/extrato/${summary.month}?kind=${row.kind}`}>
-              ver linhas de {row.label.toLowerCase()} no extrato
+              Ver linhas de {row.label.toLowerCase()}
             </Link>
           </div>
         );

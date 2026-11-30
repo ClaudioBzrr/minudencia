@@ -61,10 +61,10 @@ export function InvestorDashboardPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Baixar PDF
+                  Baixar extrato
                 </a>
                 <Link className="button button--small" to={`/app/extrato/${data.month}`}>
-                  Ver extrato completo
+                  Abrir extrato
                 </Link>
               </>
             )}
@@ -101,9 +101,8 @@ export function InvestorDashboardPage() {
                   <span className={`pill ${tone(summary.resultBrl) === "negative" ? "pill--coral" : "pill--green"}`}>
                     Resultado {signed(summary.resultBrl)}
                   </span>
-                  <span className="pill">Retorno {pct(summary.returnPct)}</span>
+                  <span className="pill">Retorno no mês {pct(summary.returnPct)}</span>
                   <span className="pill">Taxas {brl(summary.feesBrl)}</span>
-                  <span className="pill pill--gold">checksum {summary.checksum.slice(0, 8)}</span>
                 </div>
               </div>
 
@@ -147,7 +146,6 @@ export function InvestorDashboardPage() {
                 <section className="card">
                   <div className="table-title">
                     <div>
-                      <span className="eyebrow">Atribuição</span>
                       <h2>De onde veio o resultado</h2>
                     </div>
                     <span className="small muted">fundo · dólar · taxas · combinado</span>
@@ -162,7 +160,6 @@ export function InvestorDashboardPage() {
                 <section className="card">
                   <div className="table-title">
                     <div>
-                      <span className="eyebrow">Histórico</span>
                       <h2>12 meses de patrimônio</h2>
                     </div>
                     <span className="small muted">clique em um ponto ou use a tabela</span>
@@ -173,14 +170,14 @@ export function InvestorDashboardPage() {
                 <section className="card">
                   <div className="table-title">
                     <div>
-                      <span className="eyebrow">Rastreabilidade</span>
                       <h2>Extrato do mês</h2>
                     </div>
                     <Link className="button button--ghost button--small" to={`/app/extrato/${data.month}`}>
-                      Abrir todas as linhas
+                      Abrir extrato
                     </Link>
                   </div>
                   <StatementTable lines={statement.data?.lines.slice(0, 6) ?? []} />
+                  <p className="table-hint">Deslize a tabela para ver câmbio e cotas.</p>
                   <p className="small muted" style={{ marginTop: 10 }}>
                     {statement.data
                       ? `Prévia das 6 primeiras linhas de ${statement.data.lines.length}. Cada linha é citável pelo assistente.`

@@ -180,12 +180,12 @@ export function AssistantPanel({
           autoComplete="off"
         />
         <button type="submit" disabled={loading || input.trim().length < 2}>
-          Enviar
+          Perguntar
         </button>
       </form>
       <div className="assistant-foot">
         O assistente não dá recomendação, não prevê mercado e se recusa a responder quando os dados não bastam.
-        {month ? ` Contexto: ${monthLabel(month)}.` : ""}
+        {month ? ` Mês em análise: ${monthLabel(month)}.` : ""}
       </div>
     </section>
   );

@@ -12,18 +12,30 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
   const { profile } = useDemo();
   const [month, setMonth] = useState("2026-09");
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<"all" | "negative" | "fee">("all");
   const { data, error, loading } = useApi(() => demoApi.advisorOverview(month), [month]);
-
-  const filtered = useMemo(() => {
-    if (!data) return [];
-    const term = search.trim().toLowerCase();
-    if (!term) return data.clients;
-    return data.clients.filter((client) => client.investorName.toLowerCase().includes(term));
-  }, [data, search]);
 
   const averageFees = data && data.clients.length > 0
     ? data.clients.reduce((acc, client) => acc + Number(client.feesBrl), 0) / data.clients.length
     : 0;
+  const isFeeOutlier = (feeBrl: string) => averageFees > 0 && Number(feeBrl) > averageFees * 1.8;
+
+  const filtered = useMemo(() => {
+    if (!data) return [];
+    const term = search.trim().toLowerCase();
+    return data.clients.filter((client) => {
+      const matchesTerm = !term || client.investorName.toLowerCase().includes(term);
+      const matchesFilter =
+        filter === "all" ||
+        (filter === "negative" && Number(client.resultBrl) < 0) ||
+        (filter === "fee" && isFeeOutlier(client.feesBrl));
+      return matchesTerm && matchesFilter;
+    });
+  }, [data, search, filter, averageFees]);
+
+  const negativeClients = data ? data.clients.filter((client) => Number(client.resultBrl) < 0) : [];
+  const feeOutliers = data ? data.clients.filter((client) => isFeeOutlier(client.feesBrl)) : [];
+  const priorityClient = [...negativeClients].sort((a, b) => Number(a.resultBrl) - Number(b.resultBrl))[0];
 
   const title = mode === "manager" ? "Visão do gestor" : `Carteira da ${profile?.displayName.split(" ")[0] ?? "assessora"}`;
   const subtitle = mode === "manager"
@@ -56,7 +68,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                 ))}
               </select>
             </label>
-            <span className="pill pill--green">RBAC ativo</span>
+            <span className="pill pill--green">Escopo por perfil</span>
           </div>
         </div>
 
@@ -82,7 +94,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                 <div className="d">fundo + dólar − taxas</div>
               </div>
               <div className="big-stat">
-                <div className="k">Captação / resgates</div>
+                <div className="k">Captação e resgates</div>
                 <div className="v">{brl(data.totals.contributionsBrl)}</div>
                 <div className="d">resgates {brl(data.totals.redemptionsBrl)}</div>
               </div>
@@ -93,21 +105,58 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
               </div>
             </section>
 
+            <div className="advisor-priority">
+              <strong>Prioridades do mês.</strong>
+              <span>
+                {negativeClients.length} clientes com mês negativo e {feeOutliers.length} com taxa fora do padrão.
+              </span>
+              {priorityClient && (
+                <span>
+                  Comece por <strong>{priorityClient.investorName}</strong> ({signed(priorityClient.resultBrl)}).
+                </span>
+              )}
+            </div>
+
             <div className="layout-main-aside">
               <div className="stack-lg">
                 <section className="card">
                   <div className="table-title">
                     <div>
-                      <span className="eyebrow">Carteira</span>
                       <h2>Clientes</h2>
                     </div>
                     <div className="filters">
+                      <div className="filter-group" role="group" aria-label="Filtrar clientes">
+                        <button
+                          type="button"
+                          className={`filter-chip ${filter === "all" ? "is-active" : ""}`}
+                          aria-pressed={filter === "all"}
+                          onClick={() => setFilter("all")}
+                        >
+                          Todos
+                        </button>
+                        <button
+                          type="button"
+                          className={`filter-chip ${filter === "negative" ? "is-active" : ""}`}
+                          aria-pressed={filter === "negative"}
+                          onClick={() => setFilter("negative")}
+                        >
+                          Mês negativo
+                        </button>
+                        <button
+                          type="button"
+                          className={`filter-chip ${filter === "fee" ? "is-active" : ""}`}
+                          aria-pressed={filter === "fee"}
+                          onClick={() => setFilter("fee")}
+                        >
+                          Taxa alta
+                        </button>
+                      </div>
                       <label className="sr-only" htmlFor="client-search">Buscar cliente</label>
                       <input
                         id="client-search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Buscar cliente…"
+                        placeholder="Buscar cliente"
                       />
                     </div>
                   </div>
@@ -122,13 +171,13 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                           <th scope="col" className="num">Patrimônio</th>
                           <th scope="col" className="num">Resultado</th>
                           <th scope="col" className="num">Taxas</th>
-                          <th scope="col">Sinais</th>
+                          <th scope="col">Atenção</th>
                         </tr>
                       </thead>
                       <tbody>
                         {filtered.map((client) => {
                           const negative = Number(client.resultBrl) < 0;
-                          const feeOutlier = Number(client.feesBrl) > averageFees * 1.8 && Number(client.feesBrl) > 0;
+                          const feeOutlier = isFeeOutlier(client.feesBrl);
                           return (
                             <tr key={client.investorId}>
                               <td>
@@ -146,7 +195,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                                 <div className="row" style={{ gap: 5 }}>
                                   {negative && <span className="flag flag--negative">mês negativo</span>}
                                   {feeOutlier && <span className="flag flag--warn">taxa alta</span>}
-                                  {!negative && !feeOutlier && <span className="flag flag--ok">ok</span>}
+                                  {!negative && !feeOutlier && <span className="flag flag--ok">sem alerta</span>}
                                   {!client.reconciled && <span className="flag flag--negative">divergência</span>}
                                 </div>
                               </td>
@@ -156,7 +205,8 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                       </tbody>
                     </table>
                   </div>
-                  {filtered.length === 0 && <div className="empty">Nenhum cliente encontrado para “{search}”.</div>}
+                  <p className="table-hint">Deslize a tabela para ver resultado, taxas e alertas.</p>
+                  {filtered.length === 0 && <div className="empty">Nenhum cliente encontrado com esses filtros.</div>}
                   <p className="small muted" style={{ marginTop: 10 }}>
                     {mode === "manager"
                       ? "O gestor vê as duas agências. O mesmo endpoint, quando chamado por um assessor, devolve apenas os clientes dele."
@@ -166,7 +216,6 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
 
                 <div className="grid-2">
                   <section className="card">
-                    <span className="eyebrow">Ranking</span>
                     <h2 style={{ fontSize: "1.3rem", marginTop: 6 }}>Agências por captação</h2>
                     <div className="ranking" style={{ marginTop: 14 }}>
                       {data.agencyRanking.map((row, index) => (
@@ -186,7 +235,6 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                   </section>
 
                   <section className="card">
-                    <span className="eyebrow">Ranking</span>
                     <h2 style={{ fontSize: "1.3rem", marginTop: 6 }}>Assessores por captação</h2>
                     <div className="ranking" style={{ marginTop: 14 }}>
                       {data.advisorRanking.map((row, index) => (

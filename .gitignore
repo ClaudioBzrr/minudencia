@@ -11,3 +11,7 @@ server/src/generated/
 web/dist/
 
 web/smoke-*.png
+
+.taste-skill/
+web/.taste-skill/
+web/viewport-*.png

@@ -72,7 +72,7 @@ export function StatementPage() {
               target="_blank"
               rel="noreferrer"
             >
-              Baixar PDF
+              Baixar extrato
             </a>
           </div>
         </div>
@@ -152,16 +152,15 @@ export function StatementPage() {
                 <section className="card">
                   <div className="table-title">
                     <div>
-                      <span className="eyebrow">Documento fictício</span>
                       <h2>Linhas do extrato</h2>
                     </div>
                     <span className="pill">{data.lines.length} linhas</span>
                   </div>
                   <StatementTable lines={data.lines} highlightKind={highlightKind} activeLine={activeLine} />
+                  <p className="table-hint">Deslize a tabela para ver câmbio e cotas.</p>
                 </section>
 
                 <section className="card">
-                  <span className="eyebrow">Memória de cálculo</span>
                   <h2 style={{ fontSize: "1.35rem", marginTop: 6 }}>Por que cada número é o que é</h2>
                   <div className="grid-2" style={{ marginTop: 14 }}>
                     <div className="formula">
@@ -183,21 +182,19 @@ export function StatementPage() {
                   </div>
                   <p className="small muted" style={{ marginTop: 12 }}>
                     A conferência é feita no servidor e no CI. Este mês está {data.summary.reconciled ? "reconciliado" : "com divergência"}:
-                    checksum {data.summary.checksum.slice(0, 16)}…
+                    código de verificação {data.summary.checksum.slice(0, 16)}…
                   </p>
                 </section>
               </div>
 
               <aside className="aside-sticky">
                 <section className="card">
-                  <span className="eyebrow">Resumo do mês</span>
                   <h2 style={{ fontSize: "1.3rem", marginTop: 6 }}>De onde veio</h2>
                   <div style={{ marginTop: 16 }}>
                     <Waterfall summary={data.summary} />
                   </div>
                 </section>
                 <section className="card" style={{ marginTop: 18 }}>
-                  <span className="eyebrow">Fechamento</span>
                   <div className="stack" style={{ marginTop: 10 }}>
                     <div className="row-between">
                       <span className="small muted">Abertura</span>

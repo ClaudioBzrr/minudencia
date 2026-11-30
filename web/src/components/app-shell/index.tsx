@@ -24,6 +24,7 @@ export function AppShell({ active, children }: { active: Active; children: React
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main">Ir para o conteúdo</a>
       <header className="topbar">
         <div className="topbar-inner">
           <Link to={homeForRole(profile.role)} className="brand" aria-label="Extrato que se explica — início">
@@ -76,7 +77,7 @@ export function AppShell({ active, children }: { active: Active; children: React
         </div>
       </header>
 
-      <main className="app-main">{children}</main>
+      <main className="app-main" id="main" tabIndex={-1}>{children}</main>
 
       <footer className="app-footer">
         <div className="container">

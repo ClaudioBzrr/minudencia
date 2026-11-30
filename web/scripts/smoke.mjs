@@ -22,11 +22,11 @@ const shot = async (name) => {
 
 try {
   await page.goto(baseURL, { waitUntil: "networkidle" });
-  await page.getByRole("heading", { name: /Seu extrato está certo/ }).waitFor();
+  await page.getByRole("heading", { name: /Extrato de investimento/ }).waitFor();
   console.log("landing ok");
   await shot("landing");
 
-  await page.getByRole("button", { name: "Entrar como investidor", exact: true }).click();
+  await page.getByRole("button", { name: "Ver o extrato da Marina", exact: true }).click();
   await page.waitForURL("**/app", { timeout: 15000 });
   await page.getByRole("heading", { name: /Olá, Marina/ }).waitFor();
   await page.getByRole("heading", { name: "De onde veio o resultado" }).waitFor();
@@ -57,7 +57,7 @@ try {
   await page.getByLabel("Trocar perfil da demonstração").selectOption("ana");
   await page.waitForURL("**/assessor", { timeout: 15000 });
   await page.getByRole("heading", { name: /Carteira da Ana/ }).waitFor();
-  await page.getByText("RBAC ativo").waitFor();
+  await page.getByText("Escopo por perfil").waitFor();
   await page.getByText("Patrimônio consolidado", { exact: true }).waitFor();
   await page.getByText("Marina Costa", { exact: true }).first().waitFor();
   console.log("advisor ok");

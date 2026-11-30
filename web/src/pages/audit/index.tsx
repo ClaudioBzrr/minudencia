@@ -58,7 +58,6 @@ export function AuditPage() {
             </section>
 
             <section className="card">
-              <span className="eyebrow">A equação</span>
               <h2 style={{ fontSize: "1.35rem", marginTop: 6 }}>A soma das partes tem que fechar</h2>
               <div className="formula-grid" style={{ marginTop: 14 }}>
                 <div className="formula">
@@ -91,10 +90,9 @@ export function AuditPage() {
             <section className="card">
               <div className="table-title">
                 <div>
-                  <span className="eyebrow">Relatório</span>
                   <h2>Por carteira</h2>
                 </div>
-                <span className="small muted">checksum do último mês</span>
+                <span className="small muted">código de verificação do último mês</span>
               </div>
               <div className="table-wrap">
                 <table className="data">
@@ -107,7 +105,7 @@ export function AuditPage() {
                       <th scope="col" className="num">Meses</th>
                       <th scope="col" className="num">Fecham</th>
                       <th scope="col">Status</th>
-                      <th scope="col">Checksum</th>
+                      <th scope="col">Verificação</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -134,12 +132,11 @@ export function AuditPage() {
             </section>
 
             <section className="card">
-              <span className="eyebrow">Como reproduzir</span>
-              <h2 style={{ fontSize: "1.3rem", marginTop: 6 }}>O mesmo input gera o mesmo checksum</h2>
+              <h2 style={{ fontSize: "1.3rem", marginTop: 6 }}>O mesmo input gera o mesmo código de verificação</h2>
               <p className="small muted" style={{ marginTop: 8, maxWidth: 780 }}>
                 O seed é determinístico: uma série diária fictícia de NAV e USD/BRL, três perfis detalhados e nove
-                clientes de carteira. O motor é uma função pura, testada com Jest; o CI roda os testes e falha se a
-                identidade contábil de qualquer mês não fechar. O PDF e a tela usam as mesmas linhas citáveis.
+                clientes de carteira. O motor é uma função pura, testada com Jest; o CI falha se a identidade
+                contábil de qualquer mês não fechar. O PDF e a tela usam as mesmas linhas citáveis.
               </p>
               <div className="grid-3" style={{ marginTop: 14 }}>
                 <div className="formula">
