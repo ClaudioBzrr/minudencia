@@ -1,4 +1,4 @@
-# AGENTS.md — CotaClara
+# AGENTS.md — Minudência
 
 Guia de desenvolvimento deste repositório. Leia antes de alterar código.
 

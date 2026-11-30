@@ -65,9 +65,9 @@ export function LandingPage() {
         <a className="skip-link" href="#top">Ir para o conteúdo</a>
         <div className="container landing-nav__inner">
           <Link to="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">C</span>
+            <span className="brand-mark" aria-hidden="true">M</span>
             <span>
-              <span className="brand-name">CotaClara</span>
+              <span className="brand-name">Minudência</span>
               <span className="brand-sub">Hacklab Glina 2026 · Desafio 3</span>
             </span>
           </Link>
@@ -440,7 +440,7 @@ export function LandingPage() {
       <footer className="landing-footer">
         <div className="container landing-footer__inner">
           <div>
-            <strong>CotaClara</strong>
+            <strong>Minudência</strong>
             <span>O extrato que se explica · Hacklab Glina 2026</span>
           </div>
           <div className="landing-footer__meta">

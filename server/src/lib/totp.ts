@@ -58,7 +58,7 @@ export function verifyTotp(secret: string, token: string, window = 1): boolean {
   return false;
 }
 
-export function otpauthUrl(secret: string, email: string, issuer = "CotaClara"): string {
+export function otpauthUrl(secret: string, email: string, issuer = "Minudência"): string {
   return `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(email)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&digits=6&period=30`;
 }
 

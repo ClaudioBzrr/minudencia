@@ -1,11 +1,11 @@
-# CotaClara
+# Minudência
 
 **O extrato que se explica.**
 
 **Hacklab Glina 2026 · Desafio 3 — Extrato que qualquer um entende.**
 
 > O extrato está matematicamente correto. E ainda assim o investidor não sabe se ganhou ou perdeu.
-> CotaClara responde às três perguntas que importam — **quanto tenho, o que mudou e por quê** — em 30 segundos, com cada número ligado à linha do extrato que o originou.
+> Minudência responde às três perguntas que importam — **quanto tenho, o que mudou e por quê** — em 30 segundos, com cada número ligado à linha do extrato que o originou.
 
 ![Landing](docs/screenshots/landing.png)
 
@@ -148,6 +148,9 @@ cd web && node scripts/smoke.mjs
 
 # acessibilidade: axe-core em landing, investidor, extrato, auditoria, assessor e gestor
 cd web && node scripts/a11y.mjs
+
+# regerar as capturas de docs/screenshots e a imagem de compartilhamento
+cd web && node scripts/capture-docs.mjs
 ```
 
 O smoke cobre: landing → investidor → pergunta negativa → citação → extrato → auditoria → troca para assessor → troca para gestor. O script mobile verifica overflow horizontal em 390 px. O `a11y.mjs` exige zero violações sérias/críticas no axe, testa o skip link, o foco visível, `prefers-reduced-motion` e o overflow mobile.

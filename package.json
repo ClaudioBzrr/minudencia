@@ -1,9 +1,9 @@
 {
-  "name": "cotaclara",
+  "name": "minudencia",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "CotaClara — o extrato que se explica. Explicador de extrato de investimento com atribuição de fundo, câmbio e taxas.",
+  "description": "Minudência — o extrato que se explica. Explicador de extrato de investimento com atribuição de fundo, câmbio e taxas.",
   "workspaces": [
     "server",
     "web"
