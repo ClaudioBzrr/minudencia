@@ -39,9 +39,14 @@ export function AppShell({ active, children }: { active: Active; children: React
       <header className="topbar">
         <div className="topbar-inner">
           <Link to={homeForRole(profile.role)} className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              M
-            </span>
+            <img
+              className="brand-mark"
+              src="/logo-mark.svg"
+              alt=""
+              aria-hidden="true"
+              width="36"
+              height="36"
+            />
             <span>
               <span className="brand-name">Minudência</span>
               <span className="brand-sub">Hacklab Glina 2026</span>

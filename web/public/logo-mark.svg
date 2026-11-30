@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Minudência</title>
+  <desc id="desc">Um extrato sendo examinado por uma lupa.</desc>
+  <rect width="64" height="64" rx="16" fill="#0d5c4a"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fffefb" stroke-opacity=".12"/>
+  <path d="M17 11h22l10 10v29a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4Z" fill="#fffefb"/>
+  <path d="M39 11v10h10" fill="#e5f1eb"/>
+  <path d="M21 28h16M21 35h11" fill="none" stroke="#0d5c4a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="42" cy="42" r="9.5" fill="#fffefb" stroke="#d95f45" stroke-width="4"/>
+  <path d="M37.5 42h9" fill="none" stroke="#0d5c4a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="m49 49 7 7" fill="none" stroke="#d95f45" stroke-width="5" stroke-linecap="round"/>
+</svg>

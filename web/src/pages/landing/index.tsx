@@ -110,7 +110,14 @@ export function LandingPage() {
         </a>
         <div className="container landing-nav__inner">
           <Link to="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">M</span>
+            <img
+              className="brand-mark"
+              src="/logo-mark.svg"
+              alt=""
+              aria-hidden="true"
+              width="36"
+              height="36"
+            />
             <span>
               <span className="brand-name">Minudência</span>
               <span className="brand-sub">
