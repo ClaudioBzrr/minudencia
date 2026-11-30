@@ -7,7 +7,7 @@
 > The statement is mathematically correct. And yet the investor does not know whether they gained or lost.
 > Minudência answers the three questions that matter — **how much I have, what changed and why** — in 30 seconds, with every number tied to the statement line that produced it.
 
-![Landing](docs/screenshots/landing.png)
+![Landing](docs/screenshots/landing-en.png)
 
 **English** · [Português](README.md)
 
@@ -45,8 +45,8 @@
 | **PDF** | One-page explained statement, generated from the same citable lines as the screen. |
 | **Bilingual** | Portuguese and English across the UI, assistant, PDF and audit formulas. |
 
-![Investor dashboard](docs/screenshots/investor.png)
-![Advisor portfolio](docs/screenshots/advisor.png)
+![Investor dashboard](docs/screenshots/investor-en.png)
+![Advisor portfolio](docs/screenshots/advisor-en.png)
 
 ## Architecture
 

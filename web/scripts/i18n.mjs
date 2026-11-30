@@ -32,6 +32,10 @@ try {
   await page.getByRole("heading", { name: "Where the result came from" }).waitFor();
   const narrative = await page.locator(".narrative").first().innerText();
   assert.match(narrative, /Your result in/);
+  const patrimony = await page.locator(".patrimony").first().innerText();
+  assert.match(patrimony, /^R\$\d{1,3}(,\d{3})*\.\d{2}$/);
+  const usdLine = await page.locator(".patrimony-usd").first().innerText();
+  assert.match(usdLine, /^US\$ \d{1,3}(,\d{3})*\.\d{2}/);
   console.log("investor EN ok");
 
   await page.getByLabel("Your question about the statement").fill("How much did I pay in fees?");

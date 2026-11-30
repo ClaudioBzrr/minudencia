@@ -54,12 +54,10 @@ export function brl(value: string | number): string {
 }
 
 export function usd(value: string | number): string {
-  return new Intl.NumberFormat(tag(), {
-    style: "currency",
-    currency: "USD",
+  return `US$ ${new Intl.NumberFormat(tag(), {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(Number(value));
+  }).format(Number(value))}`;
 }
 
 export function signed(value: string | number): string {
