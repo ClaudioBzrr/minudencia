@@ -1,4 +1,4 @@
-# AGENTS.md — Extrato que se explica
+# AGENTS.md — CotaClara
 
 Guia de desenvolvimento deste repositório. Leia antes de alterar código.
 

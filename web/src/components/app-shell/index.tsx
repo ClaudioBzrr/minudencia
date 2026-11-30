@@ -29,10 +29,10 @@ export function AppShell({ active, children }: { active: Active; children: React
         <div className="topbar-inner">
           <Link to={homeForRole(profile.role)} className="brand">
             <span className="brand-mark" aria-hidden="true">
-              E
+              C
             </span>
             <span>
-              <span className="brand-name">Extrato que se explica</span>
+              <span className="brand-name">CotaClara</span>
               <span className="brand-sub">Hacklab Glina 2026</span>
             </span>
           </Link>
@@ -81,7 +81,7 @@ export function AppShell({ active, children }: { active: Active; children: React
 
       <footer className="app-footer">
         <div className="container">
-          <span>Protótipo independente · dados 100% fictícios · não é recomendação de investimento.</span>
+          <span>CotaClara · protótipo independente · dados 100% fictícios · não é recomendação de investimento.</span>
           <span>Hacklab Glina 2026 · Desafio 3</span>
         </div>
       </footer>

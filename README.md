@@ -1,9 +1,11 @@
-# Extrato que se explica
+# CotaClara
 
-**Hacklab Glina 2026 · Desafio 3 — Extrato que qualquer um entende**
+**O extrato que se explica.**
+
+**Hacklab Glina 2026 · Desafio 3 — Extrato que qualquer um entende.**
 
 > O extrato está matematicamente correto. E ainda assim o investidor não sabe se ganhou ou perdeu.
-> O **Extrato que se explica** responde às três perguntas que importam — **quanto tenho, o que mudou e por quê** — em 30 segundos, com cada número ligado à linha do extrato que o originou.
+> CotaClara responde às três perguntas que importam — **quanto tenho, o que mudou e por quê** — em 30 segundos, com cada número ligado à linha do extrato que o originou.
 
 ![Landing](docs/screenshots/landing.png)
 

@@ -1,9 +1,9 @@
 {
-  "name": "extrato-que-se-explica",
+  "name": "cotaclara",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Explicador de extrato de investimento com atribuição de fundo, câmbio e taxas — Hacklab Glina 2026.",
+  "description": "CotaClara — o extrato que se explica. Explicador de extrato de investimento com atribuição de fundo, câmbio e taxas.",
   "workspaces": [
     "server",
     "web"
