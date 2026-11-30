@@ -1,4 +1,20 @@
-const MONTHS = [
+export type FormatLocale = "pt" | "en";
+
+let currentLocale: FormatLocale = "pt";
+
+export function setFormatLocale(locale: FormatLocale): void {
+  currentLocale = locale;
+}
+
+export function getFormatLocale(): FormatLocale {
+  return currentLocale;
+}
+
+function tag(): string {
+  return currentLocale === "en" ? "en-US" : "pt-BR";
+}
+
+const MONTHS_PT = [
   "janeiro",
   "fevereiro",
   "março",
@@ -13,8 +29,23 @@ const MONTHS = [
   "dezembro",
 ];
 
+const MONTHS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 export function brl(value: string | number): string {
-  return new Intl.NumberFormat("pt-BR", {
+  return new Intl.NumberFormat(tag(), {
     style: "currency",
     currency: "BRL",
     minimumFractionDigits: 2,
@@ -23,7 +54,7 @@ export function brl(value: string | number): string {
 }
 
 export function usd(value: string | number): string {
-  return new Intl.NumberFormat("pt-BR", {
+  return new Intl.NumberFormat(tag(), {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 2,
@@ -44,22 +75,29 @@ export function signedUsd(value: string | number): string {
 }
 
 export function pct(value: string | number): string {
-  return `${Number(value).toFixed(1).replace(".", ",")}%`;
+  return `${new Intl.NumberFormat(tag(), {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(Number(value))}%`;
 }
 
 export function monthLabel(month: string): string {
   const [year, monthNumber] = month.split("-");
-  return `${MONTHS[Number(monthNumber) - 1] ?? month} de ${year}`;
+  const index = Number(monthNumber) - 1;
+  const name = (currentLocale === "en" ? MONTHS_EN : MONTHS_PT)[index] ?? month;
+  return currentLocale === "en" ? `${name} ${year}` : `${name} de ${year}`;
 }
 
 export function monthShort(month: string): string {
   const [year, monthNumber] = month.split("-");
-  return `${(MONTHS[Number(monthNumber) - 1] ?? month).slice(0, 3)}/${year.slice(2)}`;
+  const names = currentLocale === "en" ? MONTHS_EN : MONTHS_PT;
+  const name = (names[Number(monthNumber) - 1] ?? month).slice(0, 3);
+  return `${name}/${year.slice(2)}`;
 }
 
 export function isoDate(value: string): string {
   const [year, month, day] = value.split("-");
-  return `${day}/${month}/${year}`;
+  return currentLocale === "en" ? `${month}/${day}/${year}` : `${day}/${month}/${year}`;
 }
 
 export function tone(value: string | number): "positive" | "negative" | "neutral" {

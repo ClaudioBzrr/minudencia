@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useI18n } from "@/i18n";
 import { demoApi } from "@/services/demo-api";
 import type { AssistantCitation, AssistantResponse } from "@/types/demo";
 import { brl, monthLabel } from "@/utils/format";
@@ -11,19 +12,35 @@ type Message = {
   refused?: boolean;
 };
 
-const SUGGESTIONS: Record<"investor" | "advisor", string[]> = {
-  investor: [
-    "Quanto rendi este ano?",
-    "Quanto paguei de taxa?",
-    "Por que setembro foi negativo?",
-    "Quanto veio do dólar?",
-  ],
-  advisor: [
-    "Quais clientes tiveram mês negativo em setembro?",
-    "Qual agência captou mais em setembro?",
-    "Quanto pagamos de taxa?",
-    "Qual o patrimônio consolidado?",
-  ],
+const SUGGESTIONS: Record<"investor" | "advisor", { pt: string[]; en: string[] }> = {
+  investor: {
+    pt: [
+      "Quanto rendi este ano?",
+      "Quanto paguei de taxa?",
+      "Por que setembro foi negativo?",
+      "Quanto veio do dólar?",
+    ],
+    en: [
+      "How much did I earn this year?",
+      "How much did I pay in fees?",
+      "Why was September negative?",
+      "How much came from the dollar?",
+    ],
+  },
+  advisor: {
+    pt: [
+      "Quais clientes tiveram mês negativo em setembro?",
+      "Qual agência captou mais em setembro?",
+      "Quanto pagamos de taxa?",
+      "Qual o patrimônio consolidado?",
+    ],
+    en: [
+      "Which clients had a negative month in September?",
+      "Which agency raised the most in September?",
+      "How much did we pay in fees?",
+      "What is the consolidated portfolio?",
+    ],
+  },
 };
 
 export function AssistantPanel({
@@ -34,6 +51,7 @@ export function AssistantPanel({
   month: string;
 }) {
   const navigate = useNavigate();
+  const { locale, pick } = useI18n();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -45,11 +63,17 @@ export function AssistantPanel({
         role: "assistant",
         text:
           mode === "investor"
-            ? "Olá. Eu leio o seu extrato e respondo com a linha de origem de cada número. Pergunte sobre taxas, dólar, resultado ou um mês específico."
-            : "Olá. Eu consulto a carteira da sua área e cito o cliente e o mês de cada número. Pergunte sobre clientes negativos, taxas ou ranking de agências.",
+            ? pick(
+                "Olá. Eu leio o seu extrato e respondo com a linha de origem de cada número. Pergunte sobre taxas, dólar, resultado ou um mês específico.",
+                "Hi. I read your statement and answer with the source line for every number. Ask about fees, the dollar, the result or a specific month.",
+              )
+            : pick(
+                "Olá. Eu consulto a carteira da sua área e cito o cliente e o mês de cada número. Pergunte sobre clientes negativos, taxas ou ranking de agências.",
+                "Hi. I query your area's portfolio and cite the client and month behind every number. Ask about negative clients, fees or the agency ranking.",
+              ),
       },
     ]);
-  }, [mode, month]);
+  }, [mode, month, locale, pick]);
 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
@@ -62,7 +86,7 @@ export function AssistantPanel({
     setMessages((current) => [...current, { role: "user", text: clean }]);
     setLoading(true);
     try {
-      const response: AssistantResponse = await demoApi.ask(clean, month);
+      const response: AssistantResponse = await demoApi.ask(clean, month, locale);
       setMessages((current) => [
         ...current,
         {
@@ -77,7 +101,10 @@ export function AssistantPanel({
         ...current,
         {
           role: "assistant",
-          text: error instanceof Error ? error.message : "Não consegui responder agora.",
+          text:
+            error instanceof Error
+              ? error.message
+              : pick("Não consegui responder agora.", "I could not answer right now."),
           refused: true,
         },
       ]);
@@ -92,13 +119,18 @@ export function AssistantPanel({
   };
 
   return (
-    <section className="assistant" aria-label="Assistente do extrato">
+    <section className="assistant" aria-label={pick("Assistente do extrato", "Statement assistant")}>
       <div className="assistant-head">
         <div>
-          <h2>Pergunte ao extrato</h2>
-          <div className="tiny">Respostas calculadas no motor · com citação da origem</div>
+          <h2>{pick("Pergunte ao extrato", "Ask the statement")}</h2>
+          <div className="tiny">
+            {pick(
+              "Respostas calculadas no motor · com citação da origem",
+              "Answers calculated by the engine · with source citations",
+            )}
+          </div>
         </div>
-        <span className="pill pill--green">Com fonte</span>
+        <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
       </div>
 
       <div className="assistant-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions">
@@ -142,13 +174,16 @@ export function AssistantPanel({
         ))}
         {loading && (
           <div className="msg msg--assistant">
-            <p className="muted">Consultando o extrato…</p>
+            <p className="muted">{pick("Consultando o extrato…", "Querying the statement…")}</p>
           </div>
         )}
       </div>
 
-      <div className="assistant-suggestions" aria-label="Perguntas sugeridas">
-        {SUGGESTIONS[mode].map((suggestion) => (
+      <div
+        className="assistant-suggestions"
+        aria-label={pick("Perguntas sugeridas", "Suggested questions")}
+      >
+        {SUGGESTIONS[mode][locale].map((suggestion) => (
           <button
             key={suggestion}
             type="button"
@@ -169,23 +204,26 @@ export function AssistantPanel({
         }}
       >
         <label className="sr-only" htmlFor={`assistant-input-${mode}`}>
-          Sua pergunta sobre o extrato
+          {pick("Sua pergunta sobre o extrato", "Your question about the statement")}
         </label>
         <input
           id={`assistant-input-${mode}`}
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="Ex.: por que novembro foi negativo?"
+          placeholder={pick("Ex.: por que novembro foi negativo?", "E.g.: why was November negative?")}
           maxLength={500}
           autoComplete="off"
         />
         <button type="submit" disabled={loading || input.trim().length < 2}>
-          Perguntar
+          {pick("Perguntar", "Ask")}
         </button>
       </form>
       <div className="assistant-foot">
-        O assistente não dá recomendação, não prevê mercado e se recusa a responder quando os dados não bastam.
-        {month ? ` Mês em análise: ${monthLabel(month)}.` : ""}
+        {pick(
+          "O assistente não dá recomendação, não prevê mercado e se recusa a responder quando os dados não bastam.",
+          "The assistant does not recommend investments, does not forecast the market and refuses to answer when the data is insufficient.",
+        )}
+        {month ? ` ${pick("Mês em análise", "Month under review")}: ${monthLabel(month)}.` : ""}
       </div>
     </section>
   );

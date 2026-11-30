@@ -1,5 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { brl, monthLabel, signedBrl } from "@/domain/attribution/format";
+import { brl, brlEn, monthLabel, monthLabelEn, signedBrl, signedBrlEn } from "@/domain/attribution/format";
+import type { Locale } from "@/i18n/labels";
 import type { StatementResponse } from "@/types/domain/demo";
 
 const A4 = { width: 595.28, height: 841.89 };
@@ -11,12 +12,55 @@ const GREEN = rgb(0.02, 0.42, 0.32);
 const RED = rgb(0.72, 0.17, 0.17);
 const SAND = rgb(0.98, 0.96, 0.92);
 
-function pdfMoney(value: string): string {
-  return brl(value).replace("−", "-");
+const COPY = {
+  pt: {
+    kicker: "EXTRATO QUE SE EXPLICA",
+    title: "Extrato explicado",
+    fictional: "DADOS FICTÍCIOS — DOCUMENTO DE DEMONSTRAÇÃO",
+    equityBrl: "Patrimônio em reais",
+    equityUsd: "Patrimônio em dólar",
+    change: "Variação do mês",
+    result: "Resultado do mês",
+    where: "De onde veio o resultado",
+    fund: "Fundo (variação da cota)",
+    fx: "Dólar (variação do câmbio)",
+    fees: "Taxas",
+    combined: "Efeito combinado",
+    lines: "Linhas do extrato",
+    continuation: "Linhas do extrato (continuação)",
+    line: "Linha",
+    description: "Descrição",
+    amount: "Valor",
+    footer: "Documento fictício. Não é recomendação de investimento.",
+  },
+  en: {
+    kicker: "THE STATEMENT THAT EXPLAINS ITSELF",
+    title: "Explained statement",
+    fictional: "FICTIONAL DATA — DEMONSTRATION DOCUMENT",
+    equityBrl: "Portfolio value in BRL",
+    equityUsd: "Portfolio value in USD",
+    change: "Change in the month",
+    result: "Result for the month",
+    where: "Where the result came from",
+    fund: "Fund (unit value change)",
+    fx: "US dollar (FX change)",
+    fees: "Fees",
+    combined: "Combined effect",
+    lines: "Statement lines",
+    continuation: "Statement lines (continued)",
+    line: "Line",
+    description: "Description",
+    amount: "Amount",
+    footer: "Fictional document. Not investment advice.",
+  },
+} as const;
+
+function pdfMoney(value: string, locale: Locale): string {
+  return (locale === "en" ? brlEn(value) : brl(value)).replace("−", "-");
 }
 
-function pdfSigned(value: string): string {
-  return signedBrl(value).replace("−", "-");
+function pdfSigned(value: string, locale: Locale): string {
+  return (locale === "en" ? signedBrlEn(value) : signedBrl(value)).replace("−", "-");
 }
 
 function wrap(text: string, maxWidth: number, font: { widthOfTextAtSize: (t: string, s: number) => number }, size: number): string[] {
@@ -36,20 +80,21 @@ function wrap(text: string, maxWidth: number, font: { widthOfTextAtSize: (t: str
   return lines;
 }
 
-export async function renderStatementPdf(statement: StatementResponse): Promise<Buffer> {
+export async function renderStatementPdf(statement: StatementResponse, locale: Locale = "pt"): Promise<Buffer> {
   const doc = await PDFDocument.create();
   const page = doc.addPage([A4.width, A4.height]);
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const { summary, profile, portfolio } = statement;
+  const t = COPY[locale];
 
   let y = A4.height - MARGIN;
 
-  page.drawText("EXTRATO QUE SE EXPLICA", { x: MARGIN, y, size: 9, font: bold, color: GREEN });
+  page.drawText(t.kicker, { x: MARGIN, y, size: 9, font: bold, color: GREEN });
   y -= 24;
-  page.drawText("Extrato explicado", { x: MARGIN, y, size: 26, font: bold, color: INK });
+  page.drawText(t.title, { x: MARGIN, y, size: 26, font: bold, color: INK });
   y -= 18;
-  page.drawText(`${profile.displayName} · ${monthLabel(statement.month)}`, {
+  page.drawText(`${profile.displayName} · ${locale === "en" ? monthLabelEn(statement.month) : monthLabel(statement.month)}`, {
     x: MARGIN,
     y,
     size: 11,
@@ -65,7 +110,7 @@ export async function renderStatementPdf(statement: StatementResponse): Promise<
     color: MUTED,
   });
   y -= 20;
-  page.drawText("DADOS FICTÍCIOS — DOCUMENTO DE DEMONSTRAÇÃO", {
+  page.drawText(t.fictional, {
     x: MARGIN,
     y,
     size: 8,
@@ -77,10 +122,10 @@ export async function renderStatementPdf(statement: StatementResponse): Promise<
   y -= 24;
 
   const boxes = [
-    { label: "Patrimônio em reais", value: pdfMoney(summary.closingBrl), tone: INK },
-    { label: "Patrimônio em dólar", value: `US$ ${summary.closingUsd}`, tone: INK },
-    { label: "Variação do mês", value: pdfSigned(summary.changeBrl), tone: Number(summary.changeBrl) >= 0 ? GREEN : RED },
-    { label: "Resultado do mês", value: pdfSigned(summary.resultBrl), tone: Number(summary.resultBrl) >= 0 ? GREEN : RED },
+    { label: t.equityBrl, value: pdfMoney(summary.closingBrl, locale), tone: INK },
+    { label: t.equityUsd, value: `US$ ${summary.closingUsd}`, tone: INK },
+    { label: t.change, value: pdfSigned(summary.changeBrl, locale), tone: Number(summary.changeBrl) >= 0 ? GREEN : RED },
+    { label: t.result, value: pdfSigned(summary.resultBrl, locale), tone: Number(summary.resultBrl) >= 0 ? GREEN : RED },
   ];
   const boxWidth = (A4.width - MARGIN * 2 - 18) / 2;
   for (let index = 0; index < boxes.length; index += 1) {
@@ -100,47 +145,47 @@ export async function renderStatementPdf(statement: StatementResponse): Promise<
   }
   y -= 10;
 
-  page.drawText("De onde veio o resultado", { x: MARGIN, y, size: 12, font: bold, color: INK });
+  page.drawText(t.where, { x: MARGIN, y, size: 12, font: bold, color: INK });
   y -= 18;
   const components = [
-    ["Fundo (variação da cota)", summary.assetEffectBrl],
-    ["Dólar (variação do câmbio)", summary.fxEffectBrl],
-    ["Taxas", `-${summary.feesBrl}`],
-    ["Efeito combinado", summary.interactionBrl],
+    [t.fund, summary.assetEffectBrl],
+    [t.fx, summary.fxEffectBrl],
+    [t.fees, `-${summary.feesBrl}`],
+    [t.combined, summary.interactionBrl],
   ] as const;
   for (const [label, value] of components) {
     page.drawText(label, { x: MARGIN, y, size: 9, font: regular, color: MUTED });
-    page.drawText(pdfSigned(value), { x: A4.width - MARGIN - 90, y, size: 9, font: bold, color: Number(value) >= 0 ? GREEN : RED });
+    page.drawText(pdfSigned(value, locale), { x: A4.width - MARGIN - 90, y, size: 9, font: bold, color: Number(value) >= 0 ? GREEN : RED });
     page.drawLine({ start: { x: MARGIN, y: y - 5 }, end: { x: A4.width - MARGIN, y: y - 5 }, thickness: 0.4, color: LINE });
     y -= 18;
   }
 
   y -= 6;
-  page.drawText("Linhas do extrato", { x: MARGIN, y, size: 12, font: bold, color: INK });
+  page.drawText(t.lines, { x: MARGIN, y, size: 12, font: bold, color: INK });
   y -= 16;
-  page.drawText("Linha", { x: MARGIN, y, size: 7.5, font: bold, color: MUTED });
-  page.drawText("Descrição", { x: MARGIN + 34, y, size: 7.5, font: bold, color: MUTED });
-  page.drawText("Valor", { x: A4.width - MARGIN - 90, y, size: 7.5, font: bold, color: MUTED });
+  page.drawText(t.line, { x: MARGIN, y, size: 7.5, font: bold, color: MUTED });
+  page.drawText(t.description, { x: MARGIN + 34, y, size: 7.5, font: bold, color: MUTED });
+  page.drawText(t.amount, { x: A4.width - MARGIN - 90, y, size: 7.5, font: bold, color: MUTED });
   y -= 12;
 
   for (const line of statement.lines) {
     if (y < 100) {
       const next = doc.addPage([A4.width, A4.height]);
       y = A4.height - MARGIN;
-      next.drawText("Linhas do extrato (continuação)", { x: MARGIN, y, size: 10, font: bold, color: INK });
+      next.drawText(t.continuation, { x: MARGIN, y, size: 10, font: bold, color: INK });
       y -= 18;
     }
     const currentPage = doc.getPages()[doc.getPageCount() - 1];
     currentPage.drawText(String(line.lineNumber), { x: MARGIN, y, size: 7.5, font: regular, color: MUTED });
     const description = line.description.length > 58 ? `${line.description.slice(0, 56)}…` : line.description;
     currentPage.drawText(description, { x: MARGIN + 34, y, size: 7.5, font: regular, color: INK });
-    currentPage.drawText(pdfSigned(line.amountBrl), { x: A4.width - MARGIN - 90, y, size: 7.5, font: regular, color: Number(line.amountBrl) >= 0 ? INK : RED });
+    currentPage.drawText(pdfSigned(line.amountBrl, locale), { x: A4.width - MARGIN - 90, y, size: 7.5, font: regular, color: Number(line.amountBrl) >= 0 ? INK : RED });
     y -= 13;
   }
 
   y = Math.max(60, y);
   page.drawLine({ start: { x: MARGIN, y: 58 }, end: { x: A4.width - MARGIN, y: 58 }, thickness: 0.7, color: LINE });
-  page.drawText("Documento fictício. Não é recomendação de investimento.", {
+  page.drawText(t.footer, {
     x: MARGIN,
     y: 42,
     size: 7.5,

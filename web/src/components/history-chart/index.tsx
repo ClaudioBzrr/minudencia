@@ -1,6 +1,7 @@
 import { useId } from "react";
+import { useI18n } from "@/i18n";
 import type { MonthPoint } from "@/types/demo";
-import { brl, monthShort, signed } from "@/utils/format";
+import { brl, monthShort, pct, signed } from "@/utils/format";
 
 export function HistoryChart({
   months,
@@ -12,6 +13,7 @@ export function HistoryChart({
   onSelect: (month: string) => void;
 }) {
   const gradientId = useId();
+  const { pick } = useI18n();
   const width = 720;
   const height = 220;
   const padX = 24;
@@ -34,7 +36,10 @@ export function HistoryChart({
         className="chart-svg"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label={`Patrimônio em reais ao longo de ${months.length} meses. Mês selecionado: ${selected}.`}
+        aria-label={pick(
+          `Patrimônio em reais ao longo de ${months.length} meses. Mês selecionado: ${selected}.`,
+          `Portfolio value in BRL over ${months.length} months. Selected month: ${selected}.`,
+        )}
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -59,7 +64,7 @@ export function HistoryChart({
                 cy={y(Number(month.closingBrl))}
                 r={isSelected ? 5 : 3.4}
               >
-                <title>{`${monthShort(month.month)}: ${brl(month.closingBrl)} · resultado ${signed(month.resultBrl)}`}</title>
+                <title>{`${monthShort(month.month)}: ${brl(month.closingBrl)} · ${pick("resultado", "result")} ${signed(month.resultBrl)}`}</title>
               </circle>
               {index % 2 === 0 && (
                 <text className="chart-label" x={x(index)} y={height - 14} textAnchor="middle">
@@ -71,17 +76,17 @@ export function HistoryChart({
         })}
       </svg>
       <details className="chart-table small muted">
-        <summary>Ver os 12 meses em tabela</summary>
-        <div className="table-wrap" style={{ marginTop: 10 }} tabIndex={0} role="region" aria-label="Tabela dos 12 meses">
+        <summary>{pick("Ver os 12 meses em tabela", "View the 12 months as a table")}</summary>
+        <div className="table-wrap" style={{ marginTop: 10 }} tabIndex={0} role="region" aria-label={pick("Tabela dos 12 meses", "12-month table")}>
           <table className="data">
-            <caption className="sr-only">Patrimônio e resultado por mês</caption>
+            <caption className="sr-only">{pick("Patrimônio e resultado por mês", "Portfolio value and result by month")}</caption>
             <thead>
               <tr>
-                <th scope="col">Mês</th>
-                <th scope="col" className="num">Patrimônio</th>
-                <th scope="col" className="num">Resultado</th>
-                <th scope="col" className="num">Retorno</th>
-                <th scope="col">Ação</th>
+                <th scope="col">{pick("Mês", "Month")}</th>
+                <th scope="col" className="num">{pick("Patrimônio", "Portfolio value")}</th>
+                <th scope="col" className="num">{pick("Resultado", "Result")}</th>
+                <th scope="col" className="num">{pick("Retorno", "Return")}</th>
+                <th scope="col">{pick("Ação", "Action")}</th>
               </tr>
             </thead>
             <tbody>
@@ -90,10 +95,10 @@ export function HistoryChart({
                   <td>{monthShort(month.month)}</td>
                   <td className="num">{brl(month.closingBrl)}</td>
                   <td className={`num ${Number(month.resultBrl) >= 0 ? "positive" : "negative"}`}>{signed(month.resultBrl)}</td>
-                  <td className="num">{Number(month.returnPct).toFixed(1).replace(".", ",")}%</td>
+                  <td className="num">{pct(month.returnPct)}</td>
                   <td>
                     <button type="button" className="link-button" onClick={() => onSelect(month.month)}>
-                      abrir
+                      {pick("abrir", "open")}
                     </button>
                   </td>
                 </tr>

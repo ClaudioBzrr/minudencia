@@ -1,20 +1,29 @@
 import { Link, useNavigate } from "react-router-dom";
 import { homeForRole, useDemo } from "@/contexts/demo-context";
+import { LanguageSwitch, useI18n } from "@/i18n";
 
 type Active = "app" | "advisor" | "manager" | "audit";
 
 export function AppShell({ active, children }: { active: Active; children: React.ReactNode }) {
   const { profile, profiles, enter, logout } = useDemo();
+  const { pick } = useI18n();
   const navigate = useNavigate();
 
   if (!profile) return <>{children}</>;
 
   const primary =
     profile.role === "advisor"
-      ? { path: "/assessor", label: "Carteira" }
+      ? { path: "/assessor", label: pick("Carteira", "Portfolio") }
       : profile.role === "manager"
-        ? { path: "/gestor", label: "Visão geral" }
-        : { path: "/app", label: "Meu extrato" };
+        ? { path: "/gestor", label: pick("Visão geral", "Overview") }
+        : { path: "/app", label: pick("Meu extrato", "My statement") };
+
+  const roleLabel = (role: string) =>
+    role === "investor"
+      ? pick("investidor", "investor")
+      : role === "advisor"
+        ? pick("assessor", "advisor")
+        : pick("gestor", "manager");
 
   const onSwitch = async (key: string) => {
     if (!key || key === profile.demoKey) return;
@@ -24,7 +33,9 @@ export function AppShell({ active, children }: { active: Active; children: React
 
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main">Ir para o conteúdo</a>
+      <a className="skip-link" href="#main">
+        {pick("Ir para o conteúdo", "Skip to content")}
+      </a>
       <header className="topbar">
         <div className="topbar-inner">
           <Link to={homeForRole(profile.role)} className="brand">
@@ -37,19 +48,28 @@ export function AppShell({ active, children }: { active: Active; children: React
             </span>
           </Link>
 
-          <nav className="topnav" aria-label="Navegação principal">
-            <Link to={primary.path} aria-current={active === (profile.role === "advisor" ? "advisor" : profile.role === "manager" ? "manager" : "app") ? "page" : undefined}>
+          <nav className="topnav" aria-label={pick("Navegação principal", "Main navigation")}>
+            <Link
+              to={primary.path}
+              aria-current={
+                active ===
+                (profile.role === "advisor" ? "advisor" : profile.role === "manager" ? "manager" : "app")
+                  ? "page"
+                  : undefined
+              }
+            >
               {primary.label}
             </Link>
             <Link to="/auditoria" aria-current={active === "audit" ? "page" : undefined}>
-              Auditoria
+              {pick("Auditoria", "Audit")}
             </Link>
           </nav>
 
           <div className="profile-menu">
-            <span className="demo-badge">Dados fictícios</span>
+            <LanguageSwitch />
+            <span className="demo-badge">{pick("Dados fictícios", "Fictional data")}</span>
             <label className="sr-only" htmlFor="profile-switcher">
-              Trocar perfil da demonstração
+              {pick("Trocar perfil da demonstração", "Switch demo profile")}
             </label>
             <select
               id="profile-switcher"
@@ -59,7 +79,7 @@ export function AppShell({ active, children }: { active: Active; children: React
             >
               {profiles.map((item) => (
                 <option key={item.key} value={item.key}>
-                  {item.displayName} · {item.role === "investor" ? "investidor" : item.role === "advisor" ? "assessor" : "gestor"}
+                  {item.displayName} · {roleLabel(item.role)}
                 </option>
               ))}
             </select>
@@ -71,18 +91,25 @@ export function AppShell({ active, children }: { active: Active; children: React
                 navigate("/");
               }}
             >
-              Sair
+              {pick("Sair", "Sign out")}
             </button>
           </div>
         </div>
       </header>
 
-      <main className="app-main" id="main" tabIndex={-1}>{children}</main>
+      <main className="app-main" id="main" tabIndex={-1}>
+        {children}
+      </main>
 
       <footer className="app-footer">
         <div className="container">
-          <span>Minudência · protótipo independente · dados 100% fictícios · não é recomendação de investimento.</span>
-          <span>Hacklab Glina 2026 · Desafio 3</span>
+          <span>
+            {pick(
+              "Minudência · protótipo independente · dados 100% fictícios · não é recomendação de investimento.",
+              "Minudência · independent prototype · 100% fictional data · not investment advice.",
+            )}
+          </span>
+          <span>{pick("Hacklab Glina 2026 · Desafio 3", "Hacklab Glina 2026 · Challenge 3")}</span>
         </div>
       </footer>
     </div>

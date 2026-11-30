@@ -1,4 +1,5 @@
 import { logger } from "@/logger";
+import { localizePortfolio, localizeSummary, type Locale } from "@/i18n/labels";
 import type { DashboardResponse, MonthPoint } from "@/types/domain/demo";
 import type { IInvestorRepository } from "@/types/repositories/investor-repository";
 import type { DemoContext } from "@/types/domain/demo";
@@ -8,7 +9,11 @@ const MONTH_RE = /^\d{4}-\d{2}$/;
 export class GetDashboardService {
   constructor(private readonly investorRepository: IInvestorRepository) {}
 
-  async execute(context: DemoContext, requestedMonth?: string): Promise<DashboardResponse> {
+  async execute(
+    context: DemoContext,
+    requestedMonth?: string,
+    locale: Locale = "pt",
+  ): Promise<DashboardResponse> {
     try {
       logger.info(`GetDashboardService: starting for ${context.demoKey}`);
       const portfolio = await this.investorRepository.findInvestorPortfolio(context.userId);
@@ -41,15 +46,18 @@ export class GetDashboardService {
         profile: context,
         month,
         months,
-        summary,
-        portfolio: {
-          id: portfolio.id,
-          label: portfolio.label,
-          fundName: portfolio.fundName,
-          riskProfile: portfolio.riskProfile,
-          advisorName: portfolio.advisorName,
-          agencyName: portfolio.agencyName,
-        },
+        summary: localizeSummary(summary, locale),
+        portfolio: localizePortfolio(
+          {
+            id: portfolio.id,
+            label: portfolio.label,
+            fundName: portfolio.fundName,
+            riskProfile: portfolio.riskProfile,
+            advisorName: portfolio.advisorName,
+            agencyName: portfolio.agencyName,
+          },
+          locale,
+        ),
       };
     } catch (err) {
       logger.error(`GetDashboardService error: ${err instanceof Error ? err.message : err}`);

@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { renderStatementPdf } from "@/domain/statement/pdf";
+import { parseLocale } from "@/i18n/labels";
 import type { GetDashboardService } from "@/services/investor-service/get-dashboard-service";
 import type { GetStatementService } from "@/services/investor-service/get-statement-service";
 
@@ -13,7 +14,8 @@ export class InvestorController {
     try {
       if (!req.demo) return res.status(401).json({ message: "Unauthorized" });
       const month = typeof req.query.month === "string" ? req.query.month : undefined;
-      const dashboard = await this.dashboardService.execute(req.demo, month);
+      const locale = parseLocale(req.query.lang);
+      const dashboard = await this.dashboardService.execute(req.demo, month, locale);
       return res.json(dashboard);
     } catch (err) {
       return res.status(400).json({ message: err instanceof Error ? err.message : "Dashboard error" });
@@ -23,7 +25,8 @@ export class InvestorController {
   async statement(req: Request, res: Response) {
     try {
       if (!req.demo) return res.status(401).json({ message: "Unauthorized" });
-      const statement = await this.statementService.execute(req.demo, String(req.params.month));
+      const locale = parseLocale(req.query.lang);
+      const statement = await this.statementService.execute(req.demo, String(req.params.month), locale);
       return res.json(statement);
     } catch (err) {
       return res.status(400).json({ message: err instanceof Error ? err.message : "Statement error" });
@@ -33,10 +36,12 @@ export class InvestorController {
   async statementPdf(req: Request, res: Response) {
     try {
       if (!req.demo) return res.status(401).json({ message: "Unauthorized" });
-      const statement = await this.statementService.execute(req.demo, String(req.params.month));
-      const pdf = await renderStatementPdf(statement);
+      const locale = parseLocale(req.query.lang);
+      const statement = await this.statementService.execute(req.demo, String(req.params.month), locale);
+      const pdf = await renderStatementPdf(statement, locale);
+      const filename = locale === "en" ? `statement-${statement.month}.pdf` : `extrato-${statement.month}.pdf`;
       res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", `attachment; filename="extrato-${statement.month}.pdf"`);
+      res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
       return res.send(pdf);
     } catch (err) {
       return res.status(400).json({ message: err instanceof Error ? err.message : "PDF error" });

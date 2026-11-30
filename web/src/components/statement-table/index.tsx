@@ -1,16 +1,17 @@
 import { useEffect } from "react";
+import { useI18n } from "@/i18n";
 import type { StatementLine } from "@/types/demo";
 import { brl, isoDate, usd } from "@/utils/format";
 
-const KIND_LABEL: Record<StatementLine["kind"], string> = {
-  opening: "saldo inicial",
-  contribution: "aporte",
-  redemption: "resgate",
-  fee: "taxa",
-  asset_effect: "efeito do fundo",
-  fx_effect: "efeito do dólar",
-  interaction: "efeito combinado",
-  closing: "saldo final",
+const KIND_LABEL: Record<StatementLine["kind"], { pt: string; en: string }> = {
+  opening: { pt: "saldo inicial", en: "Opening balance" },
+  contribution: { pt: "aporte", en: "Contribution" },
+  redemption: { pt: "resgate", en: "Redemption" },
+  fee: { pt: "taxa", en: "Fee" },
+  asset_effect: { pt: "efeito do fundo", en: "Fund effect" },
+  fx_effect: { pt: "efeito do dólar", en: "Dollar effect" },
+  interaction: { pt: "efeito combinado", en: "Combined effect" },
+  closing: { pt: "saldo final", en: "Closing balance" },
 };
 
 export function StatementTable({
@@ -22,6 +23,8 @@ export function StatementTable({
   highlightKind?: string | null;
   activeLine?: number | null;
 }) {
+  const { locale, pick } = useI18n();
+
   useEffect(() => {
     if (!activeLine) return;
     const element = document.getElementById(`linha-${activeLine}`);
@@ -32,18 +35,28 @@ export function StatementTable({
   }, [activeLine]);
 
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-label="Tabela do extrato. Deslize ou use as setas para ver todas as colunas.">
+    <div
+      className="table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label={pick(
+        "Tabela do extrato. Deslize ou use as setas para ver todas as colunas.",
+        "Statement table. Scroll or use the arrow keys to see all columns.",
+      )}
+    >
       <table className="data">
-        <caption className="sr-only">Linhas do extrato com valores em reais e dólares</caption>
+        <caption className="sr-only">
+          {pick("Linhas do extrato com valores em reais e dólares", "Statement lines with values in BRL and USD")}
+        </caption>
         <thead>
           <tr>
-            <th scope="col">Linha</th>
-            <th scope="col">Data</th>
-            <th scope="col">Descrição</th>
-            <th scope="col" className="num">Em reais</th>
-            <th scope="col" className="num">Em dólar</th>
-            <th scope="col" className="num">Câmbio</th>
-            <th scope="col" className="num">Cotas</th>
+            <th scope="col">{pick("Linha", "Line")}</th>
+            <th scope="col">{pick("Data", "Date")}</th>
+            <th scope="col">{pick("Descrição", "Description")}</th>
+            <th scope="col" className="num">{pick("Em reais", "In BRL")}</th>
+            <th scope="col" className="num">{pick("Em dólar", "In USD")}</th>
+            <th scope="col" className="num">{pick("Câmbio", "FX rate")}</th>
+            <th scope="col" className="num">{pick("Cotas", "Units")}</th>
           </tr>
         </thead>
         <tbody>
@@ -63,7 +76,7 @@ export function StatementTable({
                 <td className="small muted">{line.occurredAt ? isoDate(line.occurredAt) : "—"}</td>
                 <td className="line-desc">
                   {line.description}
-                  <small>{KIND_LABEL[line.kind]}</small>
+                  <small>{KIND_LABEL[line.kind][locale]}</small>
                   {formula && <small>{formula}</small>}
                 </td>
                 <td className={`num ${Number(line.amountBrl) < 0 ? "negative" : ""}`}>{brl(line.amountBrl)}</td>

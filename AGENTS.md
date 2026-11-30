@@ -33,6 +33,7 @@ Explicador de extrato de investimento para o Hacklab Glina 2026 (Desafio 3). O p
 10. **Arquivos kebab-case.** Componentes React em PascalCase; CSS em classes descritivas.
 11. **Acessibilidade.** HTML semântico, foco visível, `aria-live` no assistente, tabela de fallback para gráficos, contraste AA, 44 px de alvo.
 12. **Commits em inglês, Conventional Commits.**
+13. **Bilíngue.** Todo texto de interface deve existir em português e inglês; português é o padrão. O seletor PT/EN fica no cabeçalho, a escolha persiste no navegador e vale para UI, assistente, PDF e fórmulas da auditoria.
 
 ## Comandos
 
@@ -84,3 +85,4 @@ web/src/components/                  shell, assistant, waterfall, chart, stateme
 - [ ] Seed reporta 144/144 reconciliados.
 - [ ] UI mobile em 390 px sem overflow de página.
 - [ ] Nenhum texto promete rentabilidade ou recomenda investimento.
+- [ ] UI em inglês sem resíduo de português e com `<html lang>` correto.

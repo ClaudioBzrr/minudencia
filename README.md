@@ -4,6 +4,8 @@
 
 **Hacklab Glina 2026 · Desafio 3 — Extrato que qualquer um entende.**
 
+**Português** · [English](README.en.md)
+
 > O extrato está matematicamente correto. E ainda assim o investidor não sabe se ganhou ou perdeu.
 > Minudência responde às três perguntas que importam — **quanto tenho, o que mudou e por quê** — em 30 segundos, com cada número ligado à linha do extrato que o originou.
 
@@ -16,6 +18,7 @@
 - **Gestor:** *Sou gestor* (Carla, as duas agências)
 - **Sem login, sem instalação, sem cadastro.** Todos os dados são fictícios e o ambiente é read-only.
 - **Perfis:** `marina`, `rafael`, `lucia`, `ana`, `bruno`, `carla`.
+- **Idioma:** use o seletor **PT / EN** no cabeçalho. Português é o padrão; a escolha fica salva no navegador e vale para a UI, o assistente, o PDF e as fórmulas da auditoria.
 
 ### Roteiro de 2 minutos
 
@@ -40,6 +43,7 @@
 | **Gestor** | Consolidação das duas agências, ranking por agência e por assessor. |
 | **Auditoria** | Identidade contábil, fórmulas, checksum por carteira e relatório de reconciliação de todos os meses. |
 | **PDF** | Extrato explicado de uma página, gerado com as mesmas linhas citáveis da tela. |
+| **Bilíngue** | Português e inglês na UI, no assistente, no PDF e nas fórmulas da auditoria. |
 
 ![Dashboard do investidor](docs/screenshots/investor.png)
 ![Carteira do assessor](docs/screenshots/advisor.png)
@@ -148,6 +152,9 @@ cd web && node scripts/smoke.mjs
 
 # acessibilidade: axe-core em landing, investidor, extrato, auditoria, assessor e gestor
 cd web && node scripts/a11y.mjs
+
+# fluxo bilíngue: landing EN → investidor → assistente → PDF → auditoria → mobile 390 px
+cd web && node scripts/i18n.mjs
 
 # regerar as capturas de docs/screenshots e a imagem de compartilhamento
 cd web && node scripts/capture-docs.mjs

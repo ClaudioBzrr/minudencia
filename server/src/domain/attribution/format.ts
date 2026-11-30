@@ -55,3 +55,39 @@ export function signedBrl(value: Numeric): string {
   const formatted = brl(Math.abs(n));
   return n < 0 ? `−${formatted}` : `+${formatted}`;
 }
+
+const MONTHS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+export function monthLabelEn(month: string): string {
+  const [year, monthNumber] = month.split("-");
+  const index = Number(monthNumber) - 1;
+  return `${MONTHS_EN[index] ?? month} ${year}`;
+}
+
+export function brlEn(value: Numeric): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(numeric(value));
+}
+
+export function signedBrlEn(value: Numeric): string {
+  const n = numeric(value);
+  const formatted = brlEn(Math.abs(n));
+  return n < 0 ? `-${formatted}` : `+${formatted}`;
+}

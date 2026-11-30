@@ -7,9 +7,18 @@ import type {
   DemoProfile,
   StatementResponse,
 } from "@/types/demo";
+import type { Locale } from "@/i18n";
 
 const RAW_API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:3000" : "");
 const API_URL = RAW_API.endsWith("/api") ? RAW_API.slice(0, -4) : RAW_API;
+
+function withLang(path: string, locale: Locale, month?: string): string {
+  const params = new URLSearchParams();
+  if (month) params.set("month", month);
+  if (locale === "en") params.set("lang", "en");
+  const query = params.toString();
+  return query ? `${path}?${query}` : path;
+}
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
@@ -54,32 +63,30 @@ export const demoApi = {
     await request("/api/demo/logout", { method: "POST" });
   },
 
-  dashboard(month?: string): Promise<DashboardResponse> {
-    const query = month ? `?month=${encodeURIComponent(month)}` : "";
-    return request<DashboardResponse>(`/api/dashboard${query}`);
+  dashboard(month?: string, locale: Locale = "pt"): Promise<DashboardResponse> {
+    return request<DashboardResponse>(withLang("/api/dashboard", locale, month));
   },
 
-  statement(month: string): Promise<StatementResponse> {
-    return request<StatementResponse>(`/api/statements/${encodeURIComponent(month)}`);
+  statement(month: string, locale: Locale = "pt"): Promise<StatementResponse> {
+    return request<StatementResponse>(withLang(`/api/statements/${encodeURIComponent(month)}`, locale));
   },
 
-  statementPdfUrl(month: string): string {
-    return `${API_URL}/api/statements/${encodeURIComponent(month)}/pdf`;
+  statementPdfUrl(month: string, locale: Locale = "pt"): string {
+    return `${API_URL}${withLang(`/api/statements/${encodeURIComponent(month)}/pdf`, locale)}`;
   },
 
-  ask(question: string, month?: string): Promise<AssistantResponse> {
+  ask(question: string, month?: string, locale: Locale = "pt"): Promise<AssistantResponse> {
     return request<AssistantResponse>("/api/assistant", {
       method: "POST",
-      body: JSON.stringify({ question, month }),
+      body: JSON.stringify({ question, month, locale }),
     });
   },
 
-  advisorOverview(month?: string): Promise<AdvisorOverviewResponse> {
-    const query = month ? `?month=${encodeURIComponent(month)}` : "";
-    return request<AdvisorOverviewResponse>(`/api/advisor/overview${query}`);
+  advisorOverview(month?: string, locale: Locale = "pt"): Promise<AdvisorOverviewResponse> {
+    return request<AdvisorOverviewResponse>(withLang("/api/advisor/overview", locale, month));
   },
 
-  audit(): Promise<AuditResponse> {
-    return request<AuditResponse>("/api/audit/reconciliation");
+  audit(locale: Locale = "pt"): Promise<AuditResponse> {
+    return request<AuditResponse>(withLang("/api/audit/reconciliation", locale));
   },
 };

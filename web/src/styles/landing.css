@@ -593,6 +593,11 @@
   .split-2--reverse .split-2__copy { order: -1; }
 }
 
+@media (max-width: 620px) {
+  .landing-nav__inner { flex-wrap: wrap; row-gap: 8px; padding: 10px 0; }
+  .landing-nav .lang-switch { margin-left: auto; }
+}
+
 @media (max-width: 900px) and (min-width: 621px) {
   .hero--landing { min-height: calc(100svh - 68px); }
 }
