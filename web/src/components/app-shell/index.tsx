@@ -53,7 +53,7 @@ export function AppShell({ active, children }: { active: Active; children: React
             </label>
             <select
               id="profile-switcher"
-              className="select"
+              className="select select--profile"
               value={profile.demoKey}
               onChange={(event) => void onSwitch(event.target.value)}
             >

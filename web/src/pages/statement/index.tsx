@@ -49,12 +49,11 @@ export function StatementPage() {
           </div>
           <div className="head-tools">
             {dashboard.data && (
-              <label className="small muted" htmlFor="statement-month">
-                Mês
+              <div className="select-field">
+                <label className="select-field__label" htmlFor="statement-month">Mês</label>
                 <select
                   id="statement-month"
-                  className="select"
-                  style={{ marginLeft: 8 }}
+                  className="select select--month"
                   value={month}
                   onChange={(event) => navigate(`/app/extrato/${event.target.value}`)}
                 >
@@ -64,7 +63,7 @@ export function StatementPage() {
                     </option>
                   ))}
                 </select>
-              </label>
+              </div>
             )}
             <a
               className="button button--ghost button--small"

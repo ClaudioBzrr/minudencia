@@ -36,12 +36,11 @@ export function InvestorDashboardPage() {
           </div>
           <div className="head-tools">
             {data && (
-              <label className="small muted" htmlFor="month-select">
-                Mês
+              <div className="select-field">
+                <label className="select-field__label" htmlFor="month-select">Mês</label>
                 <select
                   id="month-select"
-                  className="select"
-                  style={{ marginLeft: 8 }}
+                  className="select select--month"
                   value={data.month}
                   onChange={(event) => setMonth(event.target.value)}
                 >
@@ -51,7 +50,7 @@ export function InvestorDashboardPage() {
                     </option>
                   ))}
                 </select>
-              </label>
+              </div>
             )}
             {data && (
               <>

@@ -52,12 +52,11 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
             <p className="sub">{subtitle}</p>
           </div>
           <div className="head-tools">
-            <label className="small muted" htmlFor="advisor-month">
-              Mês
+            <div className="select-field">
+              <label className="select-field__label" htmlFor="advisor-month">Mês</label>
               <select
                 id="advisor-month"
-                className="select"
-                style={{ marginLeft: 8 }}
+                className="select select--month"
                 value={month}
                 onChange={(event) => setMonth(event.target.value)}
               >
@@ -67,7 +66,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                   </option>
                 ))}
               </select>
-            </label>
+            </div>
             <span className="pill pill--green">Escopo por perfil</span>
           </div>
         </div>
