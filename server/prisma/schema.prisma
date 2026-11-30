@@ -1,0 +1,465 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MembershipRole {
+  owner
+  admin
+  member
+}
+
+enum SubscriptionStatus {
+  trialing
+  active
+  past_due
+  canceled
+  incomplete
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  email               String    @unique
+  name                String?
+  avatarUrl           String?
+  passwordHash        String?   // never selected: every query uses an explicit select without it
+  emailVerifiedAt     DateTime?
+  active              Boolean   @default(true)
+  type                String    @default("user") // "admin" | "user"
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  passwordChangedAt   DateTime?
+  mfaSecret           String?
+  mfaEnabled          Boolean   @default(false)
+  mfaBackupCodes      String[]  @default([])
+  mustChangePassword  Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  memberships   Membership[]
+  permission    UserPermission?
+  accounts      OAuthAccount[]
+  invitations   Invitation[]   @relation("invited_by")
+  apiKeys       ApiKey[]
+  auditLogs     AuditLog[]
+  notifications Notification[]
+  resetTokens   PasswordResetToken[]
+  refreshTokens RefreshToken[]
+  advisor       Advisor?
+  investorProfile InvestorProfile?
+
+  @@index([email])
+  @@map("users")
+}
+
+model Role {
+  id           String   @id @default(uuid())
+  name         String   @unique
+  allowedPages String[] @default([])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("roles")
+}
+
+model UserPermission {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  allowedPages   String[] @default([])
+  allowedRegions String[] @default([])
+  configured     Boolean  @default(true)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("user_permissions")
+}
+
+model Organization {
+  id              String   @id @default(uuid())
+  name            String
+  slug            String   @unique
+  logoUrl         String?
+  active          Boolean  @default(true)
+  stripeCustomerId String?
+  plan            String   @default("free")
+  trialEndsAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  memberships   Membership[]
+  invitations   Invitation[]
+  subscriptions Subscription[]
+  apiKeys       ApiKey[]
+  agencies      Agency[]
+
+  @@index([slug])
+  @@map("organizations")
+}
+
+model Membership {
+  id             String         @id @default(uuid())
+  userId         String
+  organizationId String
+  role           MembershipRole @default(member)
+  createdAt      DateTime       @default(now())
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+  @@map("memberships")
+}
+
+model Invitation {
+  id             String         @id @default(uuid())
+  organizationId String
+  email          String
+  role           MembershipRole @default(member)
+  tokenHash      String         @unique
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  invitedById    String
+  invitedBy      User           @relation("invited_by", fields: [invitedById], references: [id], onDelete: Cascade)
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime       @default(now())
+
+  @@index([organizationId])
+  @@index([email])
+  @@map("invitations")
+}
+
+model Subscription {
+  id                 String             @id @default(uuid())
+  organizationId     String
+  stripeSubscriptionId String?          @unique
+  stripeCustomerId   String?
+  status             SubscriptionStatus @default(incomplete)
+  plan               String             @default("free")
+  seats              Int                @default(1)
+  currentPeriodEnd   DateTime?
+  cancelAtPeriodEnd  Boolean            @default(false)
+  organization       Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([organizationId])
+  @@map("subscriptions")
+}
+
+model UsageEvent {
+  id             String   @id @default(uuid())
+  organizationId String
+  metric         String
+  quantity       Int      @default(1)
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId, metric])
+  @@map("usage_events")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  jti       String    @unique
+  family    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  replacedBy String?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([family])
+  @@map("refresh_tokens")
+}
+
+model OAuthAccount {
+  id         String   @id @default(uuid())
+  userId     String
+  provider   String
+  providerId String
+  email      String?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerId])
+  @@index([userId])
+  @@map("oauth_accounts")
+}
+
+model WebhookEvent {
+  id        String   @id @default(uuid())
+  eventId   String   @unique
+  type      String
+  createdAt DateTime @default(now())
+
+  @@index([type])
+  @@map("webhook_events")
+}
+
+model ApiKey {
+  id             String        @id @default(uuid())
+  userId         String
+  organizationId String?
+  name           String
+  keyPrefix      String
+  keyHash        String        @unique
+  scopes         String[]      @default([])
+  lastUsedAt     DateTime?
+  expiresAt      DateTime?
+  revokedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("api_keys")
+}
+
+model AuditLog {
+  id             String   @id @default(uuid())
+  userId         String?
+  organizationId String?
+  action         String
+  entity         String?
+  entityId       String?
+  metadata       Json?
+  createdAt      DateTime @default(now())
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId])
+  @@index([userId])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  title     String
+  body      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("notifications")
+}
+
+enum TransactionType {
+  contribution
+  redemption
+  fee
+}
+
+enum StatementLineKind {
+  opening
+  contribution
+  redemption
+  fee
+  asset_effect
+  fx_effect
+  interaction
+  closing
+}
+
+model Agency {
+  id             String     @id @default(uuid())
+  organizationId String
+  name           String
+  slug           String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  advisors       Advisor[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@unique([organizationId, slug])
+  @@index([organizationId])
+  @@map("agencies")
+}
+
+model Advisor {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  agencyId    String
+  displayName String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agency      Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  investors   InvestorProfile[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([agencyId])
+  @@map("advisors")
+}
+
+model InvestorProfile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  advisorId   String
+  displayName String
+  riskProfile String   @default("moderado")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  advisor     Advisor  @relation(fields: [advisorId], references: [id], onDelete: Cascade)
+  portfolios  Portfolio[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([advisorId])
+  @@map("investor_profiles")
+}
+
+model Fund {
+  id          String   @id @default(uuid())
+  name        String
+  currency    String   @default("USD")
+  description String   @default("")
+  portfolios  Portfolio[]
+  marketRates MarketRate[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("funds")
+}
+
+model Portfolio {
+  id          String   @id @default(uuid())
+  investorId  String
+  fundId      String
+  label       String   @default("Carteira principal")
+  openingDate DateTime
+  active      Boolean  @default(true)
+  investor    InvestorProfile @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  fund        Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  statements  Statement[]
+  summaries   MonthlySummary[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([investorId])
+  @@map("portfolios")
+}
+
+model MarketRate {
+  id        String   @id @default(uuid())
+  fundId    String
+  date      DateTime @db.Date
+  month     String
+  navUsd    Decimal  @db.Decimal(18, 6)
+  usdBrl    Decimal  @db.Decimal(18, 6)
+  fund      Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
+
+  @@unique([fundId, date])
+  @@index([fundId, month])
+  @@map("market_rates")
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  portfolioId String
+  type        TransactionType
+  occurredAt  DateTime        @db.Date
+  month       String
+  amountBrl   Decimal         @db.Decimal(18, 2)
+  amountUsd   Decimal         @db.Decimal(18, 2)
+  fxRate      Decimal         @db.Decimal(18, 6)
+  units       Decimal         @db.Decimal(18, 6)
+  navUsd      Decimal         @db.Decimal(18, 6)
+  feeBrl      Decimal         @default(0) @db.Decimal(18, 2)
+  description String
+  portfolio   Portfolio       @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+
+  @@index([portfolioId, month])
+  @@map("transactions")
+}
+
+model Statement {
+  id          String   @id @default(uuid())
+  portfolioId String
+  month       String
+  openingBrl  Decimal  @db.Decimal(18, 2)
+  closingBrl  Decimal  @db.Decimal(18, 2)
+  generatedAt DateTime @default(now())
+  version     Int      @default(1)
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  lines       StatementLine[]
+
+  @@unique([portfolioId, month])
+  @@index([portfolioId])
+  @@map("statements")
+}
+
+model StatementLine {
+  id          String            @id @default(uuid())
+  statementId String
+  lineNumber  Int
+  kind        StatementLineKind
+  occurredAt  DateTime?         @db.Date
+  description String
+  amountBrl   Decimal           @db.Decimal(18, 2)
+  amountUsd   Decimal?          @db.Decimal(18, 2)
+  fxRate      Decimal?          @db.Decimal(18, 6)
+  units       Decimal?          @db.Decimal(18, 6)
+  navUsd      Decimal?          @db.Decimal(18, 6)
+  metadata    Json?
+  statement   Statement         @relation(fields: [statementId], references: [id], onDelete: Cascade)
+
+  @@unique([statementId, lineNumber])
+  @@index([statementId])
+  @@map("statement_lines")
+}
+
+model MonthlySummary {
+  id              String   @id @default(uuid())
+  portfolioId     String
+  month           String
+  openingBrl      Decimal  @db.Decimal(18, 2)
+  closingBrl      Decimal  @db.Decimal(18, 2)
+  openingUsd      Decimal  @db.Decimal(18, 2)
+  closingUsd      Decimal  @db.Decimal(18, 2)
+  openingUnits    Decimal  @db.Decimal(18, 6)
+  closingUnits    Decimal  @db.Decimal(18, 6)
+  openingNavUsd   Decimal  @db.Decimal(18, 6)
+  closingNavUsd   Decimal  @db.Decimal(18, 6)
+  openingFxRate   Decimal  @db.Decimal(18, 6)
+  closingFxRate   Decimal  @db.Decimal(18, 6)
+  contributionsBrl Decimal @db.Decimal(18, 2)
+  redemptionsBrl  Decimal  @db.Decimal(18, 2)
+  feesBrl         Decimal  @db.Decimal(18, 2)
+  assetEffectBrl  Decimal  @db.Decimal(18, 2)
+  fxEffectBrl     Decimal  @db.Decimal(18, 2)
+  interactionBrl  Decimal  @db.Decimal(18, 2)
+  resultBrl       Decimal  @db.Decimal(18, 2)
+  changeBrl       Decimal  @db.Decimal(18, 2)
+  returnPct       Decimal  @db.Decimal(18, 4)
+  reconciled      Boolean  @default(true)
+  checksum        String
+  narrative       String   @default("")
+  portfolio       Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+
+  @@unique([portfolioId, month])
+  @@index([portfolioId])
+  @@map("monthly_summaries")
+}

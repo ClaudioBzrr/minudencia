@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+**/src/generated/
+coverage/
+.git/
+.env
+*.log
+.DS_Store

@@ -1,0 +1,36 @@
+import { IUserRepository } from "@/types/repositories/user-repository";
+import { IPermissionRepository } from "@/types/repositories/permission-repository";
+import { IApiKeyRepository, IAuditRepository, IInvitationRepository, IMembershipRepository, INotificationRepository, IOAuthAccountRepository, IOrganizationRepository, IPasswordHasher, IPasswordResetRepository, IRefreshTokenRepository, ISubscriptionRepository, IUsageEventRepository, IWebhookEventRepository } from "@/types/repositories/saas-repositories";
+import { PrismaUserRepository } from "./prisma/prisma-user-repository";
+import { PrismaPermissionRepository } from "./prisma/prisma-permission-repository";
+import { PrismaApiKeyRepository, PrismaAuditRepository, PrismaInvitationRepository, PrismaMembershipRepository, PrismaNotificationRepository, PrismaOAuthAccountRepository, PrismaOrganizationRepository, PrismaPasswordResetRepository, PrismaRefreshTokenRepository, PrismaSubscriptionRepository, PrismaUsageEventRepository, PrismaWebhookEventRepository } from "./prisma/prisma-saas-repositories";
+import { BcryptPasswordHasher } from "./bcrypt/bcrypt-password-hasher";
+import { PrismaDemoRepository } from "./prisma/prisma-demo-repository";
+import { PrismaInvestorRepository } from "./prisma/prisma-investor-repository";
+import { PrismaAdvisorRepository } from "./prisma/prisma-advisor-repository";
+import { PrismaAuditRepository as PrismaReconciliationRepository } from "./prisma/prisma-audit-repository";
+import type { IDemoRepository } from "@/types/repositories/demo-repository";
+import type { IInvestorRepository } from "@/types/repositories/investor-repository";
+import type { IAdvisorRepository } from "@/types/repositories/advisor-repository";
+import type { IAuditRepository as IReconciliationRepository } from "@/types/repositories/audit-repository";
+
+export const userRepository: IUserRepository = new PrismaUserRepository();
+export const permissionRepository: IPermissionRepository = new PrismaPermissionRepository();
+export const organizationRepository: IOrganizationRepository = new PrismaOrganizationRepository();
+export const membershipRepository: IMembershipRepository = new PrismaMembershipRepository();
+export const invitationRepository: IInvitationRepository = new PrismaInvitationRepository();
+export const subscriptionRepository: ISubscriptionRepository = new PrismaSubscriptionRepository();
+export const apiKeyRepository: IApiKeyRepository = new PrismaApiKeyRepository();
+export const auditRepository: IAuditRepository = new PrismaAuditRepository();
+export const notificationRepository: INotificationRepository = new PrismaNotificationRepository();
+export const refreshTokenRepository: IRefreshTokenRepository = new PrismaRefreshTokenRepository();
+export const passwordResetRepository: IPasswordResetRepository = new PrismaPasswordResetRepository();
+export const oauthAccountRepository: IOAuthAccountRepository = new PrismaOAuthAccountRepository();
+export const webhookEventRepository: IWebhookEventRepository = new PrismaWebhookEventRepository();
+export const usageEventRepository: IUsageEventRepository = new PrismaUsageEventRepository();
+export const passwordHasher: IPasswordHasher = new BcryptPasswordHasher();
+
+export const demoRepository: IDemoRepository = new PrismaDemoRepository();
+export const investorRepository: IInvestorRepository = new PrismaInvestorRepository();
+export const advisorRepository: IAdvisorRepository = new PrismaAdvisorRepository();
+export const reconciliationRepository: IReconciliationRepository = new PrismaReconciliationRepository();

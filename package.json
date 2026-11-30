@@ -1,0 +1,32 @@
+{
+  "name": "extrato-que-se-explica",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Explicador de extrato de investimento com atribuição de fundo, câmbio e taxas — Hacklab Glina 2026.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "docker compose up",
+    "dev:build": "docker compose up --build",
+    "prod": "docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env up -d --build",
+    "test": "npm --workspace server test",
+    "lint": "npm --workspace server run lint & npm --workspace web run lint",
+    "prisma:generate": "npm --workspace server run prisma:generate",
+    "prisma:migrate": "npm --workspace server run prisma:migrate",
+    "db:seed": "npm --workspace server run db:seed",
+    "security:audit": "node scripts/audit-gate.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "body-parser": "^2.4.0",
+    "dompurify": "^3.4.17",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tar": "^7.5.22"
+  }
+}
