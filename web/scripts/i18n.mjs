@@ -24,6 +24,7 @@ try {
   await page.locator(".lang-switch").getByRole("button", { name: "EN" }).click();
   await page.getByRole("heading", { name: /Investment statements/ }).waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.equal(await page.title(), "Minudência — the statement that explains itself");
   console.log("landing EN ok");
 
   await page.locator(".hero-actions").getByRole("button", { name: "View Marina's statement" }).click();

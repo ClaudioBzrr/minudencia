@@ -30,6 +30,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
+    document.title =
+      locale === "en"
+        ? "Minudência — the statement that explains itself"
+        : "Minudência — o extrato que se explica";
   }, [locale]);
 
   const value = useMemo<I18nValue>(() => {
