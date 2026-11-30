@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 import { AssistantPanel } from "@/components/assistant-panel";
 import { HistoryChart } from "@/components/history-chart";
+import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { StatementTable } from "@/components/statement-table";
 import { Waterfall } from "@/components/waterfall";
 import { useDemo } from "@/contexts/demo-context";
@@ -27,7 +28,7 @@ export function InvestorDashboardPage() {
 
   return (
     <AppShell active="app">
-      <div className="container page">
+      <div className="container page" aria-busy={loading}>
         <div className="page-head">
           <div>
             <span className="eyebrow">{pick("Seu mês em 30 segundos", "Your month in 30 seconds")}</span>
@@ -77,10 +78,12 @@ export function InvestorDashboardPage() {
           </div>
         </div>
 
+        {loading && data && (
+          <RefreshBar label={pick("Atualizando o extrato…", "Updating the statement…")} />
+        )}
+
         {loading && !data && (
-          <div className="card empty" role="status" aria-live="polite">
-            {pick("Carregando o extrato e calculando a atribuição…", "Loading the statement and calculating attribution…")}
-          </div>
+          <PageSkeleton label={pick("Carregando o extrato e calculando a atribuição…", "Loading the statement and calculating attribution…")} />
         )}
 
         {error && (
@@ -91,7 +94,7 @@ export function InvestorDashboardPage() {
         )}
 
         {data && summary && (
-          <div className="stack-lg">
+          <div className="stack-lg data-transition" key={data.month}>
             <section className={`summary-hero ${Number(summary.resultBrl) < 0 ? "summary-hero--negative" : ""}`}>
               <div className="summary-main">
                 <div className="row" style={{ justifyContent: "space-between" }}>

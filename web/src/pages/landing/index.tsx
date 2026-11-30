@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDemo } from "@/contexts/demo-context";
 import { LanguageSwitch, useI18n, type Locale } from "@/i18n";
@@ -57,6 +57,33 @@ export function LandingPage() {
   const navigate = useNavigate();
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const landingRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const root = landingRef.current;
+    if (!root || !("IntersectionObserver" in window)) return;
+
+    const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    root.classList.add("reveal-ready");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -48px" },
+    );
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   const roles = MAIN_ROLES(locale);
   const secondary = SECONDARY(locale);
@@ -76,7 +103,7 @@ export function LandingPage() {
   };
 
   return (
-    <div className="landing">
+    <div className="landing" ref={landingRef}>
       <header className="landing-nav">
         <a className="skip-link" href="#top">
           {pick("Ir para o conteúdo", "Skip to content")}
@@ -219,7 +246,7 @@ export function LandingPage() {
         </section>
 
         <section className="section container" id="como-funciona">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2>{pick("As três perguntas do extrato.", "The three questions behind a statement.")}</h2>
             <p className="section-lead">
               {pick(
@@ -230,7 +257,7 @@ export function LandingPage() {
           </div>
 
           <div className="question-grid">
-            <article className="question">
+            <article className="question" data-reveal>
               <div className="question__num">01</div>
               <h3>{pick("Quanto tenho", "How much I have")}</h3>
               <p>{pick("Patrimônio em reais e em dólares, com o saldo de cada mês.", "Portfolio value in BRL and USD, with each month's balance.")}</p>
@@ -241,7 +268,7 @@ export function LandingPage() {
               </div>
             </article>
 
-            <article className="question">
+            <article className="question" data-reveal data-reveal-delay="1">
               <div className="question__num">02</div>
               <h3>{pick("O que mudou", "What changed")}</h3>
               <p>{pick("A variação do mês separada do que foi aporte e do que foi resultado.", "The month's change separated from contributions and from the investment result.")}</p>
@@ -257,7 +284,7 @@ export function LandingPage() {
               </div>
             </article>
 
-            <article className="question">
+            <article className="question" data-reveal data-reveal-delay="2">
               <div className="question__num">03</div>
               <h3>{pick("Por quê", "Why")}</h3>
               <p>{pick("Fundo, dólar, taxas e efeito combinado. Cada barra abre a linha que a originou.", "Fund, dollar, fees and the combined effect. Each bar opens the line behind it.")}</p>
@@ -280,7 +307,7 @@ export function LandingPage() {
 
         <section className="band-dark" id="atribuicao">
           <div className="container band-dark__inner">
-            <div className="band-dark__copy">
+            <div className="band-dark__copy" data-reveal>
               <h2>{pick("Fundo, dólar e taxas. Cada um no seu lugar.", "Fund, dollar and fees. Each in its place.")}</h2>
               <p>
                 {pick(
@@ -295,7 +322,7 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="band-dark__panel">
+            <div className="band-dark__panel" data-reveal data-reveal-delay="2">
               <div className="band-dark__panel-head">
                 <span>{pick("Atribuição · novembro de 2026", "Attribution · November 2026")}</span>
                 <span className="band-dark__badge">{pick("Fecha", "Reconciles")}</span>
@@ -325,7 +352,7 @@ export function LandingPage() {
 
         <section className="section container" id="assistente">
           <div className="split-2">
-            <div className="split-2__copy">
+            <div className="split-2__copy" data-reveal>
               <h2>{pick("Conversa com o extrato.", "A conversation with the statement.")}</h2>
               <p>
                 {pick(
@@ -340,18 +367,37 @@ export function LandingPage() {
               </ul>
             </div>
 
-            <div className="chat-demo" aria-label={pick("Exemplo de conversa com o assistente", "Example conversation with the assistant")}>
+            <div className="chat-demo" data-reveal data-reveal-delay="2" aria-label={pick("Exemplo de conversa com o assistente", "Example conversation with the assistant")}>
               <div className="chat-demo__head">
-                <span>{pick("Pergunte ao extrato", "Ask the statement")}</span>
+                <span className="chat-demo__identity">
+                  <img
+                    src="/assets/lina/lina-rosto.png"
+                    alt=""
+                    aria-hidden="true"
+                    width="36"
+                    height="36"
+                  />
+                  <span>Lina · {pick("Pergunte ao extrato", "Ask the statement")}</span>
+                </span>
                 <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
               </div>
               <div className="chat-demo__body">
                 <div className="msg msg--user">{pick("Quanto paguei de taxa este ano?", "How much did I pay in fees this year?")}</div>
                 <div className="msg msg--assistant">
-                  {pick(
-                    "Você pagou R$ 268,95 em taxas em 2026. As taxas são um custo explícito e já estão separadas do efeito do fundo e do dólar no seu resultado.",
-                    "You paid R$ 268.95 in fees in 2026. Fees are an explicit cost and are already separated from the fund and dollar effects in your result.",
-                  )}
+                  <img
+                    className="msg-avatar"
+                    src="/assets/lina/lina-explicando.png"
+                    alt=""
+                    aria-hidden="true"
+                    width="36"
+                    height="48"
+                  />
+                  <p>
+                    {pick(
+                      "Você pagou R$ 268,95 em taxas em 2026. As taxas são um custo explícito e já estão separadas do efeito do fundo e do dólar no seu resultado.",
+                      "You paid R$ 268.95 in fees in 2026. Fees are an explicit cost and are already separated from the fund and dollar effects in your result.",
+                    )}
+                  </p>
                   <div className="msg-citations">
                     <span className="citation">
                       <span>
@@ -373,10 +419,20 @@ export function LandingPage() {
                   {pick("Devo investir tudo em dólar?", "Should I invest everything in dollars?")}
                 </div>
                 <div className="msg msg--assistant msg--refused">
-                  {pick(
-                    "Não posso dar recomendação de investimento nem previsão de mercado. Posso explicar o que aconteceu no seu extrato e de onde veio cada número.",
-                    "I cannot give investment recommendations or market forecasts. I can explain what happened in your statement and where each number came from.",
-                  )}
+                  <img
+                    className="msg-avatar"
+                    src="/assets/lina/lina-alerta.png"
+                    alt=""
+                    aria-hidden="true"
+                    width="36"
+                    height="48"
+                  />
+                  <p>
+                    {pick(
+                      "Não posso dar recomendação de investimento nem previsão de mercado. Posso explicar o que aconteceu no seu extrato e de onde veio cada número.",
+                      "I cannot give investment recommendations or market forecasts. I can explain what happened in your statement and where each number came from.",
+                    )}
+                  </p>
                 </div>
               </div>
               <div className="chat-demo__foot">
@@ -388,7 +444,7 @@ export function LandingPage() {
 
         <section className="section container" id="assessor">
           <div className="split-2 split-2--reverse">
-            <div className="advisor-demo" aria-label={pick("Exemplo de carteira do assessor", "Example advisor portfolio")}>
+            <div className="advisor-demo" data-reveal aria-label={pick("Exemplo de carteira do assessor", "Example advisor portfolio")}>
               <div className="advisor-demo__head">
                 <div>
                   <span className="advisor-demo__label">
@@ -424,7 +480,7 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="split-2__copy">
+            <div className="split-2__copy" data-reveal>
               <h2>{pick("O mês da carteira em uma tela.", "The portfolio's month on one screen.")}</h2>
               <p>
                 {pick(
@@ -441,7 +497,7 @@ export function LandingPage() {
 
         <section className="section container" id="prova">
           <div className="proof-band">
-            <div className="proof-band__copy">
+            <div className="proof-band__copy" data-reveal>
               <h2>{pick("144 meses que fecham.", "144 months that reconcile.")}</h2>
               <p>
                 {pick(
@@ -450,7 +506,7 @@ export function LandingPage() {
                 )}
               </p>
             </div>
-            <div className="proof-stamp">
+            <div className="proof-stamp" data-reveal data-reveal-delay="2">
               <span className="proof-stamp__value">144/144</span>
               <span className="proof-stamp__label">
                 {pick("meses reconciliados na auditoria", "months reconciled in the audit")}
@@ -460,7 +516,7 @@ export function LandingPage() {
         </section>
 
         <section className="section container" id="perfis">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2>{pick("Três perfis para testar.", "Three profiles to try.")}</h2>
             <p className="section-lead">
               {pick(
@@ -471,8 +527,8 @@ export function LandingPage() {
           </div>
 
           <div className="role-grid">
-            {roles.map((role) => (
-              <article key={role.key} className="role-card">
+            {roles.map((role, index) => (
+              <article key={role.key} className="role-card" data-reveal data-reveal-delay={index + 1}>
                 <span className="role-tag">{role.tag}</span>
                 <h3>{role.title}</h3>
                 <p>{role.text}</p>

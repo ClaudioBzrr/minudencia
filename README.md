@@ -39,6 +39,7 @@
 | **Rastreabilidade** | Cada componente e cada resposta do assistente aponta para a linha do extrato (`linha 4`, `linha 5`…), com destaque visual. |
 | **Mês negativo** | Explica perdas com transparência: fundo, dólar, taxas e o efeito do aporte no saldo. |
 | **Pergunte ao extrato** | Assistente em linguagem natural que responde com citação, não dá recomendação e se recusa quando os dados não bastam. |
+| **Lina** | Mascote oficial do Hacklab usada como guia do assistente, com poses de boas-vindas, explicação, pensamento e alerta. |
 | **Assessor** | Carteira consolidada, clientes com mês negativo, taxa fora do padrão, ranking de captação e escopo por assessor. |
 | **Gestor** | Consolidação das duas agências, ranking por agência e por assessor. |
 | **Auditoria** | Identidade contábil, fórmulas, checksum por carteira e relatório de reconciliação de todos os meses. |

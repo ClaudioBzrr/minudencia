@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
+import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { StatementTable } from "@/components/statement-table";
 import { Waterfall } from "@/components/waterfall";
 import { useApi } from "@/hooks/use-api";
@@ -37,7 +38,7 @@ export function StatementPage() {
 
   return (
     <AppShell active="app">
-      <div className="container page">
+      <div className="container page" aria-busy={loading}>
         <Link to="/app" className="back-link">
           {pick("← Voltar para o resumo", "← Back to the overview")}
         </Link>
@@ -79,10 +80,11 @@ export function StatementPage() {
           </div>
         </div>
 
+        {loading && data && (
+          <RefreshBar label={pick("Atualizando as linhas do extrato…", "Updating statement lines…")} />
+        )}
         {loading && !data && (
-          <div className="card empty" role="status" aria-live="polite">
-            {pick("Carregando as linhas do extrato…", "Loading statement lines…")}
-          </div>
+          <PageSkeleton label={pick("Carregando as linhas do extrato…", "Loading statement lines…")} />
         )}
         {error && (
           <div className="card" role="alert">
@@ -92,7 +94,7 @@ export function StatementPage() {
         )}
 
         {data && (
-          <div className="stack-lg">
+          <div className="stack-lg data-transition" key={data.month}>
             <section className="summary-hero" style={{ padding: 22 }}>
               <div className="summary-main">
                 <div className="patrimony-label">{pick("Saldo final em reais", "Closing balance in BRL")}</div>

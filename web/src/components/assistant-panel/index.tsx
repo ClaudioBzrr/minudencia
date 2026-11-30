@@ -121,13 +121,23 @@ export function AssistantPanel({
   return (
     <section className="assistant" aria-label={pick("Assistente do extrato", "Statement assistant")}>
       <div className="assistant-head">
-        <div>
-          <h2>{pick("Pergunte ao extrato", "Ask the statement")}</h2>
-          <div className="tiny">
-            {pick(
-              "Respostas calculadas no motor · com citação da origem",
-              "Answers calculated by the engine · with source citations",
-            )}
+        <div className="assistant-identity">
+          <img
+            className="assistant-avatar"
+            src="/assets/lina/lina-rosto.png"
+            alt=""
+            aria-hidden="true"
+            width="44"
+            height="44"
+          />
+          <div>
+            <h2>{pick("Pergunte ao extrato", "Ask the statement")}</h2>
+            <div className="tiny">
+              Lina · {pick(
+                "respostas calculadas no motor · com citação da origem",
+                "answers calculated by the engine · with source citations",
+              )}
+            </div>
           </div>
         </div>
         <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
@@ -139,6 +149,22 @@ export function AssistantPanel({
             key={`${message.role}-${index}`}
             className={`msg msg--${message.role} ${message.refused ? "msg--refused" : ""}`}
           >
+            {message.role === "assistant" && (
+              <img
+                className="msg-avatar"
+                src={`/assets/lina/${
+                  message.refused
+                    ? "lina-alerta"
+                    : index === 0
+                      ? "lina-ola"
+                      : "lina-explicando"
+                }.png`}
+                alt=""
+                aria-hidden="true"
+                width="36"
+                height="48"
+              />
+            )}
             <p>{message.text}</p>
             {message.citations && message.citations.length > 0 && (
               <div className="msg-citations">
@@ -174,7 +200,22 @@ export function AssistantPanel({
         ))}
         {loading && (
           <div className="msg msg--assistant">
-            <p className="muted">{pick("Consultando o extrato…", "Querying the statement…")}</p>
+            <img
+              className="msg-avatar"
+              src="/assets/lina/lina-pensando.png"
+              alt=""
+              aria-hidden="true"
+              width="36"
+              height="48"
+            />
+            <p className="muted">
+              <span className="typing-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              {pick("Consultando o extrato…", "Querying the statement…")}
+            </p>
           </div>
         )}
       </div>

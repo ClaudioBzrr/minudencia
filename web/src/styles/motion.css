@@ -1,4 +1,4 @@
-/* Motion: entrance, attribution bars, chart draw, hover — all reversible. */
+/* Motion is progressive enhancement: content stays visible without JavaScript. */
 
 @keyframes grow-bar {
   from { transform: scaleX(0); }
@@ -11,10 +11,152 @@
 }
 
 @keyframes msg-in {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes route-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes data-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes dot-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes refresh-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+/* Route changes use the View Transition API when available, with a CSS fallback. */
+.route-view {
+  view-transition-name: page-content;
+  animation: route-in 360ms var(--ease-out) both;
+}
+
+@supports (view-transition-name: none) {
+  .route-view { animation: none; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-group(page-content) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-old(page-content) {
+    animation: page-out 160ms ease both;
+  }
+
+  ::view-transition-new(page-content) {
+    animation: page-in 360ms var(--ease-out) both;
+  }
+}
+
+/* Scroll reveals enhance content without hiding it from screenshots or crawlers. */
+.reveal-ready [data-reveal].is-visible {
+  animation: reveal-in 620ms var(--ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal-delay="1"] { --reveal-delay: 70ms; }
+[data-reveal-delay="2"] { --reveal-delay: 140ms; }
+[data-reveal-delay="3"] { --reveal-delay: 210ms; }
+[data-reveal-delay="4"] { --reveal-delay: 280ms; }
+
+/* Loading and data refreshes. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-2);
+  border-radius: var(--radius-sm);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.68), transparent);
+  animation: shimmer 1.5s infinite;
+}
+.skeleton--line { height: 12px; }
+.skeleton--line-short { width: 38%; }
+.skeleton--line-medium { width: 64%; }
+.skeleton--title { height: 30px; width: min(320px, 72%); border-radius: 8px; }
+.skeleton--hero { height: 210px; border-radius: var(--radius-lg); }
+.skeleton--card { height: 180px; border-radius: var(--radius-lg); }
+.skeleton--row { height: 44px; }
+.skeleton-stack { display: grid; gap: 12px; }
+.skeleton-head { display: grid; gap: 12px; margin-bottom: 24px; }
+.skeleton-grid { display: grid; gap: 18px; }
+.skeleton-aside { display: none; }
+
+.refresh-bar {
+  position: relative;
+  height: 3px;
+  margin: -8px 0 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--green-soft);
+}
+.refresh-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  border-radius: inherit;
+  background: var(--green);
+  animation: refresh-slide 1.1s var(--ease-smooth) infinite;
+}
+
+.page[aria-busy="true"] .stack-lg {
+  opacity: 0.62;
+  transition: opacity 180ms ease;
+}
+
+.data-transition { animation: data-in 320ms var(--ease-out) both; }
+
+/* Component entrance and interaction motion. */
 .app-preview__bar-fill,
 .wf-bar,
 .question__bar-fill,
@@ -29,34 +171,57 @@
   transform-origin: right center;
 }
 
+.app-preview__row:nth-child(2) .app-preview__bar-fill,
+.waterfall > div:nth-child(2) .wf-bar,
+.band-dark__row:nth-child(3) .band-dark__bar { animation-delay: 70ms; }
+.app-preview__row:nth-child(3) .app-preview__bar-fill,
+.waterfall > div:nth-child(3) .wf-bar,
+.band-dark__row:nth-child(4) .band-dark__bar { animation-delay: 140ms; }
+.app-preview__row:nth-child(4) .app-preview__bar-fill,
+.waterfall > div:nth-child(4) .wf-bar,
+.band-dark__row:nth-child(5) .band-dark__bar { animation-delay: 210ms; }
 .band-dark__bar { animation-delay: 120ms; }
 
+.chart-area { animation: dot-in 700ms 120ms ease both; }
 .chart-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: draw-line 1100ms 180ms var(--ease-out) both;
+  animation: draw-line 900ms 120ms var(--ease-out) both;
 }
-
 .chart-dot {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 180ms var(--ease-out);
+  cursor: pointer;
+  animation: dot-in 360ms 480ms ease both;
+  transition: transform 180ms var(--ease-out), stroke-width 180ms ease;
 }
-.chart-dot:hover { transform: scale(1.5); }
+.chart-point { outline: none; }
+.chart-point:hover .chart-dot,
+.chart-point:focus-visible .chart-dot { transform: scale(1.45); stroke-width: 2.8; }
+.chart-point:focus-visible .chart-dot { filter: drop-shadow(0 0 3px rgba(13, 92, 74, 0.45)); }
+.chart-dot-hit { fill: transparent; cursor: pointer; }
 
-.table.data tbody tr { transition: background-color 140ms ease; }
-.table.data tbody tr:hover:not(.is-highlight):not(.is-active) td { background: var(--surface-2); }
+table.data tbody tr { transition: background-color 140ms ease; }
+table.data tbody tr:hover:not(.is-highlight):not(.is-active) td { background: var(--surface-2); }
 
 .advisor-demo__row:not(.advisor-demo__row--head) { transition: background-color 140ms ease; }
 .advisor-demo__row:not(.advisor-demo__row--head):hover { background: var(--surface-2); }
 
-.citation { transition: border-color 160ms ease, transform 160ms var(--ease-out); }
-button.citation:hover { transform: translateY(-1px); }
+.citation { transition: border-color 160ms ease, transform 160ms var(--ease-out), box-shadow 160ms ease; }
+button.citation:hover {
+  transform: translateY(-1px);
+  border-color: var(--green);
+  box-shadow: var(--shadow-sm);
+}
 
-.suggestion { transition: transform 160ms var(--ease-out), border-color 160ms ease, color 160ms ease; }
-.suggestion:hover { transform: translateY(-1px); }
+.suggestion {
+  min-height: var(--touch);
+  transition: transform 160ms var(--ease-out), border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.suggestion:hover { transform: translateY(-1px); border-color: var(--green); color: var(--green); background: var(--surface); }
+.suggestion:active { transform: translateY(0); }
 
-.filter-chip { transition: background-color 160ms ease, color 160ms ease; }
+.filter-chip { transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
 
 .link-button {
   text-decoration: none;
@@ -69,10 +234,10 @@ button.citation:hover { transform: translateY(-1px); }
 .link-button:hover { background-size: 100% 1px; }
 
 .role-card {
-  cursor: default;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms var(--ease-out);
 }
-.role-card:hover { transform: none; border-color: var(--line-strong); box-shadow: none; }
+.role-card:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: var(--shadow-md); }
 .role-card:focus-within { border-color: var(--green); box-shadow: var(--shadow-md); }
 
 .role-card__action {
@@ -98,31 +263,76 @@ button.citation:hover { transform: translateY(-1px); }
 .role-card__action:hover > span:last-child { transform: translateX(3px); }
 .role-card__action:disabled { opacity: 0.55; cursor: not-allowed; }
 
+.question { transition: background-color 180ms ease; }
+.question__ui { transition: border-color 180ms ease, transform 180ms var(--ease-out), box-shadow 180ms ease; }
+.question:hover .question__ui {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-app { transition: transform 240ms var(--ease-out); }
+.hero-app:hover { transform: translateY(-4px); }
+.app-preview { transition: box-shadow 240ms ease, border-color 240ms ease; }
+.app-preview:hover { box-shadow: 0 28px 70px rgba(20, 32, 28, 0.16); border-color: var(--line-strong); }
+
+.stat-grid .big-stat,
+.ranking-row,
+.formula {
+  animation: data-in 360ms var(--ease-out) both;
+}
+.stat-grid .big-stat:nth-child(2) { animation-delay: 60ms; }
+.stat-grid .big-stat:nth-child(3) { animation-delay: 120ms; }
+.stat-grid .big-stat:nth-child(4) { animation-delay: 180ms; }
+.ranking-row:nth-child(2) { animation-delay: 60ms; }
+.ranking-row:nth-child(3) { animation-delay: 120ms; }
+
 .msg { animation: msg-in 240ms var(--ease-out) both; }
 .hero-facts { animation: rise-in 700ms 220ms var(--ease-out) both; }
 
-.hero-app { transition: transform 240ms var(--ease-out); }
-.hero-app:hover { transform: translateY(-2px); }
+.typing-dots { display: inline-flex; gap: 4px; margin-right: 7px; vertical-align: middle; }
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dot-pulse 1.1s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 120ms; }
+.typing-dots span:nth-child(3) { animation-delay: 240ms; }
 
-.app-preview { transition: box-shadow 240ms ease; }
-.app-preview:hover { box-shadow: 0 24px 60px rgba(20, 32, 28, 0.14); }
+@media (min-width: 760px) {
+  .skeleton-grid { grid-template-columns: minmax(0, 1fr) 360px; }
+  .skeleton-aside { display: block; }
+}
 
 @media (prefers-reduced-motion: reduce) {
+  .route-view,
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal].is-visible,
   .app-preview__bar-fill,
   .wf-bar,
   .question__bar-fill,
   .band-dark__bar,
+  .chart-area,
   .chart-line,
+  .chart-dot,
   .msg,
-  .hero-facts {
+  .hero-facts,
+  .data-transition,
+  .stat-grid .big-stat,
+  .ranking-row,
+  .formula,
+  .skeleton::after,
+  .refresh-bar::after,
+  .typing-dots span {
     animation: none !important;
   }
+  .reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
   .app-preview__bar-fill,
   .wf-bar,
   .question__bar-fill,
-  .band-dark__bar {
-    transform: none !important;
-  }
+  .band-dark__bar { transform: none !important; }
   .chart-line { stroke-dashoffset: 0 !important; }
   .chart-dot,
   .citation,
@@ -131,16 +341,25 @@ button.citation:hover { transform: translateY(-1px); }
   .link-button,
   .role-card,
   .role-card__action > span:last-child,
+  .question__ui,
   .hero-app,
-  .app-preview {
+  .app-preview,
+  .page .stack-lg {
     transition: none !important;
   }
-  .chart-dot:hover,
+  .chart-point:hover .chart-dot,
+  .chart-point:focus-visible .chart-dot,
   .role-card:hover,
   .role-card__action:hover > span:last-child,
+  .question:hover .question__ui,
   .hero-app:hover,
   .suggestion:hover,
   button.citation:hover {
     transform: none !important;
+  }
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content),
+  ::view-transition-group(page-content) {
+    animation: none !important;
   }
 }

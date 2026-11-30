@@ -32,7 +32,15 @@ This project is distributed under the MIT License (see `LICENSE.md`). The main d
 
 ## Fonts and visual assets
 
-The interface uses system fonts (Inter when available, Georgia for display headings) and original SVG/CSS artwork created for this project. No third-party brand assets are included. The Glina name and the Lina character are referenced only in the context of the Hacklab Glina 2026 challenge; this is an independent prototype.
+The interface self-hosts **DM Sans** and **Newsreader**, distributed under the SIL Open Font License 1.1. The license texts are included in `web/public/fonts/DM-Sans-OFL.txt` and `web/public/fonts/Newsreader-OFL.txt`. All other SVG/CSS artwork was created for this project.
+
+**Lina** is a third-party character supplied by Hacklab Glina for use in Hacklab projects. The official web PNGs are vendored locally from <https://hacklabglina.com/assets/img/lina/web/> (retrieved on 2026-11-30) so the demo does not hotlink another site. Her proportions and colors are preserved, and she is used only to explain cited statement data, never to recommend investments or invent rules.
+
+- Official character page: <https://hacklabglina.com/#lina>
+- Official kit: <https://hacklabglina.com/assets/img/lina/Lina_kit_Hacklab_Glina.zip>
+- Inspected kit SHA-256: `f8edc2076a282d2c23f98f13afb3958dde50630db8a07f724b2eff8edf99e005`
+
+The project's MIT license does **not** relicense the Lina character. The Hacklab page permits use in Hacklab projects but does not provide a standalone asset license or express permission for unrelated redistribution; confirm rights with the organizers before reusing the mascot outside the Hacklab context. This is an independent prototype and is not affiliated with Glina.
 
 ## Data
 

@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/app-shell";
+import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { useApi } from "@/hooks/use-api";
 import { useI18n } from "@/i18n";
 import { demoApi } from "@/services/demo-api";
@@ -9,7 +10,7 @@ export function AuditPage() {
 
   return (
     <AppShell active="audit">
-      <div className="container page">
+      <div className="container page" aria-busy={loading}>
         <div className="page-head">
           <div>
             <span className="eyebrow">{pick("Prova, não promessa", "Proof, not a promise")}</span>
@@ -32,7 +33,12 @@ export function AuditPage() {
           )}
         </div>
 
-        {loading && !data && <div className="card empty">{pick("Rodando a conferência…", "Running the check…")}</div>}
+        {loading && data && (
+          <RefreshBar label={pick("Atualizando a auditoria…", "Updating the audit…")} />
+        )}
+        {loading && !data && (
+          <PageSkeleton label={pick("Rodando a conferência…", "Running the check…")} />
+        )}
         {error && (
           <div className="card" role="alert">
             <h2 style={{ fontSize: "1.2rem" }}>{pick("Não consegui carregar a auditoria", "Could not load the audit")}</h2>
@@ -41,7 +47,7 @@ export function AuditPage() {
         )}
 
         {data && (
-          <div className="stack-lg">
+          <div className="stack-lg data-transition" key={locale}>
             <section className="stat-grid">
               <div className="big-stat">
                 <div className="k">{pick("Carteiras", "Portfolios")}</div>

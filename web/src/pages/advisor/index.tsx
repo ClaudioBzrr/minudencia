@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { AssistantPanel } from "@/components/assistant-panel";
+import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { useDemo } from "@/contexts/demo-context";
 import { useApi } from "@/hooks/use-api";
 import { useI18n } from "@/i18n";
@@ -54,7 +55,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
 
   return (
     <AppShell active={mode}>
-      <div className="container page">
+      <div className="container page" aria-busy={loading}>
         <div className="page-head">
           <div>
             <span className="eyebrow">{mode === "manager" ? pick("Consolidação", "Consolidation") : pick("Escopo do assessor", "Advisor scope")}</span>
@@ -81,7 +82,12 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
           </div>
         </div>
 
-        {loading && !data && <div className="card empty">{pick("Carregando a carteira…", "Loading the portfolio…")}</div>}
+        {loading && data && (
+          <RefreshBar label={pick("Atualizando a carteira…", "Updating the portfolio…")} />
+        )}
+        {loading && !data && (
+          <PageSkeleton label={pick("Carregando a carteira…", "Loading the portfolio…")} />
+        )}
         {error && (
           <div className="card" role="alert">
             <h2 style={{ fontSize: "1.2rem" }}>{pick("Não consegui carregar a carteira", "Could not load the portfolio")}</h2>
@@ -90,7 +96,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
         )}
 
         {data && (
-          <div className="stack-lg">
+          <div className="stack-lg data-transition" key={data.month}>
             <section className="stat-grid">
               <div className="big-stat">
                 <div className="k">{pick("Patrimônio consolidado", "Consolidated assets")}</div>

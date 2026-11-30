@@ -39,6 +39,7 @@
 | **Traceability** | Every component and every assistant answer points to the statement line (`line 4`, `line 5`…), with visual highlighting. |
 | **Negative month** | Explains losses transparently: fund, dollar, fees and the contribution effect on the balance. |
 | **Ask the statement** | Natural-language assistant that answers with a citation, gives no advice and refuses when the data is insufficient. |
+| **Lina** | Official Hacklab mascot used as the assistant guide, with welcome, explaining, thinking and alert poses. |
 | **Advisor** | Consolidated portfolio, clients with a negative month, out-of-standard fees, contribution ranking and advisor-scoped access. |
 | **Manager** | Consolidation of both agencies, ranking by agency and by advisor. |
 | **Audit** | Accounting identity, formulas, per-portfolio checksum and a reconciliation report for every month. |

@@ -35,7 +35,7 @@ export function HistoryChart({
       <svg
         className="chart-svg"
         viewBox={`0 0 ${width} ${height}`}
-        role="img"
+        role="group"
         aria-label={pick(
           `Patrimônio em reais ao longo de ${months.length} meses. Mês selecionado: ${selected}.`,
           `Portfolio value in BRL over ${months.length} months. Selected month: ${selected}.`,
@@ -56,18 +56,32 @@ export function HistoryChart({
         {months.map((month, index) => {
           const isSelected = month.month === selected;
           const negative = Number(month.resultBrl) < 0;
+          const label = `${monthShort(month.month)}: ${brl(month.closingBrl)} · ${pick("resultado", "result")} ${signed(month.resultBrl)}`;
           return (
-            <g key={month.month}>
+            <g
+              key={month.month}
+              className={`chart-point ${isSelected ? "is-selected" : ""}`}
+              role="button"
+              tabIndex={0}
+              aria-label={`${pick("Abrir", "Open")} ${label}`}
+              aria-pressed={isSelected}
+              onClick={() => onSelect(month.month)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                onSelect(month.month);
+              }}
+            >
+              <circle className="chart-dot-hit" cx={x(index)} cy={y(Number(month.closingBrl))} r={22} />
               <circle
                 className={`chart-dot ${negative ? "chart-dot--negative" : ""} ${isSelected ? "chart-dot--active" : ""}`}
                 cx={x(index)}
                 cy={y(Number(month.closingBrl))}
                 r={isSelected ? 5 : 3.4}
-              >
-                <title>{`${monthShort(month.month)}: ${brl(month.closingBrl)} · ${pick("resultado", "result")} ${signed(month.resultBrl)}`}</title>
-              </circle>
+                pointerEvents="none"
+              />
               {index % 2 === 0 && (
-                <text className="chart-label" x={x(index)} y={height - 14} textAnchor="middle">
+                <text className="chart-label" x={x(index)} y={height - 14} textAnchor="middle" pointerEvents="none">
                   {monthShort(month.month)}
                 </text>
               )}
