@@ -28,7 +28,7 @@ await page.getByRole("heading", { name: /Extrato de investimento/ }).waitFor();
 await page.screenshot({ path: "smoke-mobile-landing.png", fullPage: true });
 console.log("landing", await overflow());
 
-await page.getByRole("button", { name: "Ver o extrato da Marina", exact: true }).click();
+await page.locator(".hero-copy").getByRole("button", { name: "Ver o extrato da Marina" }).click();
 await page.waitForURL("**/app");
 await page.getByRole("heading", { name: /Olá, Marina/ }).waitFor();
 await page.getByText("De onde veio o resultado").waitFor();

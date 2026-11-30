@@ -27,7 +27,7 @@ export function AppShell({ active, children }: { active: Active; children: React
       <a className="skip-link" href="#main">Ir para o conteúdo</a>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to={homeForRole(profile.role)} className="brand" aria-label="Extrato que se explica — início">
+          <Link to={homeForRole(profile.role)} className="brand">
             <span className="brand-mark" aria-hidden="true">
               E
             </span>

@@ -47,7 +47,7 @@ export function HistoryChart({
           return <line key={fraction} className="chart-grid" x1={padX} x2={width - padX} y1={lineY} y2={lineY} />;
         })}
         <path className="chart-area" d={area} fill={`url(#${gradientId})`} />
-        <polyline className="chart-line" points={points} />
+        <polyline key={selected} className="chart-line" points={points} pathLength={1} />
         {months.map((month, index) => {
           const isSelected = month.month === selected;
           const negative = Number(month.resultBrl) < 0;
@@ -72,7 +72,7 @@ export function HistoryChart({
       </svg>
       <details className="chart-table small muted">
         <summary>Ver os 12 meses em tabela</summary>
-        <div className="table-wrap" style={{ marginTop: 10 }}>
+        <div className="table-wrap" style={{ marginTop: 10 }} tabIndex={0} role="region" aria-label="Tabela dos 12 meses">
           <table className="data">
             <caption className="sr-only">Patrimônio e resultado por mês</caption>
             <thead>

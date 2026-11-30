@@ -161,7 +161,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                     </div>
                   </div>
 
-                  <div className="table-wrap">
+                  <div className="table-wrap" tabIndex={0} role="region" aria-label="Tabela de clientes. Deslize ou use as setas para ver resultado, taxas e alertas.">
                     <table className="data">
                       <caption className="sr-only">Clientes, patrimônio, resultado e sinais de atenção</caption>
                       <thead>

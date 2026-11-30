@@ -1,0 +1,146 @@
+/* Motion: entrance, attribution bars, chart draw, hover — all reversible. */
+
+@keyframes grow-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app-preview__bar-fill,
+.wf-bar,
+.question__bar-fill,
+.band-dark__bar {
+  transform-origin: left center;
+  animation: grow-bar 700ms var(--ease-out) both;
+}
+
+.app-preview__bar-fill--negative,
+.wf-bar--neg,
+.band-dark__bar--negative {
+  transform-origin: right center;
+}
+
+.band-dark__bar { animation-delay: 120ms; }
+
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw-line 1100ms 180ms var(--ease-out) both;
+}
+
+.chart-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
+}
+.chart-dot:hover { transform: scale(1.5); }
+
+.table.data tbody tr { transition: background-color 140ms ease; }
+.table.data tbody tr:hover:not(.is-highlight):not(.is-active) td { background: var(--surface-2); }
+
+.advisor-demo__row:not(.advisor-demo__row--head) { transition: background-color 140ms ease; }
+.advisor-demo__row:not(.advisor-demo__row--head):hover { background: var(--surface-2); }
+
+.citation { transition: border-color 160ms ease, transform 160ms var(--ease-out); }
+button.citation:hover { transform: translateY(-1px); }
+
+.suggestion { transition: transform 160ms var(--ease-out), border-color 160ms ease, color 160ms ease; }
+.suggestion:hover { transform: translateY(-1px); }
+
+.filter-chip { transition: background-color 160ms ease, color 160ms ease; }
+
+.link-button {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 160ms var(--ease-out), color 160ms ease;
+}
+.link-button:hover { background-size: 100% 1px; }
+
+.role-card {
+  cursor: default;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.role-card:hover { transform: none; border-color: var(--line-strong); box-shadow: none; }
+.role-card:focus-within { border-color: var(--green); box-shadow: var(--shadow-md); }
+
+.role-card__action {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.role-card__action:hover { color: var(--green-2); }
+.role-card__action > span:last-child { transition: transform 160ms var(--ease-out); }
+.role-card__action:hover > span:last-child { transform: translateX(3px); }
+.role-card__action:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.msg { animation: msg-in 240ms var(--ease-out) both; }
+.hero-facts { animation: rise-in 700ms 220ms var(--ease-out) both; }
+
+.hero-app { transition: transform 240ms var(--ease-out); }
+.hero-app:hover { transform: translateY(-2px); }
+
+.app-preview { transition: box-shadow 240ms ease; }
+.app-preview:hover { box-shadow: 0 24px 60px rgba(20, 32, 28, 0.14); }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-preview__bar-fill,
+  .wf-bar,
+  .question__bar-fill,
+  .band-dark__bar,
+  .chart-line,
+  .msg,
+  .hero-facts {
+    animation: none !important;
+  }
+  .app-preview__bar-fill,
+  .wf-bar,
+  .question__bar-fill,
+  .band-dark__bar {
+    transform: none !important;
+  }
+  .chart-line { stroke-dashoffset: 0 !important; }
+  .chart-dot,
+  .citation,
+  .suggestion,
+  .filter-chip,
+  .link-button,
+  .role-card,
+  .role-card__action > span:last-child,
+  .hero-app,
+  .app-preview {
+    transition: none !important;
+  }
+  .chart-dot:hover,
+  .role-card:hover,
+  .role-card__action:hover > span:last-child,
+  .hero-app:hover,
+  .suggestion:hover,
+  button.citation:hover {
+    transform: none !important;
+  }
+}

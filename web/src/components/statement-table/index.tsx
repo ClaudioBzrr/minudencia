@@ -32,7 +32,7 @@ export function StatementTable({
   }, [activeLine]);
 
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Tabela do extrato. Deslize ou use as setas para ver todas as colunas.">
       <table className="data">
         <caption className="sr-only">Linhas do extrato com valores em reais e dólares</caption>
         <thead>

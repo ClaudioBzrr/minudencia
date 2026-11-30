@@ -20,6 +20,7 @@ This project is distributed under the MIT License (see `LICENSE.md`). The main d
 | Helmet / CORS / cookie-parser / express-rate-limit | MIT | API hardening |
 | Winston / Morgan | MIT | Server logs |
 | Playwright Core | Apache-2.0 | Browser smoke tests |
+| axe-core | MPL-2.0 | Automated accessibility checks |
 
 ## Infrastructure
 

@@ -143,9 +143,12 @@ docker compose exec web npm run build
 
 # smoke real de navegador (Chrome instalado)
 cd web && node scripts/smoke.mjs
+
+# acessibilidade: axe-core em landing, investidor, extrato, auditoria, assessor e gestor
+cd web && node scripts/a11y.mjs
 ```
 
-O smoke cobre: landing → investidor → pergunta negativa → citação → extrato → auditoria → troca para assessor → troca para gestor. O script mobile verifica overflow horizontal em 390 px.
+O smoke cobre: landing → investidor → pergunta negativa → citação → extrato → auditoria → troca para assessor → troca para gestor. O script mobile verifica overflow horizontal em 390 px. O `a11y.mjs` exige zero violações sérias/críticas no axe, testa o skip link, o foco visível, `prefers-reduced-motion` e o overflow mobile.
 
 ## Limitações e honestidade
 

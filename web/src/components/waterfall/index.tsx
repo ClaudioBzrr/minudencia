@@ -19,7 +19,7 @@ export function Waterfall({ summary }: { summary: Summary }) {
   const max = Math.max(1, ...values.map((value) => Math.abs(value)));
 
   return (
-    <div className="waterfall" aria-label="De onde veio o resultado do mês">
+    <div className="waterfall" key={summary.month} aria-label="De onde veio o resultado do mês">
       {ROWS.map((row, index) => {
         const raw = values[index];
         const value = row.key === "feesBrl" ? -raw : raw;

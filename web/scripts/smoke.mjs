@@ -26,7 +26,7 @@ try {
   console.log("landing ok");
   await shot("landing");
 
-  await page.getByRole("button", { name: "Ver o extrato da Marina", exact: true }).click();
+  await page.locator(".hero-copy").getByRole("button", { name: "Ver o extrato da Marina" }).click();
   await page.waitForURL("**/app", { timeout: 15000 });
   await page.getByRole("heading", { name: /Olá, Marina/ }).waitFor();
   await page.getByRole("heading", { name: "De onde veio o resultado" }).waitFor();

@@ -64,7 +64,7 @@ export function LandingPage() {
       <header className="landing-nav">
         <a className="skip-link" href="#top">Ir para o conteúdo</a>
         <div className="container landing-nav__inner">
-          <Link to="/" className="brand" aria-label="Extrato que se explica">
+          <Link to="/" className="brand">
             <span className="brand-mark" aria-hidden="true">E</span>
             <span>
               <span className="brand-name">Extrato que se explica</span>
@@ -81,7 +81,7 @@ export function LandingPage() {
         </div>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="hero hero--landing container">
           <div className="hero-main">
             <div className="hero-copy hero-enter">
@@ -400,21 +400,23 @@ export function LandingPage() {
 
           <div className="role-grid">
             {MAIN_ROLES.map((role) => (
-              <button
+              <article
                 key={role.key}
-                type="button"
                 className="role-card"
-                onClick={() => void start(role.key)}
-                disabled={loadingKey !== null}
               >
                 <span className="role-tag">{role.tag}</span>
                 <h3>{role.title}</h3>
                 <p>{role.text}</p>
-                <span className="role-card__action">
-                  {loadingKey === role.key ? "Abrindo…" : role.action}
+                <button
+                  type="button"
+                  className="role-card__action"
+                  onClick={() => void start(role.key)}
+                  disabled={loadingKey !== null}
+                >
+                  <span>{loadingKey === role.key ? "Abrindo…" : role.action}</span>
                   <span aria-hidden="true">→</span>
-                </span>
-              </button>
+                </button>
+              </article>
             ))}
           </div>
 
