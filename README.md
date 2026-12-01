@@ -19,6 +19,7 @@
 - **Sem login, sem instalação, sem cadastro.** Todos os dados são fictícios e o ambiente é read-only.
 - **Perfis:** `marina`, `rafael`, `lucia`, `ana`, `bruno`, `carla`.
 - **Idioma:** use o seletor **PT / EN** no cabeçalho. Português é o padrão; a escolha fica salva no navegador e vale para a UI, o assistente, o PDF e as fórmulas da auditoria.
+- **Assistente:** botão flutuante da Lina no canto. No desktop, o chat abre sozinho no primeiro acesso ao extrato do investidor, uma vez por sessão; no mobile, fica só o botão.
 
 ### Roteiro de 2 minutos
 

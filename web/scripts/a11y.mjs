@@ -7,6 +7,13 @@ const axeSource = fs.readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 
 const browser = await chromium.launch({ executablePath, headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+await context.addInitScript(() => {
+  try {
+    sessionStorage.setItem("minudencia.assistant.auto-opened", "1");
+  } catch {
+    // Ignore storage restrictions.
+  }
+});
 const page = await context.newPage();
 
 const violations = [];

@@ -80,7 +80,6 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
               </select>
             </div>
             <span className="pill pill--green">{pick("Escopo por perfil", "Scope by profile")}</span>
-            <AssistantDrawer mode="advisor" month={month} />
           </div>
         </div>
 
@@ -286,6 +285,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                 </div>
           </div>
         )}
+        {data && <AssistantDrawer mode="advisor" month={month} />}
       </div>
     </AppShell>
   );

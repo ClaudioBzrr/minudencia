@@ -19,6 +19,7 @@
 - **No login, no install, no sign-up.** All data is fictional and the environment is read-only.
 - **Profiles:** `marina`, `rafael`, `lucia`, `ana`, `bruno`, `carla`.
 - **Language:** use the **PT / EN** switch in the header. Portuguese is the default; the choice is stored in the browser and applies to the UI, the assistant, the PDF and the audit formulas.
+- **Assistant:** Lina floating button in the corner. On desktop, the chat opens automatically on the first investor statement visit, once per session; on mobile, only the button is shown.
 
 ### Two-minute walkthrough
 

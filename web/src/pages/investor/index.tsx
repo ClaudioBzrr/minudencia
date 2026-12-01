@@ -63,7 +63,6 @@ export function InvestorDashboardPage() {
             )}
             {data && (
               <>
-                <AssistantDrawer mode="investor" month={data.month} />
                 <a
                   className="button button--ghost button--small pdf-link"
                   href={demoApi.statementPdfUrl(data.month, locale)}
@@ -221,6 +220,7 @@ export function InvestorDashboardPage() {
                 </section>
           </div>
         )}
+        {data && <AssistantDrawer mode="investor" month={data.month} />}
       </div>
     </AppShell>
   );

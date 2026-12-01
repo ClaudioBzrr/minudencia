@@ -5,6 +5,13 @@ const baseURL = process.env.BASE_URL ?? "http://localhost:5173";
 
 const browser = await chromium.launch({ executablePath, headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+await context.addInitScript(() => {
+  try {
+    sessionStorage.setItem("minudencia.assistant.auto-opened", "1");
+  } catch {
+    // Ignore storage restrictions.
+  }
+});
 const page = await context.newPage();
 
 const errors = [];
