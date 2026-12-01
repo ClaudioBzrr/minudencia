@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n, type Locale } from "@/i18n";
-import { brl, pct } from "@/utils/format";
+import { brl, pct, usd } from "@/utils/format";
 
-type CountUpFormat = "brl" | "signed" | "int" | "pct";
+type CountUpFormat = "brl" | "signed" | "int" | "pct" | "usd";
 
 const DURATION = 700;
 
@@ -15,6 +15,7 @@ function formatValue(value: number, format: CountUpFormat, locale: Locale): stri
     return `${sign}${brl(Math.abs(value))}`;
   }
   if (format === "pct") return pct(value);
+  if (format === "usd") return usd(value);
   return brl(value);
 }
 
@@ -27,10 +28,12 @@ export function CountUp({
   value,
   format,
   className,
+  inline = false,
 }: {
   value: number;
   format: CountUpFormat;
   className?: string;
+  inline?: boolean;
 }) {
   const { locale } = useI18n();
   const [reduced, setReduced] = useState(
@@ -79,7 +82,7 @@ export function CountUp({
   }, [value, reduced]);
 
   return (
-    <span className={className} style={{ display: "block" }}>
+    <span className={className} style={inline ? undefined : { display: "block" }}>
       <span aria-hidden="true">{formatValue(display, format, locale)}</span>
       <span className="sr-only">{formatValue(value, format, locale)}</span>
     </span>

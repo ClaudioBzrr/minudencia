@@ -143,9 +143,9 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
               )}
             </div>
 
-            <div className="layout-main-aside">
-              <div className="stack-lg">
-                <section className="card">
+            <AssistantPanel mode="advisor" month={data.month} variant="inline" />
+
+            <section className="card">
                   <div className="table-title">
                     <div>
                       <h2>{pick("Clientes", "Clients")}</h2>
@@ -285,12 +285,6 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                     </div>
                   </section>
                 </div>
-              </div>
-
-              <aside className="aside-sticky">
-                <AssistantPanel mode="advisor" month={data.month} />
-              </aside>
-            </div>
           </div>
         )}
       </div>

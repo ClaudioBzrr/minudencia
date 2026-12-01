@@ -46,16 +46,20 @@ const SUGGESTIONS: Record<"investor" | "advisor", { pt: string[]; en: string[] }
 export function AssistantPanel({
   mode,
   month,
+  variant = "sidebar",
 }: {
   mode: "investor" | "advisor";
   month: string;
+  variant?: "sidebar" | "inline";
 }) {
   const navigate = useNavigate();
   const { locale, pick } = useI18n();
+  const inline = variant === "inline";
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
+  const hasConversation = messages.length > 1;
 
   useEffect(() => {
     setMessages([
@@ -76,7 +80,13 @@ export function AssistantPanel({
   }, [mode, month, locale, pick]);
 
   useEffect(() => {
-    if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
+    const log = logRef.current;
+    if (!log) return;
+    const last = log.lastElementChild as HTMLElement | null;
+    if (!last) return;
+    const logRect = log.getBoundingClientRect();
+    const lastRect = last.getBoundingClientRect();
+    log.scrollTop += lastRect.top - logRect.top - 8;
   }, [messages, loading]);
 
   const ask = async (question: string) => {
@@ -119,7 +129,10 @@ export function AssistantPanel({
   };
 
   return (
-    <section className="assistant" aria-label={pick("Assistente do extrato", "Statement assistant")}>
+    <section
+      className={`assistant${inline ? " assistant--inline" : ""}`}
+      aria-label={pick("Assistente do extrato", "Statement assistant")}
+    >
       <div className="assistant-head">
         <div className="assistant-identity">
           <img
@@ -143,7 +156,13 @@ export function AssistantPanel({
         <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
       </div>
 
-      <div className="assistant-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions">
+      <div
+        className={`assistant-log${inline && !hasConversation ? " assistant-log--empty" : ""}`}
+        ref={logRef}
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+      >
         {messages.map((message, index) => (
           <div
             key={`${message.role}-${index}`}
@@ -220,51 +239,53 @@ export function AssistantPanel({
         )}
       </div>
 
-      <div
-        className="assistant-suggestions"
-        aria-label={pick("Perguntas sugeridas", "Suggested questions")}
-      >
-        {SUGGESTIONS[mode][locale].map((suggestion) => (
-          <button
-            key={suggestion}
-            type="button"
-            className="suggestion"
-            onClick={() => void ask(suggestion)}
-            disabled={loading}
-          >
-            {suggestion}
-          </button>
-        ))}
-      </div>
+      <div className="assistant-compose">
+        <div
+          className="assistant-suggestions"
+          aria-label={pick("Perguntas sugeridas", "Suggested questions")}
+        >
+          {SUGGESTIONS[mode][locale].map((suggestion) => (
+            <button
+              key={suggestion}
+              type="button"
+              className="suggestion"
+              onClick={() => void ask(suggestion)}
+              disabled={loading}
+            >
+              {suggestion}
+            </button>
+          ))}
+        </div>
 
-      <form
-        className="assistant-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void ask(input);
-        }}
-      >
-        <label className="sr-only" htmlFor={`assistant-input-${mode}`}>
-          {pick("Sua pergunta sobre o extrato", "Your question about the statement")}
-        </label>
-        <input
-          id={`assistant-input-${mode}`}
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          placeholder={pick("Ex.: por que novembro foi negativo?", "E.g.: why was November negative?")}
-          maxLength={500}
-          autoComplete="off"
-        />
-        <button type="submit" disabled={loading || input.trim().length < 2}>
-          {pick("Perguntar", "Ask")}
-        </button>
-      </form>
-      <div className="assistant-foot">
-        {pick(
-          "O assistente não dá recomendação, não prevê mercado e se recusa a responder quando os dados não bastam.",
-          "The assistant does not recommend investments, does not forecast the market and refuses to answer when the data is insufficient.",
-        )}
-        {month ? ` ${pick("Mês em análise", "Month under review")}: ${monthLabel(month)}.` : ""}
+        <form
+          className="assistant-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void ask(input);
+          }}
+        >
+          <label className="sr-only" htmlFor={`assistant-input-${mode}`}>
+            {pick("Sua pergunta sobre o extrato", "Your question about the statement")}
+          </label>
+          <input
+            id={`assistant-input-${mode}`}
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder={pick("Ex.: por que o mês caiu?", "E.g.: why did it fall?")}
+            maxLength={500}
+            autoComplete="off"
+          />
+          <button type="submit" disabled={loading || input.trim().length < 2}>
+            {pick("Perguntar", "Ask")}
+          </button>
+        </form>
+        <div className="assistant-foot">
+          {pick(
+            "O assistente não dá recomendação, não prevê mercado e se recusa a responder quando os dados não bastam.",
+            "The assistant does not recommend investments, does not forecast the market and refuses to answer when the data is insufficient.",
+          )}
+          {month ? ` ${pick("Mês em análise", "Month under review")}: ${monthLabel(month)}.` : ""}
+        </div>
       </div>
     </section>
   );

@@ -33,9 +33,9 @@ try {
   await page.getByRole("heading", { name: "Where the result came from" }).waitFor();
   const narrative = await page.locator(".narrative").first().innerText();
   assert.match(narrative, /Your result in/);
-  const patrimony = await page.locator(".patrimony").first().innerText();
+  const patrimony = await page.locator(".patrimony .sr-only").first().innerText();
   assert.match(patrimony, /^R\$\d{1,3}(,\d{3})*\.\d{2}$/);
-  const usdLine = await page.locator(".patrimony-usd").first().innerText();
+  const usdLine = await page.locator(".patrimony-usd .sr-only").first().innerText();
   assert.match(usdLine, /^US\$ \d{1,3}(,\d{3})*\.\d{2}/);
   console.log("investor EN ok");
 

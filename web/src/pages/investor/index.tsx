@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 import { AssistantPanel } from "@/components/assistant-panel";
+import { CountUp } from "@/components/count-up";
 import { HistoryChart } from "@/components/history-chart";
 import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { StatementTable } from "@/components/statement-table";
@@ -10,7 +11,7 @@ import { useDemo } from "@/contexts/demo-context";
 import { useApi } from "@/hooks/use-api";
 import { useI18n } from "@/i18n";
 import { demoApi } from "@/services/demo-api";
-import { brl, monthLabel, monthShort, pct, signed, tone, usd } from "@/utils/format";
+import { brl, monthLabel, monthShort, pct, signed, tone } from "@/utils/format";
 
 export function InvestorDashboardPage() {
   const { profile } = useDemo();
@@ -103,8 +104,11 @@ export function InvestorDashboardPage() {
                     {summary.reconciled ? pick("✓ Fecha", "✓ Balanced") : pick("⚠ Divergência", "⚠ Mismatch")}
                   </span>
                 </div>
-                <div className="patrimony">{brl(summary.closingBrl)}</div>
-                <div className="patrimony-usd">{usd(summary.closingUsd)} {pick("em cotas", "in units")}</div>
+                <CountUp className="patrimony" value={Number(summary.closingBrl)} format="brl" />
+                <div className="patrimony-usd">
+                  <CountUp inline value={Number(summary.closingUsd)} format="usd" />{" "}
+                  {pick("em cotas", "in units")}
+                </div>
                 <p className="narrative">{summary.narrative}</p>
                 <div className="summary-foot">
                   <span className={`pill ${tone(summary.resultBrl) === "negative" ? "pill--coral" : "pill--green"}`}>
@@ -118,22 +122,30 @@ export function InvestorDashboardPage() {
               <div className="summary-side">
                 <div className="mini-stat">
                   <div className="k">{pick("Variação do mês", "Change for the month")}</div>
-                  <div className={`v ${tone(summary.changeBrl)}`}>{signed(summary.changeBrl)}</div>
+                  <CountUp
+                    className={`v ${tone(summary.changeBrl)}`}
+                    value={Number(summary.changeBrl)}
+                    format="signed"
+                  />
                   <div className="d">{pick("inclui aportes e resgates", "includes contributions and redemptions")}</div>
                 </div>
                 <div className="mini-stat">
                   <div className="k">{pick("Resultado do mês", "Result for the month")}</div>
-                  <div className={`v ${tone(summary.resultBrl)}`}>{signed(summary.resultBrl)}</div>
+                  <CountUp
+                    className={`v ${tone(summary.resultBrl)}`}
+                    value={Number(summary.resultBrl)}
+                    format="signed"
+                  />
                   <div className="d">{pick("fundo + dólar − taxas", "fund + dollar − fees")}</div>
                 </div>
                 <div className="mini-stat">
                   <div className="k">{pick("Aporte do mês", "Contributions this month")}</div>
-                  <div className="v">{brl(summary.contributionsBrl)}</div>
+                  <CountUp className="v" value={Number(summary.contributionsBrl)} format="brl" />
                   <div className="d">{pick("não é rendimento", "not investment return")}</div>
                 </div>
                 <div className="mini-stat">
                   <div className="k">{pick("Resgate do mês", "Redemptions this month")}</div>
-                  <div className="v">{brl(summary.redemptionsBrl)}</div>
+                  <CountUp className="v" value={Number(summary.redemptionsBrl)} format="brl" />
                   <div className="d">{pick("saída de capital", "capital withdrawn")}</div>
                 </div>
               </div>
@@ -161,9 +173,9 @@ export function InvestorDashboardPage() {
               </p>
             </div>
 
-            <div className="layout-main-aside">
-              <div className="stack-lg">
-                <section className="card">
+            <AssistantPanel mode="investor" month={data.month} variant="inline" />
+
+            <section className="card">
                   <div className="table-title">
                     <div>
                       <h2>{pick("De onde veio o resultado", "Where the result came from")}</h2>
@@ -208,12 +220,6 @@ export function InvestorDashboardPage() {
                       : pick("Carregando as linhas do extrato…", "Loading statement lines…")}
                   </p>
                 </section>
-              </div>
-
-              <aside className="aside-sticky">
-                <AssistantPanel mode="investor" month={data.month} />
-              </aside>
-            </div>
           </div>
         )}
       </div>
