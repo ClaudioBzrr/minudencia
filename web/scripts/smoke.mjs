@@ -34,6 +34,7 @@ try {
   console.log("investor dashboard ok");
   await shot("investor");
 
+  await page.getByRole("button", { name: "Pergunte ao extrato" }).click();
   await page.getByRole("button", { name: "Por que setembro foi negativo?" }).click();
   await page.getByText(/Em setembro de 2026, seu resultado foi negativo/).waitFor({ timeout: 15000 });
   const citation = page.locator("button.citation").first();

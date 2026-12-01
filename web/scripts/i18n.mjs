@@ -39,6 +39,7 @@ try {
   assert.match(usdLine, /^US\$ \d{1,3}(,\d{3})*\.\d{2}/);
   console.log("investor EN ok");
 
+  await page.getByRole("button", { name: "Ask the statement" }).click();
   await page.getByLabel("Your question about the statement").fill("How much did I pay in fees?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await page.getByText(/You paid .* in fees/).waitFor({ timeout: 15000 });

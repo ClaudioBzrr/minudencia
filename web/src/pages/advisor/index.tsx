@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
-import { AssistantPanel } from "@/components/assistant-panel";
+import { AssistantDrawer } from "@/components/assistant-drawer";
 import { CountUp } from "@/components/count-up";
 import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { useDemo } from "@/contexts/demo-context";
@@ -80,6 +80,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
               </select>
             </div>
             <span className="pill pill--green">{pick("Escopo por perfil", "Scope by profile")}</span>
+            <AssistantDrawer mode="advisor" month={month} />
           </div>
         </div>
 
@@ -142,8 +143,6 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                 </span>
               )}
             </div>
-
-            <AssistantPanel mode="advisor" month={data.month} variant="inline" />
 
             <section className="card">
                   <div className="table-title">

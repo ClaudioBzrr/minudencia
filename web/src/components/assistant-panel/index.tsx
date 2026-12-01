@@ -47,14 +47,16 @@ export function AssistantPanel({
   mode,
   month,
   variant = "sidebar",
+  onClose,
 }: {
   mode: "investor" | "advisor";
   month: string;
-  variant?: "sidebar" | "inline";
+  variant?: "sidebar" | "drawer";
+  onClose?: () => void;
 }) {
   const navigate = useNavigate();
   const { locale, pick } = useI18n();
-  const inline = variant === "inline";
+  const drawer = variant === "drawer";
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -131,7 +133,7 @@ export function AssistantPanel({
 
   return (
     <section
-      className={`assistant${inline ? " assistant--inline" : ""}`}
+      className={`assistant${drawer ? " assistant--chat assistant--drawer" : ""}`}
       aria-label={pick("Assistente do extrato", "Statement assistant")}
     >
       <div className="assistant-head">
@@ -161,6 +163,16 @@ export function AssistantPanel({
             </button>
           )}
           <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
+          {onClose && (
+            <button
+              type="button"
+              className="assistant-close"
+              onClick={onClose}
+              aria-label={pick("Fechar assistente", "Close assistant")}
+            >
+              ×
+            </button>
+          )}
         </div>
       </div>
 

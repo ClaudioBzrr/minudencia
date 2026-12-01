@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
-import { AssistantPanel } from "@/components/assistant-panel";
+import { AssistantDrawer } from "@/components/assistant-drawer";
 import { CountUp } from "@/components/count-up";
 import { HistoryChart } from "@/components/history-chart";
 import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
@@ -63,6 +63,7 @@ export function InvestorDashboardPage() {
             )}
             {data && (
               <>
+                <AssistantDrawer mode="investor" month={data.month} />
                 <a
                   className="button button--ghost button--small pdf-link"
                   href={demoApi.statementPdfUrl(data.month, locale)}
@@ -172,8 +173,6 @@ export function InvestorDashboardPage() {
                       : `Deste movimento de ${signed(summary.changeBrl)}, ${brl(Math.abs(netFlow))} saíram em resgates líquidos. O investimento ${Number(summary.resultBrl) >= 0 ? "contribuiu com" : "custou"} ${signed(summary.resultBrl)}.`}
               </p>
             </div>
-
-            <AssistantPanel mode="investor" month={data.month} variant="inline" />
 
             <section className="card">
                   <div className="table-title">
