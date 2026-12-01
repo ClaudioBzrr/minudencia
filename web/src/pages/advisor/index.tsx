@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { AssistantPanel } from "@/components/assistant-panel";
+import { CountUp } from "@/components/count-up";
 import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { useDemo } from "@/contexts/demo-context";
 import { useApi } from "@/hooks/use-api";
@@ -100,22 +101,30 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
             <section className="stat-grid">
               <div className="big-stat">
                 <div className="k">{pick("Patrimônio consolidado", "Consolidated assets")}</div>
-                <div className="v">{brl(data.totals.closingBrl)}</div>
+                <CountUp className="v" value={Number(data.totals.closingBrl)} format="brl" />
                 <div className="d">{data.totals.clients} {pick("clientes em", "clients in")} {monthLabel(data.month)}</div>
               </div>
               <div className="big-stat">
                 <div className="k">{pick("Resultado do mês", "Monthly result")}</div>
-                <div className={`v ${Number(data.totals.resultBrl) >= 0 ? "positive" : "negative"}`}>{signed(data.totals.resultBrl)}</div>
+                <CountUp
+                  className={`v ${Number(data.totals.resultBrl) >= 0 ? "positive" : "negative"}`}
+                  value={Number(data.totals.resultBrl)}
+                  format="signed"
+                />
                 <div className="d">{pick("fundo + dólar − taxas", "fund + dollar − fees")}</div>
               </div>
               <div className="big-stat">
                 <div className="k">{pick("Captação e resgates", "Contributions and redemptions")}</div>
-                <div className="v">{brl(data.totals.contributionsBrl)}</div>
+                <CountUp className="v" value={Number(data.totals.contributionsBrl)} format="brl" />
                 <div className="d">{pick("resgates", "redemptions")} {brl(data.totals.redemptionsBrl)}</div>
               </div>
               <div className="big-stat">
                 <div className="k">{pick("Clientes com mês negativo", "Clients with a negative month")}</div>
-                <div className={`v ${data.totals.negativeMonths > 0 ? "negative" : "positive"}`}>{data.totals.negativeMonths}</div>
+                <CountUp
+                  className={`v ${data.totals.negativeMonths > 0 ? "negative" : "positive"}`}
+                  value={data.totals.negativeMonths}
+                  format="int"
+                />
                 <div className="d">{pick("taxas totais", "total fees")} {brl(data.totals.feesBrl)}</div>
               </div>
             </section>

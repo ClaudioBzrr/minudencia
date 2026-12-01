@@ -141,7 +141,7 @@
   line-height: 1;
   letter-spacing: -0.04em;
   margin-top: 6px;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .app-preview__sub { color: var(--muted); font-size: 0.8rem; margin-top: 5px; }
 .app-preview__delta { text-align: right; font-size: 0.76rem; color: var(--muted); }
@@ -269,7 +269,7 @@
   font-size: 1.7rem;
   line-height: 1;
   letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .question__pair {
   display: flex;
@@ -552,7 +552,7 @@
   font-size: clamp(3rem, 6vw, 5rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--green);
 }
 .proof-stamp__label { color: var(--muted); font-size: 0.9rem; }

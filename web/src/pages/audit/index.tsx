@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/app-shell";
+import { CountUp } from "@/components/count-up";
 import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { useApi } from "@/hooks/use-api";
 import { useI18n } from "@/i18n";
@@ -51,22 +52,26 @@ export function AuditPage() {
             <section className="stat-grid">
               <div className="big-stat">
                 <div className="k">{pick("Carteiras", "Portfolios")}</div>
-                <div className="v">{data.totals.portfolios}</div>
+                <CountUp className="v" value={data.totals.portfolios} format="int" />
                 <div className="d">{pick("3 perfis detalhados + 9 sintéticos", "3 detailed profiles + 9 synthetic")}</div>
               </div>
               <div className="big-stat">
                 <div className="k">{pick("Meses verificados", "Months verified")}</div>
-                <div className="v">{data.totals.months}</div>
+                <CountUp className="v" value={data.totals.months} format="int" />
                 <div className="d">{pick("12 meses × 12 carteiras", "12 months × 12 portfolios")}</div>
               </div>
               <div className="big-stat">
                 <div className="k">{pick("Reconciliados", "Reconciled")}</div>
-                <div className="v positive">{data.totals.reconciled}</div>
+                <CountUp className="v positive" value={data.totals.reconciled} format="int" />
                 <div className="d">{pick("diferença máxima tolerada: R$ 0,05", "maximum tolerated difference: R$ 0.05")}</div>
               </div>
               <div className="big-stat">
                 <div className="k">{pick("Falhas", "Failures")}</div>
-                <div className={`v ${data.totals.failed === 0 ? "positive" : "negative"}`}>{data.totals.failed}</div>
+                <CountUp
+                  className={`v ${data.totals.failed === 0 ? "positive" : "negative"}`}
+                  value={data.totals.failed}
+                  format="int"
+                />
                 <div className="d">{pick("qualquer falha quebra o CI", "any failure breaks CI")}</div>
               </div>
             </section>

@@ -375,7 +375,7 @@ img, svg { max-width: 100%; display: block; }
 .statement-meta { text-align: right; font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
 .statement-big { margin: 22px 0 6px; }
 .statement-big .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 750; }
-.statement-big .value { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.04em; }
+.statement-big .value { font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; }
 .statement-big .sub { font-size: 0.8rem; color: var(--muted); }
 .statement-rule { height: 1px; background: var(--line); margin: 16px 0; }
 .statement-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 0.8rem; }
@@ -454,7 +454,7 @@ img, svg { max-width: 100%; display: block; }
 .summary-hero--negative::after { background: radial-gradient(circle, rgba(217, 95, 69, 0.1), transparent 68%); }
 .summary-hero > * { position: relative; z-index: 1; }
 .summary-main .patrimony-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
-.summary-main .patrimony { font-family: var(--font-serif); font-size: clamp(2.3rem, 5.8vw, 3.8rem); letter-spacing: -0.045em; line-height: 1; margin: 8px 0 6px; }
+.summary-main .patrimony { font-family: var(--font-serif); font-size: clamp(2.3rem, 5.8vw, 3.8rem); letter-spacing: -0.02em; line-height: 1; margin: 8px 0 6px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
 .summary-main .patrimony-usd { color: var(--muted); font-size: 0.9rem; }
 .summary-main .narrative { margin-top: 18px; max-width: 700px; color: var(--ink-soft); font-size: 1rem; line-height: 1.6; }
 .summary-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; align-content: start; border-left: 1px solid var(--line); padding-left: 24px; }
