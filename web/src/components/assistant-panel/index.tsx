@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "@/i18n";
 import { demoApi } from "@/services/demo-api";
@@ -60,26 +60,27 @@ export function AssistantPanel({
   const [loading, setLoading] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
   const hasConversation = messages.length > 1;
+  const greeting =
+    mode === "investor"
+      ? pick(
+          "Olá. Eu leio o seu extrato e respondo com a linha de origem de cada número. Pergunte sobre taxas, dólar, resultado ou um mês específico.",
+          "Hi. I read your statement and answer with the source line for every number. Ask about fees, the dollar, the result or a specific month.",
+        )
+      : pick(
+          "Olá. Eu consulto a carteira da sua área e cito o cliente e o mês de cada número. Pergunte sobre clientes negativos, taxas ou ranking de agências.",
+          "Hi. I query your area's portfolio and cite the client and month behind every number. Ask about negative clients, fees or the agency ranking.",
+        );
 
   useEffect(() => {
-    setMessages([
-      {
-        role: "assistant",
-        text:
-          mode === "investor"
-            ? pick(
-                "Olá. Eu leio o seu extrato e respondo com a linha de origem de cada número. Pergunte sobre taxas, dólar, resultado ou um mês específico.",
-                "Hi. I read your statement and answer with the source line for every number. Ask about fees, the dollar, the result or a specific month.",
-              )
-            : pick(
-                "Olá. Eu consulto a carteira da sua área e cito o cliente e o mês de cada número. Pergunte sobre clientes negativos, taxas ou ranking de agências.",
-                "Hi. I query your area's portfolio and cite the client and month behind every number. Ask about negative clients, fees or the agency ranking.",
-              ),
-      },
-    ]);
-  }, [mode, month, locale, pick]);
+    setMessages([{ role: "assistant", text: greeting }]);
+  }, [greeting, month]);
 
-  useEffect(() => {
+  const resetConversation = () => {
+    setMessages([{ role: "assistant", text: greeting }]);
+    setInput("");
+  };
+
+  useLayoutEffect(() => {
     const log = logRef.current;
     if (!log) return;
     const last = log.lastElementChild as HTMLElement | null;
@@ -153,11 +154,18 @@ export function AssistantPanel({
             </div>
           </div>
         </div>
-        <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
+        <div className="assistant-head-actions">
+          {hasConversation && (
+            <button type="button" className="link-button assistant-reset" onClick={resetConversation}>
+              {pick("Limpar conversa", "Clear conversation")}
+            </button>
+          )}
+          <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
+        </div>
       </div>
 
       <div
-        className={`assistant-log${inline && !hasConversation ? " assistant-log--empty" : ""}`}
+        className="assistant-log"
         ref={logRef}
         role="log"
         aria-live="polite"
@@ -195,7 +203,14 @@ export function AssistantPanel({
                         <span className="cit-label">{citation.label}</span>
                         <span className="cit-desc"> · {citation.description}</span>
                       </span>
-                      <span className="tabular">{brl(citation.amountBrl)}</span>
+                      <span className="cit-value">
+                        <span className="tabular">{brl(citation.amountBrl)}</span>
+                        {href && (
+                          <span className="cit-open" aria-hidden="true">
+                            ↗
+                          </span>
+                        )}
+                      </span>
                     </>
                   );
                   return href ? (
@@ -203,6 +218,8 @@ export function AssistantPanel({
                       key={`${citation.kind}-${citationIndex}`}
                       type="button"
                       className="citation"
+                      aria-label={`${citation.label}. ${pick("Abrir a linha no extrato", "Open the line in the statement")}`}
+                      title={pick("Abrir a linha no extrato", "Open the line in the statement")}
                       onClick={() => navigate(href)}
                     >
                       {content}
