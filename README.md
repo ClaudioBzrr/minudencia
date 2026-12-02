@@ -49,6 +49,7 @@
 
 ![Dashboard do investidor](docs/screenshots/investor.png)
 ![Carteira do assessor](docs/screenshots/advisor.png)
+![Assistente do extrato](docs/screenshots/assistant.png)
 
 ## Arquitetura
 

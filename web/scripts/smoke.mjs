@@ -62,7 +62,7 @@ try {
   console.log("audit ok");
   await shot("audit");
 
-  await page.getByLabel("Trocar perfil da demonstração").selectOption("ana");
+  await page.getByLabel("Perfil e sessão").selectOption("ana");
   await page.waitForURL("**/assessor", { timeout: 15000 });
   await page.getByRole("heading", { name: /Carteira da Ana/ }).waitFor();
   await page.getByText("Escopo por perfil").waitFor();
@@ -71,7 +71,7 @@ try {
   console.log("advisor ok");
   await shot("advisor");
 
-  await page.getByLabel("Trocar perfil da demonstração").selectOption("carla");
+  await page.getByLabel("Perfil e sessão").selectOption("carla");
   await page.waitForURL("**/gestor", { timeout: 15000 });
   await page.getByRole("heading", { name: "Visão do gestor" }).waitFor();
   await page.getByText("Agências por captação").waitFor();

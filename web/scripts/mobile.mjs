@@ -36,7 +36,7 @@ await page.waitForTimeout(800);
 await page.screenshot({ path: "smoke-mobile-investor.png", fullPage: true });
 console.log("investor", await overflow());
 
-await page.getByLabel("Trocar perfil da demonstração").selectOption("ana");
+await page.getByLabel("Perfil e sessão").selectOption("ana");
 await page.waitForURL("**/assessor");
 await page.getByText("Patrimônio consolidado", { exact: true }).waitFor();
 await page.screenshot({ path: "smoke-mobile-advisor.png", fullPage: true });

@@ -49,6 +49,7 @@
 
 ![Investor dashboard](docs/screenshots/investor-en.png)
 ![Advisor portfolio](docs/screenshots/advisor-en.png)
+![Statement assistant](docs/screenshots/assistant.png)
 
 ## Architecture
 

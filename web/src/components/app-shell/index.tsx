@@ -26,6 +26,11 @@ export function AppShell({ active, children }: { active: Active; children: React
         : pick("gestor", "manager");
 
   const onSwitch = async (key: string) => {
+    if (key === "__logout") {
+      await logout();
+      navigate("/");
+      return;
+    }
     if (!key || key === profile.demoKey) return;
     const next = await enter(key);
     navigate(homeForRole(next.role));
@@ -72,9 +77,12 @@ export function AppShell({ active, children }: { active: Active; children: React
 
           <div className="profile-menu">
             <LanguageSwitch />
-            <span className="demo-badge">{pick("Dados fictícios", "Fictional data")}</span>
+            <span className="demo-badge">
+              <span className="demo-badge__full">{pick("Dados fictícios", "Fictional data")}</span>
+              <span className="demo-badge__short">{pick("Fictício", "Fictional")}</span>
+            </span>
             <label className="sr-only" htmlFor="profile-switcher">
-              {pick("Trocar perfil da demonstração", "Switch demo profile")}
+              {pick("Perfil e sessão", "Profile and session")}
             </label>
             <select
               id="profile-switcher"
@@ -84,9 +92,10 @@ export function AppShell({ active, children }: { active: Active; children: React
             >
               {profiles.map((item) => (
                 <option key={item.key} value={item.key}>
-                  {item.displayName} · {roleLabel(item.role)}
+                  {item.displayName.split(" ")[0]} · {roleLabel(item.role)}
                 </option>
               ))}
+              <option value="__logout">{pick("Sair", "Sign out")}</option>
             </select>
             <button
               type="button"

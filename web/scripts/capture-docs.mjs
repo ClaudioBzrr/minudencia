@@ -63,13 +63,37 @@ await settlePage(page);
 await page.screenshot({ path: `${outDir}/audit.png`, fullPage: true });
 console.log("audit");
 
-await page.getByLabel("Trocar perfil da demonstração").selectOption("ana");
+await page.getByLabel("Perfil e sessão").selectOption("ana");
 await page.waitForURL("**/assessor", { timeout: 15000 });
 await page.getByText("Patrimônio consolidado", { exact: true }).waitFor();
 await hideAssistantChrome(page);
 await settlePage(page);
 await page.screenshot({ path: `${outDir}/advisor.png`, fullPage: true });
 console.log("advisor");
+
+const assistant = await browser.newContext({
+  viewport: { width: 1440, height: 1000 },
+  reducedMotion: "reduce",
+});
+await assistant.addInitScript(() => {
+  try {
+    sessionStorage.setItem("minudencia.assistant.auto-opened", "1");
+  } catch {
+    // Ignore storage restrictions.
+  }
+});
+const assistantPage = await assistant.newPage();
+await assistantPage.goto(baseURL, { waitUntil: "networkidle" });
+await assistantPage.locator(".hero-actions").getByRole("button", { name: "Ver o extrato da Marina" }).click();
+await assistantPage.waitForURL("**/app", { timeout: 15000 });
+await assistantPage.locator(".assistant-fab").waitFor();
+await assistantPage.locator(".assistant-fab").click();
+await assistantPage.getByRole("button", { name: "Por que setembro foi negativo?" }).click();
+await assistantPage.getByText(/Em setembro de 2026, seu resultado foi negativo/).waitFor({ timeout: 15000 });
+await assistantPage.waitForTimeout(500);
+await assistantPage.screenshot({ path: `${outDir}/assistant.png`, fullPage: false });
+console.log("assistant");
+await assistant.close();
 
 const english = await browser.newContext({
   viewport: { width: 1440, height: 1000 },
@@ -100,7 +124,7 @@ await settlePage(enPage);
 await enPage.screenshot({ path: `${outDir}/investor-en.png`, fullPage: true });
 console.log("investor EN");
 
-await enPage.getByLabel("Switch demo profile").selectOption("ana");
+await enPage.getByLabel("Profile and session").selectOption("ana");
 await enPage.waitForURL("**/assessor", { timeout: 15000 });
 await enPage.getByText("Consolidated assets", { exact: true }).waitFor();
 await hideAssistantChrome(enPage);

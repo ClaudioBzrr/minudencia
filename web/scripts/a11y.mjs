@@ -85,12 +85,12 @@ try {
   await page.getByRole("heading", { name: "Auditoria da conta" }).waitFor();
   await audit("audit");
 
-  await page.getByLabel("Trocar perfil da demonstração").selectOption("ana");
+  await page.getByLabel("Perfil e sessão").selectOption("ana");
   await page.waitForURL("**/assessor");
   await page.getByText("Escopo por perfil").waitFor();
   await audit("advisor");
 
-  await page.getByLabel("Trocar perfil da demonstração").selectOption("carla");
+  await page.getByLabel("Perfil e sessão").selectOption("carla");
   await page.waitForURL("**/gestor");
   await page.getByRole("heading", { name: "Visão do gestor" }).waitFor();
   await audit("manager");

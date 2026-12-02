@@ -149,17 +149,14 @@ export function AssistantPanel({
           <div>
             <h2>{pick("Pergunte ao extrato", "Ask the statement")}</h2>
             <div className="tiny">
-              Lina · {pick(
-                "respostas calculadas no motor · com citação da origem",
-                "answers calculated by the engine · with source citations",
-              )}
+              Lina · {pick("motor determinístico · com citação", "deterministic engine · with citations")}
             </div>
           </div>
         </div>
         <div className="assistant-head-actions">
           {hasConversation && (
             <button type="button" className="link-button assistant-reset" onClick={resetConversation}>
-              {pick("Limpar conversa", "Clear conversation")}
+              {pick("Limpar", "Clear")}
             </button>
           )}
           <span className="pill pill--green">{pick("Com fonte", "With sources")}</span>
@@ -269,22 +266,24 @@ export function AssistantPanel({
       </div>
 
       <div className="assistant-compose">
-        <div
-          className="assistant-suggestions"
-          aria-label={pick("Perguntas sugeridas", "Suggested questions")}
-        >
-          {SUGGESTIONS[mode][locale].map((suggestion) => (
-            <button
-              key={suggestion}
-              type="button"
-              className="suggestion"
-              onClick={() => void ask(suggestion)}
-              disabled={loading}
-            >
-              {suggestion}
-            </button>
-          ))}
-        </div>
+        {!hasConversation && (
+          <div
+            className="assistant-suggestions"
+            aria-label={pick("Perguntas sugeridas", "Suggested questions")}
+          >
+            {SUGGESTIONS[mode][locale].map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                className="suggestion"
+                onClick={() => void ask(suggestion)}
+                disabled={loading}
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        )}
 
         <form
           className="assistant-form"
