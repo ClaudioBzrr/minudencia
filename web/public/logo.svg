@@ -1,16 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 96" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-labelledby="title desc">
   <title id="title">Minudência</title>
-  <desc id="desc">Logotipo da Minudência: um extrato sendo examinado por uma lupa.</desc>
+  <desc id="desc">Logotipo da Minudência: uma página de extrato com uma linha em destaque examinada por uma lupa coral.</desc>
   <g transform="translate(8 8) scale(1.25)">
     <rect width="64" height="64" rx="16" fill="#0d5c4a"/>
-    <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fffefb" stroke-opacity=".12"/>
-    <path d="M17 11h22l10 10v29a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4Z" fill="#fffefb"/>
-    <path d="M39 11v10h10" fill="#e5f1eb"/>
-    <path d="M21 28h16M21 35h11" fill="none" stroke="#0d5c4a" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="42" cy="42" r="9.5" fill="#fffefb" stroke="#d95f45" stroke-width="4"/>
-    <path d="M37.5 42h9" fill="none" stroke="#0d5c4a" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="m49 49 7 7" fill="none" stroke="#d95f45" stroke-width="5" stroke-linecap="round"/>
+    <rect x="12" y="8" width="32" height="46" rx="4.5" fill="#f6f2e9"/>
+    <path d="M18 20h18M18 30h12" fill="none" stroke="#0d5c4a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 40h28" fill="none" stroke="#b8862f" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="43" cy="40" r="11.5" fill="none" stroke="#d95f45" stroke-width="4"/>
+    <path d="m51.5 48.5 5.5 5.5" fill="none" stroke="#d95f45" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <text x="104" y="49" fill="#15231e" font-family="Newsreader, Iowan Old Style, Georgia, serif" font-size="40" font-weight="500" letter-spacing="-.8">Minudência</text>
-  <text x="106" y="71" fill="#56645d" font-family="DM Sans, Inter, system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.7">O EXTRATO QUE SE EXPLICA</text>
+  <text x="100" y="49" fill="#15231e" font-family="Newsreader, Iowan Old Style, Georgia, serif" font-size="40" font-weight="500" letter-spacing="-.8">Minudência</text>
+  <text x="102" y="71" fill="#56645d" font-family="DM Sans, Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.7">O EXTRATO QUE SE EXPLICA</text>
 </svg>
