@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { AssistantDrawer } from "@/components/assistant-drawer";
 import { CountUp } from "@/components/count-up";
@@ -17,6 +17,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
   const [month, setMonth] = useState("2026-09");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "negative" | "fee">("all");
+  const searchRef = useRef<HTMLInputElement>(null);
   const { data, error, loading } = useApi(() => demoApi.advisorOverview(month, locale), [month, locale]);
 
   const averageFees = data && data.clients.length > 0
@@ -143,10 +144,14 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
               )}
             </div>
 
-            <section className="card">
+            <section className="card card--advisor-table">
                   <div className="table-title">
-                    <div>
+                    <div className="table-title__head">
                       <h2>{pick("Clientes", "Clients")}</h2>
+                      <span className="table-title__count" aria-live="polite" aria-atomic="true">
+                        <strong>{filtered.length}</strong>{" "}
+                        {filtered.length === 1 ? pick("cliente", "client") : pick("clientes", "clients")}
+                      </span>
                     </div>
                     <div className="filters">
                       <div className="filter-group" role="group" aria-label={pick("Filtrar clientes", "Filter clients")}>
@@ -175,13 +180,30 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                           {pick("Taxa alta", "High fee")}
                         </button>
                       </div>
-                      <label className="sr-only" htmlFor="client-search">{pick("Buscar cliente", "Search client")}</label>
-                      <input
-                        id="client-search"
-                        value={search}
-                        onChange={(event) => setSearch(event.target.value)}
-                        placeholder={pick("Buscar cliente", "Search client")}
-                      />
+                      <div className="search-field">
+                        <label className="sr-only" htmlFor="client-search">{pick("Buscar cliente", "Search client")}</label>
+                        <input
+                          ref={searchRef}
+                          id="client-search"
+                          value={search}
+                          onChange={(event) => setSearch(event.target.value)}
+                          placeholder={pick("Buscar cliente", "Search client")}
+                          enterKeyHint="search"
+                        />
+                        {search && (
+                          <button
+                            type="button"
+                            className="search-clear"
+                            aria-label={pick("Limpar busca", "Clear search")}
+                            onClick={() => {
+                              setSearch("");
+                              searchRef.current?.focus();
+                            }}
+                          >
+                            <span aria-hidden="true">×</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
 

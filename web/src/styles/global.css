@@ -520,7 +520,10 @@ table.data tr.is-active td { animation: line-arrival 900ms ease-out; }
 .line-desc small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 3px; }
 .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.table-title__head { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
 .table-title h2 { font-size: 1.3rem; }
+.table-title__count { color: var(--muted); font-size: 0.76rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-title__count strong { color: var(--ink-soft); font-weight: 700; }
 
 /* ── Assistant ────────────────────────────────────────────────────── */
 .assistant {
@@ -767,6 +770,22 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
   min-height: var(--touch); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
   padding: 8px 13px; background: var(--surface); min-width: 190px;
 }
+.filters .search-field { position: relative; display: flex; align-items: center; }
+.filters .search-field input {
+  width: 100%;
+  padding-left: 37px;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2356645d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+}
+.search-clear {
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--muted); font-size: 1.15rem; line-height: 1;
+}
+.search-clear:hover { background: var(--surface-2); color: var(--ink); }
 .advisor-priority {
   display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap;
   padding: 14px 16px; border: 1px solid rgba(217, 95, 69, 0.18); border-left: 3px solid var(--coral);
@@ -929,13 +948,62 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
   .stat-grid--advisor .big-stat:nth-child(1),
   .stat-grid--advisor .big-stat:nth-child(4) { grid-column: 1 / -1; }
   .stat-grid--advisor .big-stat:nth-child(1) .v { font-size: 1.5rem; }
+  .card--advisor-table {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .card--advisor-table .table-title {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .card--advisor-table .table-title__head {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card--advisor-table .table-title h2 { font-size: 1.55rem; }
+  .card--advisor-table .table-title__count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 3px 11px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+  .card--advisor-table .table-title .filters {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+  }
+  .card--advisor-table .filter-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .card--advisor-table .filter-chip {
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+  .card--advisor-table .search-field,
+  .card--advisor-table .search-field input { width: 100%; }
+  .card--advisor-table .search-field input { min-width: 0; }
   .table-wrap--cards {
     overflow: visible;
     border: 0;
     background: transparent;
     box-shadow: none;
     scroll-margin-top: 130px;
-  }  .table-wrap--cards table.data { min-width: 0; display: block; }
+  }
+  .table-wrap--cards table.data { min-width: 0; display: block; }
   .table-wrap--cards thead {
     position: absolute;
     width: 1px;
@@ -1028,6 +1096,13 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
   @keyframes line-card-arrival {
     from { border-color: var(--gold); background: var(--gold-soft); }
     to { border-color: var(--green); background: var(--green-soft); }
+  }
+}
+
+@media (max-width: 340px) {
+  .card--advisor-table .filter-chip {
+    padding-inline: 2px;
+    font-size: 0.68rem;
   }
 }
 
