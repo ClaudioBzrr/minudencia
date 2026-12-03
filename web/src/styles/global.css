@@ -453,6 +453,22 @@ img, svg { max-width: 100%; display: block; }
 }
 .summary-hero--negative { border-color: rgba(217, 95, 69, 0.28); }
 .summary-hero--negative::after { background: radial-gradient(circle, rgba(217, 95, 69, 0.1), transparent 68%); }
+.summary-hero--broken { border-color: rgba(217, 95, 69, 0.35); background: linear-gradient(135deg, var(--coral-soft), var(--surface) 58%); }
+.summary-hero--broken .narrative { max-width: 640px; }
+.proof-lab { border-style: dashed; }
+.proof-lab .table-title { margin-bottom: 8px; }
+.proof-lab .eyebrow { margin-bottom: 4px; }
+.proof-lab__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.proof-lab__button.is-active { background: var(--coral); border-color: var(--coral); color: #fff; }
+.proof-lab__button.is-active:hover { background: #c24e37; border-color: #c24e37; }
+.proof-lab__alert {
+  margin-top: 14px; padding: 11px 13px; border-left: 3px solid var(--coral);
+  border-radius: 8px; background: var(--coral-soft); color: #6d2a1f; font-size: 0.84rem; line-height: 1.5;
+}
+.proof-lab--broken { border-color: rgba(217, 95, 69, 0.4); }
+.proof-broken > .stack-lg > section:not(:first-child),
+.proof-broken > .aside-sticky { display: none; }
+.table-wrap--statement tr.is-broken { border-color: var(--coral); background: var(--coral-soft); }
 .summary-hero > * { position: relative; z-index: 1; }
 .summary-main .patrimony-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
 .summary-main .patrimony { font-family: var(--font-serif); font-size: clamp(2.3rem, 5.8vw, 3.8rem); letter-spacing: -0.02em; line-height: 1; margin: 8px 0 6px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
@@ -747,6 +763,14 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
 
 .formula-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .formula { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.audit-cash__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.audit-cash__item {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+}
+.audit-cash__item .k { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.audit-cash__item strong { font-size: 1.45rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.audit-cash__item small { color: var(--muted); font-size: 0.72rem; line-height: 1.4; }
 .formula .fk { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--green); font-weight: 800; }
 .formula .fv { margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.74rem; line-height: 1.5; color: var(--ink-soft); }
 
@@ -948,6 +972,7 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
   .stat-grid--advisor .big-stat:nth-child(1),
   .stat-grid--advisor .big-stat:nth-child(4) { grid-column: 1 / -1; }
   .stat-grid--advisor .big-stat:nth-child(1) .v { font-size: 1.5rem; }
+  .audit-cash__grid { grid-template-columns: 1fr; }
   .card--advisor-table {
     padding: 0;
     background: transparent;

@@ -43,19 +43,20 @@ The video covers Marina's negative month, line-level attribution, the assistant'
 |---|---|
 | **30-second summary** | Portfolio value in BRL/USD, month change, investment result separated from contributions, and a plain-language narrative. |
 | **Attribution** | Separates the fund, dollar, fee and combined (unit × FX) effects. The sum reconciles exactly to the result. |
-| **Traceability** | Every component and every assistant answer points to the statement line (`line 4`, `line 5`…), with visual highlighting. |
+| **Traceability** | Every component and every assistant answer points to the statement line (`line 4`, `line 5`…), with visual highlighting. The **“Break the statement”** mode deletes or duplicates a line in the view and shows the calculation being refused. |
 | **Negative month** | Explains losses transparently: fund, dollar, fees and the contribution effect on the balance. |
 | **Ask the statement** | Natural-language assistant that answers with a citation, gives no advice and refuses when the data is insufficient. |
 | **Lina** | Official Hacklab mascot used as the assistant guide, with welcome, explaining, thinking and alert poses. |
 | **Advisor** | Consolidated portfolio, clients with a negative month, out-of-standard fees, contribution ranking and advisor-scoped access. |
 | **Manager** | Consolidation of both agencies, ranking by agency and by advisor. |
-| **Audit** | Accounting identity, formulas, per-portfolio checksum and a reconciliation report for every month. |
+| **Audit** | Accounting identity, **second cash-flow and position check**, formulas, per-portfolio checksum and a reconciliation report for every month. |
 | **PDF** | One-page explained statement, generated from the same citable lines as the screen. |
 | **Bilingual** | Portuguese and English across the UI, assistant, PDF and audit formulas. |
 
 ![Investor dashboard](docs/screenshots/investor-en.png)
 ![Advisor portfolio](docs/screenshots/advisor-en.png)
 ![Statement assistant](docs/screenshots/assistant.png)
+![Break the statement: the missing line stops the calculation](docs/screenshots/proof.png)
 
 ## Architecture
 
@@ -126,9 +127,11 @@ Teaching example: R$ 10,000, NAV +2%, dollar −3% → fund +R$ 200, dollar −R
 ## Supporting data
 
 - [`docs/data/movimentos.csv`](docs/data/movimentos.csv) — 525 movements and opening/closing positions, each mapped to a citable statement line and `linha_id`.
-- [`docs/data/gabarito-mensal.csv`](docs/data/gabarito-mensal.csv) — 144 months with the accounting identity, checksum and difference.
-- [`docs/data/dicionario-colunas.csv`](docs/data/dicionario-colunas.csv) — column dictionary for both sheets.
-- Regenerate with `cd server && npm run db:export`. The files come from the same seed, with no database and no upload.
+- [`docs/data/gabarito-mensal.csv`](docs/data/gabarito-mensal.csv) — 144 months with the accounting identity, checksum, difference and the second cash-flow/position check.
+- [`docs/data/gabarito-independente.csv`](docs/data/gabarito-independente.csv) — the same months recalculated in Python with `Fraction` and FIFO, without importing the TypeScript engine.
+- [`docs/data/gabarito.xlsx`](docs/data/gabarito.xlsx) — formula workbook with movements, lots, monthly gabarito and comparison.
+- [`docs/data/dicionario-colunas.csv`](docs/data/dicionario-colunas.csv) — column dictionary for the sheets.
+- Reproduce with `cd server && npm run db:export`, then `python3 scripts/gabarito_independente.py`, `node scripts/verify-gabarito.mjs` and `python3 scripts/build-gabarito-xlsx.py`. CI runs the independent engine, the comparator and generates the workbook.
 
 ## Running it
 

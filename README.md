@@ -43,19 +43,20 @@ O vídeo cobre o mês negativo da Marina, a atribuição linha a linha, a citaç
 |---|---|
 | **Resumo de 30 segundos** | Patrimônio em BRL/USD, variação do mês, resultado do investimento separado dos aportes e narrativa em português simples. |
 | **Atribuição** | Separa efeito do fundo, do dólar, das taxas e o efeito combinado (cota × câmbio). A soma fecha exatamente o resultado. |
-| **Rastreabilidade** | Cada componente e cada resposta do assistente aponta para a linha do extrato (`linha 4`, `linha 5`…), com destaque visual. |
+| **Rastreabilidade** | Cada componente e cada resposta do assistente aponta para a linha do extrato (`linha 4`, `linha 5`…), com destaque visual. O modo **“Quebre o extrato”** apaga ou duplica uma linha só na tela e mostra a recusa do cálculo. |
 | **Mês negativo** | Explica perdas com transparência: fundo, dólar, taxas e o efeito do aporte no saldo. |
 | **Pergunte ao extrato** | Assistente em linguagem natural que responde com citação, não dá recomendação e se recusa quando os dados não bastam. |
 | **Lina** | Mascote oficial do Hacklab usada como guia do assistente, com poses de boas-vindas, explicação, pensamento e alerta. |
 | **Assessor** | Carteira consolidada, clientes com mês negativo, taxa fora do padrão, ranking de captação e escopo por assessor. |
 | **Gestor** | Consolidação das duas agências, ranking por agência e por assessor. |
-| **Auditoria** | Identidade contábil, fórmulas, checksum por carteira e relatório de reconciliação de todos os meses. |
+| **Auditoria** | Identidade contábil, **segunda conta por caixa e posição**, fórmulas, checksum por carteira e relatório de reconciliação de todos os meses. |
 | **PDF** | Extrato explicado de uma página, gerado com as mesmas linhas citáveis da tela. |
 | **Bilíngue** | Português e inglês na UI, no assistente, no PDF e nas fórmulas da auditoria. |
 
 ![Dashboard do investidor](docs/screenshots/investor.png)
 ![Carteira do assessor](docs/screenshots/advisor.png)
 ![Assistente do extrato](docs/screenshots/assistant.png)
+![Quebre o extrato: a linha ausente interrompe o cálculo](docs/screenshots/proof.png)
 
 ## Arquitetura
 
@@ -126,9 +127,11 @@ Exemplo didático: R$ 10.000, NAV +2%, dólar −3% → fundo +R$ 200, dólar �
 ## Dados de apoio
 
 - [`docs/data/movimentos.csv`](docs/data/movimentos.csv) — 525 movimentações e posições de abertura/fechamento, com linha citável e `linha_id`.
-- [`docs/data/gabarito-mensal.csv`](docs/data/gabarito-mensal.csv) — 144 meses com a identidade contábil, checksum e diferença.
-- [`docs/data/dicionario-colunas.csv`](docs/data/dicionario-colunas.csv) — dicionário de ambas as planilhas.
-- Reproduza com `cd server && npm run db:export`. Os arquivos são gerados do mesmo seed, sem banco e sem upload.
+- [`docs/data/gabarito-mensal.csv`](docs/data/gabarito-mensal.csv) — 144 meses com a identidade contábil, checksum, diferença e a segunda conta por caixa/posição.
+- [`docs/data/gabarito-independente.csv`](docs/data/gabarito-independente.csv) — o mesmo recorte recalculado em Python com `Fraction` e FIFO, sem importar o motor TypeScript.
+- [`docs/data/gabarito.xlsx`](docs/data/gabarito.xlsx) — planilha com fórmulas de movimentos, lotes, gabarito e conferência.
+- [`docs/data/dicionario-colunas.csv`](docs/data/dicionario-colunas.csv) — dicionário das planilhas.
+- Reproduza com `cd server && npm run db:export`, depois `python3 scripts/gabarito_independente.py`, `node scripts/verify-gabarito.mjs` e `python3 scripts/build-gabarito-xlsx.py`. O CI roda o motor independente, o comparador e gera a planilha.
 
 ## Como rodar
 

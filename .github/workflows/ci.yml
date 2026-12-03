@@ -42,3 +42,42 @@ jobs:
 
       - name: Build web
         run: npm --workspace web run build
+
+  gabarito:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install spreadsheet writer
+        run: python -m pip install -r scripts/requirements-gabarito.txt
+
+      - name: Independent gabarito in exact fractions
+        run: python scripts/gabarito_independente.py
+
+      - name: Compare with the app gabarito
+        run: node scripts/verify-gabarito.mjs
+
+      - name: Build formula workbook
+        run: python scripts/build-gabarito-xlsx.py
+
+      - name: Upload gabarito artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-gabarito
+          path: |
+            docs/data/gabarito-independente.csv
+            docs/data/gabarito-lotes.csv
+            docs/data/gabarito.xlsx
+            docs/data/verificacao-gabarito.json
+          if-no-files-found: error

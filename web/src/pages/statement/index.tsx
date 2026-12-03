@@ -26,15 +26,43 @@ export function StatementPage() {
   const { locale, pick } = useI18n();
   const month = params.month ?? "2026-11";
   const [activeLine, setActiveLine] = useState<number | null>(null);
+  const [proofMode, setProofMode] = useState<"none" | "missing" | "duplicate">("none");
   const { data, error, loading } = useApi(() => demoApi.statement(month, locale), [month, locale]);
   const dashboard = useApi(() => demoApi.dashboard(month, locale), [month, locale]);
   const highlightKind = searchParams.get("kind");
   const highlightLabel = highlightKind ? (KIND_NAMES[highlightKind]?.[locale] ?? highlightKind) : "";
+  const proofLineNumber = 4;
+  const proofLine = data?.lines.find((line) => line.lineNumber === proofLineNumber) ?? null;
+  const proofBroken = proofMode !== "none";
+  const duplicateLineId = proofLine ? `${proofLine.id}-dup` : undefined;
+  const displayLines = data
+    ? proofMode === "missing"
+      ? data.lines.filter((line) => line.lineNumber !== proofLineNumber)
+      : proofMode === "duplicate" && proofLine
+        ? [...data.lines, { ...proofLine, id: duplicateLineId! }]
+        : data.lines
+    : [];
+  const proofReason =
+    proofMode === "missing"
+      ? pick(
+          "A linha 4 foi apagada. A soma das partes não fecha; este mês não pode ser calculado.",
+          "Line 4 was deleted. The parts no longer add up; this month cannot be calculated.",
+        )
+      : proofMode === "duplicate"
+        ? pick(
+            "A linha 4 aparece duas vezes. A soma das partes não fecha; este mês não pode ser calculado.",
+            "Line 4 appears twice. The parts no longer add up; this month cannot be calculated.",
+          )
+        : "";
 
   useEffect(() => {
     const match = location.hash.match(/linha-(\d+)/);
     setActiveLine(match ? Number(match[1]) : null);
   }, [location.hash]);
+
+  useEffect(() => {
+    setProofMode("none");
+  }, [month]);
 
   return (
     <AppShell active="app">
@@ -95,34 +123,108 @@ export function StatementPage() {
 
         {data && (
           <div className="stack-lg data-transition" key={data.month}>
-            <section className="summary-hero" style={{ padding: 22 }}>
-              <div className="summary-main">
-                <div className="patrimony-label">{pick("Saldo final em reais", "Closing balance in BRL")}</div>
-                <div className="patrimony" style={{ fontSize: "clamp(2rem, 4.8vw, 3rem)" }}>{brl(data.summary.closingBrl)}</div>
-                <div className="patrimony-usd">{usd(data.summary.closingUsd)}</div>
-                <p className="narrative">{data.summary.narrative}</p>
+            {proofBroken ? (
+              <section className="summary-hero summary-hero--broken">
+                <div className="summary-main">
+                  <div className="patrimony-label">{pick("Conferência interrompida", "Check interrupted")}</div>
+                  <p className="narrative">{proofReason}</p>
+                  <div className="summary-foot">
+                    <span className="pill pill--coral">{pick("Não foi possível calcular", "Could not calculate")}</span>
+                  </div>
+                </div>
+                <div className="summary-side">
+                  <div className="mini-stat">
+                    <div className="k">{pick("Linha afetada", "Affected line")}</div>
+                    <div className="v negative">{proofLineNumber}</div>
+                    <div className="d">
+                      {proofMode === "missing" ? pick("ausente", "missing") : pick("duplicada", "duplicated")}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            ) : (
+              <section className="summary-hero" style={{ padding: 22 }}>
+                <div className="summary-main">
+                  <div className="patrimony-label">{pick("Saldo final em reais", "Closing balance in BRL")}</div>
+                  <div className="patrimony" style={{ fontSize: "clamp(2rem, 4.8vw, 3rem)" }}>{brl(data.summary.closingBrl)}</div>
+                  <div className="patrimony-usd">{usd(data.summary.closingUsd)}</div>
+                  <p className="narrative">{data.summary.narrative}</p>
+                </div>
+                <div className="summary-side">
+                  <div className="mini-stat">
+                    <div className="k">{pick("Variação", "Change")}</div>
+                    <div className={`v ${Number(data.summary.changeBrl) >= 0 ? "positive" : "negative"}`}>{signed(data.summary.changeBrl)}</div>
+                  </div>
+                  <div className="mini-stat">
+                    <div className="k">{pick("Resultado", "Result")}</div>
+                    <div className={`v ${Number(data.summary.resultBrl) >= 0 ? "positive" : "negative"}`}>{signed(data.summary.resultBrl)}</div>
+                  </div>
+                  <div className="mini-stat">
+                    <div className="k">{pick("Retorno", "Return")}</div>
+                    <div className="v">{pct(data.summary.returnPct)}</div>
+                  </div>
+                  <div className="mini-stat">
+                    <div className="k">{pick("Taxas", "Fees")}</div>
+                    <div className="v">{brl(data.summary.feesBrl)}</div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <section className={`card proof-lab${proofBroken ? " proof-lab--broken" : ""}`} aria-labelledby="proof-lab-title">
+              <div className="table-title">
+                <div>
+                  <span className="eyebrow">{pick("Modo demonstração", "Demo mode")}</span>
+                  <h2 id="proof-lab-title">{pick("Quebre o extrato", "Break the statement")}</h2>
+                </div>
+                <span className={`pill ${proofBroken ? "pill--coral" : "pill--green"}`}>
+                  {proofMode === "none"
+                    ? pick("✓ intacto", "✓ intact")
+                    : proofMode === "missing"
+                      ? pick("linha ausente", "missing line")
+                      : pick("linha duplicada", "duplicated line")}
+                </span>
               </div>
-              <div className="summary-side">
-                <div className="mini-stat">
-                  <div className="k">{pick("Variação", "Change")}</div>
-                  <div className={`v ${Number(data.summary.changeBrl) >= 0 ? "positive" : "negative"}`}>{signed(data.summary.changeBrl)}</div>
-                </div>
-                <div className="mini-stat">
-                  <div className="k">{pick("Resultado", "Result")}</div>
-                  <div className={`v ${Number(data.summary.resultBrl) >= 0 ? "positive" : "negative"}`}>{signed(data.summary.resultBrl)}</div>
-                </div>
-                <div className="mini-stat">
-                  <div className="k">{pick("Retorno", "Return")}</div>
-                  <div className="v">{pct(data.summary.returnPct)}</div>
-                </div>
-                <div className="mini-stat">
-                  <div className="k">{pick("Taxas", "Fees")}</div>
-                  <div className="v">{brl(data.summary.feesBrl)}</div>
-                </div>
+              <p className="small muted">
+                {pick(
+                  "Apague ou duplique a linha 4 só nesta tela. O extrato deve recusar o cálculo e apontar a linha. O banco, o PDF e os dados originais não são alterados.",
+                  "Delete or duplicate line 4 in this view only. The statement must refuse the calculation and point to the line. The database, the PDF and the original data are unchanged.",
+                )}
+              </p>
+              <div className="proof-lab__actions">
+                <button
+                  type="button"
+                  className={`button button--small proof-lab__button${proofMode === "missing" ? " is-active" : " button--ghost"}`}
+                  aria-pressed={proofMode === "missing"}
+                  onClick={() => setProofMode(proofMode === "missing" ? "none" : "missing")}
+                >
+                  {pick("Apagar linha 4", "Delete line 4")}
+                </button>
+                <button
+                  type="button"
+                  className={`button button--small proof-lab__button${proofMode === "duplicate" ? " is-active" : " button--ghost"}`}
+                  aria-pressed={proofMode === "duplicate"}
+                  onClick={() => setProofMode(proofMode === "duplicate" ? "none" : "duplicate")}
+                >
+                  {pick("Duplicar linha 4", "Duplicate line 4")}
+                </button>
+                <button
+                  type="button"
+                  className="button button--small button--ghost"
+                  disabled={proofMode === "none"}
+                  onClick={() => setProofMode("none")}
+                >
+                  {pick("Restaurar", "Restore")}
+                </button>
               </div>
+              {proofBroken && (
+                <div className="proof-lab__alert" role="alert">
+                  {proofReason}
+                </div>
+              )}
             </section>
 
-            {highlightKind && (
+            {highlightKind && !proofBroken && (
               <div className="timeline-note">
                 <span aria-hidden="true">↳</span>
                 <span>
@@ -143,7 +245,7 @@ export function StatementPage() {
               </div>
             )}
 
-            {activeLine && (
+            {activeLine && !proofBroken && (
               <div className="timeline-note">
                 <span aria-hidden="true">↳</span>
                 <span>
@@ -160,7 +262,7 @@ export function StatementPage() {
               </div>
             )}
 
-            <div className="layout-main-aside">
+            <div className={`layout-main-aside${proofBroken ? " proof-broken" : ""}`}>
               <div className="stack-lg">
                 <section className="card">
                   <div className="table-title">
@@ -169,11 +271,17 @@ export function StatementPage() {
                     </div>
                     <span className="pill">
                       {locale === "en"
-                        ? `${data.lines.length} ${data.lines.length === 1 ? "line" : "lines"}`
-                        : `${data.lines.length} linhas`}
+                        ? `${displayLines.length} ${displayLines.length === 1 ? "line" : "lines"}`
+                        : `${displayLines.length} linhas`}
                     </span>
                   </div>
-                  <StatementTable lines={data.lines} highlightKind={highlightKind} activeLine={activeLine} />
+                  <StatementTable
+                    lines={displayLines}
+                    highlightKind={highlightKind}
+                    activeLine={activeLine}
+                    brokenLine={proofBroken ? proofLineNumber : null}
+                    duplicateLineId={proofMode === "duplicate" ? duplicateLineId : undefined}
+                  />
                   <p className="table-hint">{pick("Deslize a tabela para ver câmbio e cotas.", "Scroll the table to see FX rate and units.")}</p>
                 </section>
 

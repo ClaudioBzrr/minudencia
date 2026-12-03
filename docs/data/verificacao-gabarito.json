@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-03T23:24:18.997Z",
+  "appRows": 144,
+  "independentRows": 144,
+  "matchedKeys": 144,
+  "tolerance": {
+    "money": 0.005,
+    "units": 0.000001,
+    "return": 0.0001
+  },
+  "maxDifference": 0,
+  "maxDifferences": {
+    "abertura_brl": 0,
+    "aportes_brl": 0,
+    "resgates_brl": 0,
+    "taxas_brl": 0,
+    "efeito_fundo_brl": 0,
+    "efeito_dolar_brl": 0,
+    "efeito_combinado_brl": 0,
+    "resultado_brl": 0,
+    "variacao_brl": 0,
+    "fechamento_brl": 0,
+    "resultado_caixa_brl": 0,
+    "diferenca_caixa_brl": 0,
+    "diferenca_brl": 0,
+    "unidades_abertura": 0,
+    "unidades_fechamento": 0,
+    "retorno_pct": 0
+  },
+  "failures": []
+}

@@ -18,10 +18,14 @@ export function StatementTable({
   lines,
   highlightKind,
   activeLine,
+  brokenLine,
+  duplicateLineId,
 }: {
   lines: StatementLine[];
   highlightKind?: string | null;
   activeLine?: number | null;
+  brokenLine?: number | null;
+  duplicateLineId?: string;
 }) {
   const { locale, pick } = useI18n();
 
@@ -61,14 +65,18 @@ export function StatementTable({
           {lines.map((line) => {
             const highlighted = highlightKind === line.kind;
             const active = activeLine === line.lineNumber;
+            const broken = brokenLine === line.lineNumber;
+            const duplicate = duplicateLineId === line.id;
             const formula =
               line.metadata && typeof line.metadata.formula === "string" ? line.metadata.formula : null;
             return (
               <tr
-                id={`linha-${line.lineNumber}`}
+                id={duplicate ? undefined : `linha-${line.lineNumber}`}
                 key={line.id}
                 tabIndex={-1}
-                className={active ? "is-active" : highlighted ? "is-highlight" : undefined}
+                className={
+                  broken ? "is-broken" : active ? "is-active" : highlighted ? "is-highlight" : undefined
+                }
               >
                 <td className="line-no" data-label={pick("Linha", "Line")}>{line.lineNumber}</td>
                 <td className={`small muted${line.occurredAt ? "" : " is-empty"}`} data-label={pick("Data", "Date")}>{line.occurredAt ? isoDate(line.occurredAt) : "—"}</td>

@@ -161,6 +161,9 @@ export type AuditPortfolioRow = {
   months: number;
   reconciled: number;
   failed: number;
+  cashReconciled: number;
+  cashFailed: number;
+  maxCashDifference: string;
   lastChecksum: string;
 };
 
@@ -171,6 +174,9 @@ export type AuditResponse = {
     months: number;
     reconciled: number;
     failed: number;
+    cashReconciled: number;
+    cashFailed: number;
+    maxCashDifference: string;
   };
   formulas: {
     identity: string;

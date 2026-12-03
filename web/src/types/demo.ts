@@ -162,9 +162,20 @@ export type AuditResponse = {
     months: number;
     reconciled: number;
     failed: number;
+    cashReconciled: number;
+    cashFailed: number;
+    maxCashDifference: string;
     lastChecksum: string;
   }[];
-  totals: { portfolios: number; months: number; reconciled: number; failed: number };
+  totals: {
+    portfolios: number;
+    months: number;
+    reconciled: number;
+    failed: number;
+    cashReconciled: number;
+    cashFailed: number;
+    maxCashDifference: string;
+  };
   formulas: {
     identity: string;
     asset: string;

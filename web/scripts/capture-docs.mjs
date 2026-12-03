@@ -55,6 +55,15 @@ await settlePage(page);
 await page.screenshot({ path: `${outDir}/investor.png`, fullPage: true });
 console.log("investor");
 
+await page.goto(`${baseURL}/app/extrato/2026-09`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: /Extrato de setembro/ }).waitFor();
+await page.getByRole("button", { name: "Apagar linha 4" }).click();
+await page.getByText(/A linha 4 foi apagada/).first().waitFor();
+await hideAssistantChrome(page);
+await page.waitForTimeout(300);
+await page.screenshot({ path: `${outDir}/proof.png`, fullPage: true });
+console.log("proof");
+
 await page.goto(`${baseURL}/auditoria`, { waitUntil: "networkidle" });
 await page.getByRole("heading", { name: "Auditoria da conta" }).waitFor();
 await page.getByText("144").first().waitFor();

@@ -4,6 +4,7 @@ import { PageSkeleton, RefreshBar } from "@/components/page-skeleton";
 import { useApi } from "@/hooks/use-api";
 import { useI18n } from "@/i18n";
 import { demoApi } from "@/services/demo-api";
+import { brl } from "@/utils/format";
 
 export function AuditPage() {
   const { locale, pick } = useI18n();
@@ -76,6 +77,43 @@ export function AuditPage() {
               </div>
             </section>
 
+            <section className="card audit-cash">
+              <div className="table-title">
+                <div>
+                  <span className="eyebrow">{pick("Segundo caminho", "Second path")}</span>
+                  <h2>{pick("A segunda conta", "The second check")}</h2>
+                </div>
+                <span className={`pill ${data.totals.cashFailed === 0 ? "pill--green" : "pill--coral"}`}>
+                  {data.totals.cashFailed === 0
+                    ? pick("✓ Caixa confere", "✓ Cash reconciles")
+                    : pick(`⚠ ${data.totals.cashFailed} falhas`, `⚠ ${data.totals.cashFailed} failures`)}
+                </span>
+              </div>
+              <p className="small muted" style={{ maxWidth: 820 }}>
+                {pick(
+                  "O resultado também é conferido por caixa: fechamento − abertura − aportes + resgates. As posições são recompostas por unidades × NAV × câmbio, sem usar o motor FIFO. É uma segunda conta, não a mesma fórmula com outro nome.",
+                  "The result is also checked by cash flow: closing − opening − contributions + redemptions. Positions are rebuilt from units × NAV × FX, without using the FIFO engine. This is a second calculation, not the same formula under another name.",
+                )}
+              </p>
+              <div className="audit-cash__grid">
+                <div className="audit-cash__item">
+                  <span className="k">{pick("Meses conferidos", "Months checked")}</span>
+                  <strong>{data.totals.cashReconciled}/{data.totals.months}</strong>
+                  <small>{pick("caixa, posições e identidade", "cash, positions and identity")}</small>
+                </div>
+                <div className="audit-cash__item">
+                  <span className="k">{pick("Posições", "Positions")}</span>
+                  <strong>{data.totals.months * 2}</strong>
+                  <small>{pick("abertura e fechamento recalculados por unidades × NAV × câmbio", "opening and closing rebuilt from units × NAV × FX")}</small>
+                </div>
+                <div className="audit-cash__item">
+                  <span className="k">{pick("Diferença máxima", "Max difference")}</span>
+                  <strong>{brl(data.totals.maxCashDifference)}</strong>
+                  <small>{pick("tolerância de R$ 0,05", "R$ 0.05 tolerance")}</small>
+                </div>
+              </div>
+            </section>
+
             <section className="card">
               <h2 style={{ fontSize: "1.35rem", marginTop: 6 }}>{pick("A soma das partes tem que fechar", "The parts must add up")}</h2>
               <div className="formula-grid" style={{ marginTop: 14 }}>
@@ -128,6 +166,7 @@ export function AuditPage() {
                       <th scope="col">{pick("Assessor", "Advisor")}</th>
                       <th scope="col" className="num">{pick("Meses", "Months")}</th>
                       <th scope="col" className="num">{pick("Fecham", "Reconciled")}</th>
+                      <th scope="col" className="num">{pick("2ª conta", "2nd check")}</th>
                       <th scope="col">{pick("Status", "Status")}</th>
                       <th scope="col">{pick("Verificação", "Verification")}</th>
                     </tr>
@@ -140,6 +179,11 @@ export function AuditPage() {
                         <td className="small muted" data-label={pick("Assessor", "Advisor")}>{row.advisorName}</td>
                         <td className="num" data-label={pick("Meses", "Months")}>{row.months}</td>
                         <td className="num" data-label={pick("Fecham", "Reconciled")}>{row.reconciled}</td>
+                        <td className="num" data-label={pick("2ª conta", "2nd check")}>
+                          <span className={`flag ${row.cashFailed === 0 ? "flag--ok" : "flag--negative"}`}>
+                            {row.cashReconciled}/{row.months}
+                          </span>
+                        </td>
                         <td data-label={pick("Status", "Status")}>
                           <span className={`flag ${row.failed === 0 ? "flag--ok" : "flag--negative"}`}>
                             {row.failed === 0

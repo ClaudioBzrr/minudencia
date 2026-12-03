@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { generateDemoDataset, type DemoInvestor } from "../src/domain/demo/dataset";
 import { Decimal } from "../src/domain/attribution/decimal";
+import { checkMonthlyCash } from "../src/domain/attribution/cash-check";
 import type { StatementLineDraft } from "../src/domain/attribution/types";
 
 const OUTPUT_DIR = resolve(__dirname, "../../docs/data");
@@ -181,9 +182,13 @@ function buildSummaryRows(investor: DemoInvestor): {
       .plus(summary.interactionBrl);
     const difference = new Decimal(summary.closingBrl).minus(identity);
     const reconciled = summary.reconciled && difference.abs().lte("0.05");
+    const cash = checkMonthlyCash(summary);
 
     if (!reconciled) {
       divergences.push(`${investor.portfolioKey} ${summary.month} diff=${difference.toFixed(2)}`);
+    }
+    if (!cash.reconciled) {
+      divergences.push(`${investor.portfolioKey} ${summary.month} cash=${cash.maxDifference}`);
     }
 
     rows.push([
@@ -213,6 +218,13 @@ function buildSummaryRows(investor: DemoInvestor): {
       summary.roundingAdjustmentBrl,
       identity.toFixed(2),
       difference.toFixed(2),
+      cash.resultFromCash,
+      cash.cashDifference,
+      cash.openingPosition,
+      cash.closingPosition,
+      cash.openingPositionDifference,
+      cash.closingPositionDifference,
+      cash.reconciled ? "sim" : "não",
       statement?.lines.length ?? 0,
       reconciled ? "sim" : "não",
     ]);
@@ -273,6 +285,13 @@ function main(): void {
     "ajuste_arredondamento_brl",
     "soma_identidade_brl",
     "diferenca_brl",
+    "resultado_caixa_brl",
+    "diferenca_caixa_brl",
+    "posicao_abertura_brl",
+    "posicao_fechamento_brl",
+    "diferenca_posicao_abertura_brl",
+    "diferenca_posicao_fechamento_brl",
+    "fecha_caixa",
     "linhas_extrato",
     "fecha",
   ];
@@ -345,6 +364,13 @@ function main(): void {
     ["gabarito-mensal.csv", "ajuste_arredondamento_brl", "Resíduo de arredondamento incorporado ao efeito combinado.", "decimal", "0.00"],
     ["gabarito-mensal.csv", "soma_identidade_brl", "abertura + aportes − resgates − taxas + fundo + dólar + combinado.", "decimal", "32269.04"],
     ["gabarito-mensal.csv", "diferenca_brl", "fechamento − soma_identidade_brl; deve ficar dentro de R$ 0,05.", "decimal", "0.00"],
+    ["gabarito-mensal.csv", "resultado_caixa_brl", "Resultado obtido por caixa: fechamento − abertura − aportes + resgates, com posições recalculadas.", "decimal", "-1318.20"],
+    ["gabarito-mensal.csv", "diferenca_caixa_brl", "resultado do motor − resultado_caixa_brl; deve ficar dentro de R$ 0,05.", "decimal", "0.00"],
+    ["gabarito-mensal.csv", "posicao_abertura_brl", "abertura recalculada por unidades × NAV × câmbio.", "decimal", "31587.24"],
+    ["gabarito-mensal.csv", "posicao_fechamento_brl", "fechamento recalculado por unidades × NAV × câmbio.", "decimal", "32269.04"],
+    ["gabarito-mensal.csv", "diferenca_posicao_abertura_brl", "abertura armazenada − posição recalculada.", "decimal", "0.00"],
+    ["gabarito-mensal.csv", "diferenca_posicao_fechamento_brl", "fechamento armazenado − posição recalculada.", "decimal", "0.00"],
+    ["gabarito-mensal.csv", "fecha_caixa", "sim quando a conferência de caixa e as duas posições ficam dentro de R$ 0,05.", "texto", "sim"],
     ["gabarito-mensal.csv", "linhas_extrato", "Quantidade de linhas citáveis no extrato do mês.", "inteiro", "7"],
     ["gabarito-mensal.csv", "fecha", "sim quando a identidade fecha e o motor marcou reconciled.", "texto", "sim"],
   ];

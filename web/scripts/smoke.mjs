@@ -56,6 +56,13 @@ try {
   console.log("statement citation navigation ok");
   await shot("statement");
 
+  await page.getByRole("button", { name: "Apagar linha 4" }).click();
+  await page.getByText(/A linha 4 foi apagada/).first().waitFor();
+  await page.getByRole("button", { name: "Duplicar linha 4" }).click();
+  await page.getByText(/A linha 4 aparece duas vezes/).first().waitFor();
+  await page.getByRole("button", { name: "Restaurar" }).click();
+  console.log("break the statement proof ok");
+
   await page.goto(`${baseURL}/auditoria`, { waitUntil: "networkidle" });
   await page.getByRole("heading", { name: "Auditoria da conta" }).waitFor();
   await page.getByText("144").first().waitFor();

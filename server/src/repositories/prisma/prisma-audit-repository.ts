@@ -1,4 +1,5 @@
 import { prisma } from "@/prisma";
+import { checkMonthlyCash } from "@/domain/attribution/cash-check";
 import { logger } from "@/logger";
 import type { AuditPortfolioRow, AuditResponse } from "@/types/domain/demo";
 import type { IAuditRepository } from "@/types/repositories/audit-repository";
@@ -23,6 +24,21 @@ export class PrismaAuditRepository implements IAuditRepository {
           month: true,
           reconciled: true,
           checksum: true,
+          openingBrl: true,
+          closingBrl: true,
+          openingUnits: true,
+          closingUnits: true,
+          openingNavUsd: true,
+          closingNavUsd: true,
+          openingFxRate: true,
+          closingFxRate: true,
+          contributionsBrl: true,
+          redemptionsBrl: true,
+          feesBrl: true,
+          assetEffectBrl: true,
+          fxEffectBrl: true,
+          interactionBrl: true,
+          resultBrl: true,
           portfolio: {
             select: {
               id: true,
@@ -50,6 +66,9 @@ export class PrismaAuditRepository implements IAuditRepository {
           months: number;
           reconciled: number;
           failed: number;
+          cashReconciled: number;
+          cashFailed: number;
+          maxCashDifference: string;
           lastChecksum: string;
         }
       >();
@@ -66,11 +85,23 @@ export class PrismaAuditRepository implements IAuditRepository {
             months: 0,
             reconciled: 0,
             failed: 0,
+            cashReconciled: 0,
+            cashFailed: 0,
+            maxCashDifference: "0.00",
             lastChecksum: "",
           };
         current.months += 1;
         if (row.reconciled) current.reconciled += 1;
         else current.failed += 1;
+
+        const cash = checkMonthlyCash(row);
+        if (cash.reconciled) current.cashReconciled += 1;
+        else current.cashFailed += 1;
+        current.maxCashDifference = Math.max(
+          Number(current.maxCashDifference),
+          Number(cash.maxDifference),
+        ).toFixed(2);
+
         current.lastChecksum = row.checksum;
         groups.set(portfolioId, current);
       }
@@ -82,8 +113,19 @@ export class PrismaAuditRepository implements IAuditRepository {
           months: acc.months + row.months,
           reconciled: acc.reconciled + row.reconciled,
           failed: acc.failed + row.failed,
+          cashReconciled: acc.cashReconciled + row.cashReconciled,
+          cashFailed: acc.cashFailed + row.cashFailed,
+          maxCashDifference: Math.max(Number(acc.maxCashDifference), Number(row.maxCashDifference)).toFixed(2),
         }),
-        { portfolios: 0, months: 0, reconciled: 0, failed: 0 },
+        {
+          portfolios: 0,
+          months: 0,
+          reconciled: 0,
+          failed: 0,
+          cashReconciled: 0,
+          cashFailed: 0,
+          maxCashDifference: "0.00",
+        },
       );
 
       return { portfolios, totals, formulas: FORMULAS };
@@ -91,7 +133,15 @@ export class PrismaAuditRepository implements IAuditRepository {
       logger.error(`PrismaAuditRepository.getAudit error: ${err instanceof Error ? err.message : err}`);
       return {
         portfolios: [],
-        totals: { portfolios: 0, months: 0, reconciled: 0, failed: 0 },
+        totals: {
+          portfolios: 0,
+          months: 0,
+          reconciled: 0,
+          failed: 0,
+          cashReconciled: 0,
+          cashFailed: 0,
+          maxCashDifference: "0.00",
+        },
         formulas: FORMULAS,
       };
     }
