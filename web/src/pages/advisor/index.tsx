@@ -185,7 +185,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                     </div>
                   </div>
 
-                  <div className="table-wrap" tabIndex={0} role="region" aria-label={pick("Tabela de clientes. Deslize ou use as setas para ver resultado, taxas e alertas.", "Clients table. Swipe or use the arrow keys to see results, fees and alerts.")}>
+                  <div className="table-wrap table-wrap--cards table-wrap--advisor" tabIndex={0} role="region" aria-label={pick("Tabela de clientes.", "Clients table.")}>
                     <table className="data">
                       <caption className="sr-only">{pick("Clientes, patrimônio, resultado e sinais de atenção", "Clients, assets, results and attention signals")}</caption>
                       <thead>
@@ -204,18 +204,18 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
                           const feeOutlier = isFeeOutlier(client.feesBrl);
                           return (
                             <tr key={client.investorId}>
-                              <td>
+                              <td data-label={pick("Cliente", "Client")}>
                                 <strong>{client.investorName}</strong>
                                 <div className="tiny muted">{client.advisorName}</div>
                               </td>
-                              {mode === "manager" && <td className="small muted">{client.agencyName}</td>}
-                              <td className="num">{brl(client.closingBrl)}</td>
-                              <td className={`num ${negative ? "negative" : "positive"}`}>
+                              {mode === "manager" && <td className="small muted" data-label={pick("Agência", "Agency")}>{client.agencyName}</td>}
+                              <td className="num" data-label={pick("Patrimônio", "Assets")}>{brl(client.closingBrl)}</td>
+                              <td className={`num ${negative ? "negative" : "positive"}`} data-label={pick("Resultado", "Result")}>
                                 {signed(client.resultBrl)}
                                 <div className="tiny muted">{pct(client.returnPct)}</div>
                               </td>
-                              <td className="num">{brl(client.feesBrl)}</td>
-                              <td>
+                              <td className="num" data-label={pick("Taxas", "Fees")}>{brl(client.feesBrl)}</td>
+                              <td data-label={pick("Atenção", "Attention")}>
                                 <div className="row" style={{ gap: 5 }}>
                                   {negative && <span className="flag flag--negative">{pick("mês negativo", "negative month")}</span>}
                                   {feeOutlier && <span className="flag flag--warn">{pick("taxa alta", "high fee")}</span>}

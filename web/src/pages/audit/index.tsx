@@ -118,7 +118,7 @@ export function AuditPage() {
                 </div>
                 <span className="small muted">{pick("código de verificação do último mês", "last month's verification code")}</span>
               </div>
-              <div className="table-wrap">
+              <div className="table-wrap table-wrap--cards table-wrap--audit">
                 <table className="data">
                   <caption className="sr-only">{pick("Reconciliação mensal por carteira", "Monthly reconciliation by portfolio")}</caption>
                   <thead>
@@ -135,12 +135,12 @@ export function AuditPage() {
                   <tbody>
                     {data.portfolios.map((row) => (
                       <tr key={row.portfolioId}>
-                        <td><strong>{row.investorName}</strong></td>
-                        <td className="small muted">{row.agencyName}</td>
-                        <td className="small muted">{row.advisorName}</td>
-                        <td className="num">{row.months}</td>
-                        <td className="num">{row.reconciled}</td>
-                        <td>
+                        <td data-label={pick("Investidor", "Investor")}><strong>{row.investorName}</strong></td>
+                        <td className="small muted" data-label={pick("Agência", "Agency")}>{row.agencyName}</td>
+                        <td className="small muted" data-label={pick("Assessor", "Advisor")}>{row.advisorName}</td>
+                        <td className="num" data-label={pick("Meses", "Months")}>{row.months}</td>
+                        <td className="num" data-label={pick("Fecham", "Reconciled")}>{row.reconciled}</td>
+                        <td data-label={pick("Status", "Status")}>
                           <span className={`flag ${row.failed === 0 ? "flag--ok" : "flag--negative"}`}>
                             {row.failed === 0
                               ? pick("reconciliado", "reconciled")
@@ -149,7 +149,7 @@ export function AuditPage() {
                                 : `${row.failed} falhas`}
                           </span>
                         </td>
-                        <td className="tiny muted" style={{ fontFamily: "ui-monospace, monospace" }}>
+                        <td className="tiny muted" style={{ fontFamily: "ui-monospace, monospace" }} data-label={pick("Verificação", "Verification")}>
                           {row.lastChecksum.slice(0, 16)}…
                         </td>
                       </tr>

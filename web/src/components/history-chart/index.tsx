@@ -91,7 +91,7 @@ export function HistoryChart({
       </svg>
       <details className="chart-table small muted">
         <summary>{pick("Ver os 12 meses em tabela", "View the 12 months as a table")}</summary>
-        <div className="table-wrap" style={{ marginTop: 10 }} tabIndex={0} role="region" aria-label={pick("Tabela dos 12 meses", "12-month table")}>
+        <div className="table-wrap table-wrap--cards" style={{ marginTop: 10 }} tabIndex={0} role="region" aria-label={pick("Tabela dos 12 meses", "12-month table")}>
           <table className="data">
             <caption className="sr-only">{pick("Patrimônio e resultado por mês", "Portfolio value and result by month")}</caption>
             <thead>
@@ -106,11 +106,11 @@ export function HistoryChart({
             <tbody>
               {months.map((month) => (
                 <tr key={month.month} className={month.month === selected ? "is-highlight" : undefined}>
-                  <td>{monthShort(month.month)}</td>
-                  <td className="num">{brl(month.closingBrl)}</td>
-                  <td className={`num ${Number(month.resultBrl) >= 0 ? "positive" : "negative"}`}>{signed(month.resultBrl)}</td>
-                  <td className="num">{pct(month.returnPct)}</td>
-                  <td>
+                  <td data-label={pick("Mês", "Month")}>{monthShort(month.month)}</td>
+                  <td className="num" data-label={pick("Patrimônio", "Portfolio value")}>{brl(month.closingBrl)}</td>
+                  <td className={`num ${Number(month.resultBrl) >= 0 ? "positive" : "negative"}`} data-label={pick("Resultado", "Result")}>{signed(month.resultBrl)}</td>
+                  <td className="num" data-label={pick("Retorno", "Return")}>{pct(month.returnPct)}</td>
+                  <td data-label={pick("Ação", "Action")}>
                     <button type="button" className="link-button" onClick={() => onSelect(month.month)}>
                       {pick("abrir", "open")}
                     </button>

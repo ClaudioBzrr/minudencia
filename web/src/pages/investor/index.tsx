@@ -38,9 +38,14 @@ export function InvestorDashboardPage() {
               {profile?.displayName.split(" ")[0] ?? pick("investidor", "investor")}.
             </h1>
             <p className="sub">
-              {data
-                ? `${data.portfolio.fundName} · ${data.portfolio.label} · ${monthLabel(data.month)}`
-                : pick("Carregando seu extrato…", "Loading your statement…")}
+              {data ? (
+                <>
+                  {data.portfolio.fundName} · {data.portfolio.label}
+                  <span className="sub-month"> · {monthLabel(data.month)}</span>
+                </>
+              ) : (
+                pick("Carregando seu extrato…", "Loading your statement…")
+              )}
             </p>
           </div>
           <div className="head-tools">

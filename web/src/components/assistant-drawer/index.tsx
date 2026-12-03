@@ -71,7 +71,12 @@ export function AssistantDrawer({ mode, month }: { mode: "investor" | "advisor";
     return () => cancelAnimationFrame(frame);
   }, [open, mode]);
 
-  return (
+  useEffect(() => {
+    document.body.classList.add("has-assistant");
+    return () => document.body.classList.remove("has-assistant");
+  }, []);
+
+  return createPortal(
     <>
       <button
         ref={triggerRef}
@@ -88,21 +93,17 @@ export function AssistantDrawer({ mode, month }: { mode: "investor" | "advisor";
         <span>{label}</span>
         <span className="assistant-fab-dot" aria-hidden="true" />
       </button>
-      {createPortal(
-        <>
-          {open && <div className="assistant-backdrop" aria-hidden="true" onClick={close} />}
-          <div
-            className={`assistant-drawer${open ? " is-open" : ""}`}
-            id={panelId}
-            role="dialog"
-            aria-modal="false"
-            aria-label={pick("Assistente do extrato", "Statement assistant")}
-          >
-            <AssistantPanel mode={mode} month={month} variant="drawer" onClose={close} />
-          </div>
-        </>,
-        document.body,
-      )}
-    </>
+      {open && <div className="assistant-backdrop" aria-hidden="true" onClick={close} />}
+      <div
+        className={`assistant-drawer${open ? " is-open" : ""}`}
+        id={panelId}
+        role="dialog"
+        aria-modal="false"
+        aria-label={pick("Assistente do extrato", "Statement assistant")}
+      >
+        <AssistantPanel mode={mode} month={month} variant="drawer" onClose={close} />
+      </div>
+    </>,
+    document.body,
   );
 }

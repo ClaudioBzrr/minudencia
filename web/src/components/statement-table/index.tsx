@@ -37,13 +37,10 @@ export function StatementTable({
 
   return (
     <div
-      className="table-wrap"
+      className="table-wrap table-wrap--cards table-wrap--statement"
       tabIndex={0}
       role="region"
-      aria-label={pick(
-        "Tabela do extrato. Deslize ou use as setas para ver todas as colunas.",
-        "Statement table. Scroll or use the arrow keys to see all columns.",
-      )}
+      aria-label={pick("Tabela do extrato.", "Statement table.")}
     >
       <table className="data">
         <caption className="sr-only">
@@ -73,17 +70,17 @@ export function StatementTable({
                 tabIndex={-1}
                 className={active ? "is-active" : highlighted ? "is-highlight" : undefined}
               >
-                <td className="line-no">{line.lineNumber}</td>
-                <td className="small muted">{line.occurredAt ? isoDate(line.occurredAt) : "—"}</td>
-                <td className="line-desc">
+                <td className="line-no" data-label={pick("Linha", "Line")}>{line.lineNumber}</td>
+                <td className={`small muted${line.occurredAt ? "" : " is-empty"}`} data-label={pick("Data", "Date")}>{line.occurredAt ? isoDate(line.occurredAt) : "—"}</td>
+                <td className="line-desc" data-label={pick("Descrição", "Description")}>
                   {line.description}
                   <small>{KIND_LABEL[line.kind][locale]}</small>
                   {formula && <small>{formula}</small>}
                 </td>
-                <td className={`num ${Number(line.amountBrl) < 0 ? "negative" : ""}`}>{brl(line.amountBrl)}</td>
-                <td className="num muted">{line.amountUsd ? usd(line.amountUsd) : "—"}</td>
-                <td className="num muted">{line.fxRate ? Number(line.fxRate).toFixed(4) : "—"}</td>
-                <td className="num muted">{line.units ? Number(line.units).toFixed(2) : "—"}</td>
+                <td className={`num ${Number(line.amountBrl) < 0 ? "negative" : ""}`} data-label={pick("Em reais", "In BRL")}>{brl(line.amountBrl)}</td>
+                <td className={`num muted${line.amountUsd ? "" : " is-empty"}`} data-label={pick("Em dólar", "In USD")}>{line.amountUsd ? usd(line.amountUsd) : "—"}</td>
+                <td className={`num muted${line.fxRate ? "" : " is-empty"}`} data-label={pick("Câmbio", "FX rate")}>{line.fxRate ? Number(line.fxRate).toFixed(4) : "—"}</td>
+                <td className={`num muted${line.units ? "" : " is-empty"}`} data-label={pick("Cotas", "Units")}>{line.units ? Number(line.units).toFixed(2) : "—"}</td>
               </tr>
             );
           })}
