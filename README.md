@@ -11,6 +11,12 @@
 
 ![Landing](docs/screenshots/landing.png)
 
+## Vídeo de demonstração
+
+[Assistir ao vídeo (1:56)](docs/video/minudencia-demo.mp4) · [roteiro, SRT e notas](docs/video/README.md)
+
+O vídeo cobre o mês negativo da Marina, a atribuição linha a linha, a citação do assistente, a recusa a recomendações, a auditoria 144/144, o PDF, o inglês e o mobile.
+
 ## A demo
 
 - **Investidor:** [http://localhost:5173](http://localhost:5173) → *Ver o extrato da Marina*

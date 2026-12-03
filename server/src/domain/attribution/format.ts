@@ -50,6 +50,15 @@ export function usd(value: Numeric): string {
   }).format(numeric(value));
 }
 
+export function usdEn(value: Numeric): string {
+  const n = numeric(value);
+  const formatted = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Math.abs(n));
+  return `${n < 0 ? "-" : ""}US$ ${formatted}`;
+}
+
 export function signedBrl(value: Numeric): string {
   const n = numeric(value);
   const formatted = brl(Math.abs(n));

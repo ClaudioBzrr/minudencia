@@ -11,6 +11,12 @@
 
 **English** · [Português](README.md)
 
+## Demo video
+
+[Watch the video (1:56)](docs/video/minudencia-demo.mp4) · [script, SRT and notes](docs/video/README.md)
+
+The video covers Marina's negative month, line-level attribution, the assistant's citation, its refusal to give advice, the 144/144 audit, the PDF, English and mobile. Narration is in Portuguese with burned-in Portuguese captions.
+
 ## The demo
 
 - **Investor:** [http://localhost:5173](http://localhost:5173) → *View Marina's statement*

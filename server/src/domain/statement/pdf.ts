@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { brl, brlEn, monthLabel, monthLabelEn, signedBrl, signedBrlEn } from "@/domain/attribution/format";
+import { brl, brlEn, monthLabel, monthLabelEn, signedBrl, signedBrlEn, usd, usdEn } from "@/domain/attribution/format";
 import type { Locale } from "@/i18n/labels";
 import type { StatementResponse } from "@/types/domain/demo";
 
@@ -63,6 +63,10 @@ function pdfSigned(value: string, locale: Locale): string {
   return (locale === "en" ? signedBrlEn(value) : signedBrl(value)).replace("−", "-");
 }
 
+function pdfUsd(value: string, locale: Locale): string {
+  return locale === "en" ? usdEn(value) : usd(value);
+}
+
 function wrap(text: string, maxWidth: number, font: { widthOfTextAtSize: (t: string, s: number) => number }, size: number): string[] {
   const words = text.split(/\s+/);
   const lines: string[] = [];
@@ -123,7 +127,7 @@ export async function renderStatementPdf(statement: StatementResponse, locale: L
 
   const boxes = [
     { label: t.equityBrl, value: pdfMoney(summary.closingBrl, locale), tone: INK },
-    { label: t.equityUsd, value: `US$ ${summary.closingUsd}`, tone: INK },
+    { label: t.equityUsd, value: pdfUsd(summary.closingUsd, locale), tone: INK },
     { label: t.change, value: pdfSigned(summary.changeBrl, locale), tone: Number(summary.changeBrl) >= 0 ? GREEN : RED },
     { label: t.result, value: pdfSigned(summary.resultBrl, locale), tone: Number(summary.resultBrl) >= 0 ? GREEN : RED },
   ];

@@ -1,0 +1,120 @@
+1
+00:00:00,800 --> 00:00:05,240
+Todo mês, o investidor recebe um extrato que está
+matematicamente correto.
+
+2
+00:00:05,240 --> 00:00:10,710
+E ainda assim não consegue responder a três perguntas:
+quanto tenho, o que mudou e por quê.
+
+3
+00:00:10,710 --> 00:00:16,470
+A Minudência responde. Em 30 segundos, com cada número
+ligado à linha do extrato que o originou.
+
+4
+00:00:17,670 --> 00:00:20,760
+Em setembro, o patrimônio da Marina até subiu.
+
+5
+00:00:20,760 --> 00:00:25,990
+Mas o resultado do investimento foi negativo em mil
+trezentos e dezoito reais.
+
+6
+00:00:25,990 --> 00:00:28,740
+A diferença? Dois mil reais foram aporte.
+
+7
+00:00:28,740 --> 00:00:30,010
+Aporte não é lucro.
+
+8
+00:00:31,210 --> 00:00:33,760
+O resultado se separa em quatro efeitos.
+
+9
+00:00:33,760 --> 00:00:37,080
+O fundo tirou mil setecentos e setenta e dois reais.
+
+10
+00:00:37,080 --> 00:00:39,500
+O dólar somou quinhentos e seis reais.
+
+11
+00:00:39,500 --> 00:00:41,920
+As taxas custaram vinte e cinco reais.
+
+12
+00:00:41,920 --> 00:00:46,570
+E o efeito combinado entre cota e câmbio foi de menos
+vinte e seis reais.
+
+13
+00:00:46,570 --> 00:00:48,870
+A soma fecha exatamente o resultado.
+
+14
+00:00:50,070 --> 00:00:52,480
+E se a pergunta vier em português comum?
+
+15
+00:00:52,480 --> 00:00:57,670
+O assistente consulta o mesmo extrato e responde com a
+linha de origem de cada número.
+
+16
+00:00:57,670 --> 00:01:01,830
+Não é um chatbot que inventa: é um motor determinístico,
+com citação.
+
+17
+00:01:02,830 --> 00:01:05,430
+E se a pergunta pedir uma recomendação?
+
+18
+00:01:05,430 --> 00:01:10,490
+Ele se recusa. Explica o que aconteceu, mas não diz o que
+comprar ou vender.
+
+19
+00:01:11,490 --> 00:01:13,670
+A citação abre a linha quatro.
+
+20
+00:01:13,670 --> 00:01:18,190
+A variação da cota. O número não é uma estimativa: é a
+origem.
+
+21
+00:01:19,390 --> 00:01:24,480
+Por trás de cada resposta, a mesma identidade contábil.
+
+22
+00:01:24,480 --> 00:01:28,740
+Doze carteiras, 144 meses, 144 reconciliações.
+
+23
+00:01:28,740 --> 00:01:29,850
+Zero falhas.
+
+24
+00:01:31,050 --> 00:01:34,910
+O mesmo extrato vira PDF, com as mesmas linhas.
+
+25
+00:01:35,910 --> 00:01:38,170
+Em português e inglês.
+
+26
+00:01:39,170 --> 00:01:41,330
+E funciona no celular.
+
+27
+00:01:45,170 --> 00:01:49,240
+Para a Glina, a proposta é menos suporte e mais confiança.
+
+28
+00:01:49,240 --> 00:01:51,840
+Minudência. O extrato que se explica.
