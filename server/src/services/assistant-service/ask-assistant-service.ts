@@ -1,4 +1,5 @@
 import { Decimal } from "@/domain/attribution/decimal";
+import { CitationIntegrityError, resolveNumberedLine } from "@/domain/attribution/citation-integrity";
 import { brl, brlEn, monthLabel, monthLabelEn, signedBrl, signedBrlEn } from "@/domain/attribution/format";
 import { localizeLine, narrativeEn, type Locale } from "@/i18n/labels";
 import { logger } from "@/logger";
@@ -681,11 +682,13 @@ export class AskAssistantService {
     const lines = statements.flatMap((statement, index) =>
       statement ? statement.lines.map((line) => ({ month: months[index], line })) : [],
     );
-    return lines
+    const citations = lines
       .filter(({ line }) => line.kind === kind)
       .sort((a, b) => Math.abs(Number(b.line.amountBrl)) - Math.abs(Number(a.line.amountBrl)))
       .slice(0, limit)
       .map(({ month, line }) => this.lineCitation(month, line, locale));
+    this.validateCitations(citations, statements, months);
+    return citations;
   }
 
   private async citationsForKinds(
@@ -699,11 +702,30 @@ export class AskAssistantService {
     const lines = statements.flatMap((statement, index) =>
       statement ? statement.lines.map((line) => ({ month: months[index], line })) : [],
     );
-    return lines
+    const citations = lines
       .filter(({ line }) => kinds.includes(line.kind))
       .sort((a, b) => Math.abs(Number(b.line.amountBrl)) - Math.abs(Number(a.line.amountBrl)))
       .slice(0, limit)
       .map(({ month, line }) => this.lineCitation(month, line, locale));
+    this.validateCitations(citations, statements, months);
+    return citations;
+  }
+
+  private validateCitations(
+    citations: AssistantCitation[],
+    statements: Array<{ lines: StatementLineDto[] } | null>,
+    months: string[],
+  ): void {
+    const linesByMonth = new Map(
+      months.map((month, index) => [month, statements[index]?.lines ?? []]),
+    );
+
+    for (const citation of citations) {
+      if (citation.kind !== "statement_line") continue;
+      const lines = linesByMonth.get(citation.month);
+      if (!lines) throw new CitationIntegrityError("missing", citation.lineNumber);
+      resolveNumberedLine(lines, citation.lineNumber);
+    }
   }
 
   private lineCitation(month: string, line: StatementLineDto, locale: Locale): AssistantCitation {

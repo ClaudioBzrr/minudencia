@@ -123,6 +123,13 @@ Exemplo didático: R$ 10.000, NAV +2%, dólar −3% → fundo +R$ 200, dólar �
 - **144 extratos** (12 meses × 12 carteiras) e **144 resumos reconciliados**.
 - O seed é determinístico: o mesmo input produz o mesmo checksum. Tudo é fictício; não há CPF, e-mail real ou cotação real.
 
+## Dados de apoio
+
+- [`docs/data/movimentos.csv`](docs/data/movimentos.csv) — 525 movimentações e posições de abertura/fechamento, com linha citável e `linha_id`.
+- [`docs/data/gabarito-mensal.csv`](docs/data/gabarito-mensal.csv) — 144 meses com a identidade contábil, checksum e diferença.
+- [`docs/data/dicionario-colunas.csv`](docs/data/dicionario-colunas.csv) — dicionário de ambas as planilhas.
+- Reproduza com `cd server && npm run db:export`. Os arquivos são gerados do mesmo seed, sem banco e sem upload.
+
 ## Como rodar
 
 Pré-requisitos: Docker Desktop + Compose.

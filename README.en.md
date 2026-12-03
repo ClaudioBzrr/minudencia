@@ -123,6 +123,13 @@ Teaching example: R$ 10,000, NAV +2%, dollar −3% → fund +R$ 200, dollar −R
 - **144 statements** (12 months × 12 portfolios) and **144 reconciled summaries**.
 - The seed is deterministic: the same input produces the same checksum. Everything is fictional; there is no real CPF, email or market quote.
 
+## Supporting data
+
+- [`docs/data/movimentos.csv`](docs/data/movimentos.csv) — 525 movements and opening/closing positions, each mapped to a citable statement line and `linha_id`.
+- [`docs/data/gabarito-mensal.csv`](docs/data/gabarito-mensal.csv) — 144 months with the accounting identity, checksum and difference.
+- [`docs/data/dicionario-colunas.csv`](docs/data/dicionario-colunas.csv) — column dictionary for both sheets.
+- Regenerate with `cd server && npm run db:export`. The files come from the same seed, with no database and no upload.
+
 ## Running it
 
 Requirements: Docker Desktop + Compose.
