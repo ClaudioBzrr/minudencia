@@ -908,14 +908,34 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
 }
 
 @media (max-width: 620px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .stat-grid .big-stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat-grid .big-stat .k { font-size: 0.7rem; }
+  .stat-grid .big-stat .v { font-size: 1.1rem; margin-top: 6px; }
+  .stat-grid .big-stat .d { font-size: 0.74rem; line-height: 1.35; }
+  .stat-grid--advisor .big-stat:nth-child(1),
+  .stat-grid--advisor .big-stat:nth-child(4) { grid-column: 1 / -1; }
+  .stat-grid--advisor .big-stat:nth-child(1) .v { font-size: 1.5rem; }
   .table-wrap--cards {
     overflow: visible;
     border: 0;
     background: transparent;
     box-shadow: none;
     scroll-margin-top: 130px;
-  }
-  .table-wrap--cards table.data { min-width: 0; display: block; }
+  }  .table-wrap--cards table.data { min-width: 0; display: block; }
   .table-wrap--cards thead {
     position: absolute;
     width: 1px;

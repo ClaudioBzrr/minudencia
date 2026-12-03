@@ -98,7 +98,7 @@ export function AdvisorPage({ mode }: { mode: "advisor" | "manager" }) {
 
         {data && (
           <div className="stack-lg data-transition" key={data.month}>
-            <section className="stat-grid">
+            <section className="stat-grid stat-grid--advisor">
               <div className="big-stat">
                 <div className="k">{pick("Patrimônio consolidado", "Consolidated assets")}</div>
                 <CountUp className="v" value={Number(data.totals.closingBrl)} format="brl" />
