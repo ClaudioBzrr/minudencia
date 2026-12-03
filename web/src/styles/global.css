@@ -956,15 +956,13 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
     box-shadow: none;
   }
   .card--advisor-table .table-title {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
+    display: contents;
   }
   .card--advisor-table .table-title__head {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    margin-bottom: 12px;
   }
   .card--advisor-table .table-title h2 { font-size: 1.55rem; }
   .card--advisor-table .table-title__count {
@@ -979,9 +977,17 @@ button.citation:hover .cit-open { transform: translate(1px, -1px); }
     line-height: 1.5;
   }
   .card--advisor-table .table-title .filters {
+    position: sticky;
+    top: var(--app-topbar-h, 109px);
+    z-index: 20;
     display: grid;
     gap: 10px;
     width: 100%;
+    padding: 8px 0 10px;
+    margin-bottom: 4px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 16px -8px rgba(20, 32, 28, 0.18);
   }
   .card--advisor-table .filter-group {
     display: grid;

@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { homeForRole, useDemo } from "@/contexts/demo-context";
 import { LanguageSwitch, useI18n } from "@/i18n";
@@ -8,6 +9,27 @@ export function AppShell({ active, children }: { active: Active; children: React
   const { profile, profiles, enter, logout } = useDemo();
   const { pick } = useI18n();
   const navigate = useNavigate();
+  const topbarRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const topbar = topbarRef.current;
+    if (!topbar) return;
+    const setHeight = () => {
+      document.documentElement.style.setProperty(
+        "--app-topbar-h",
+        `${Math.round(topbar.getBoundingClientRect().height)}px`,
+      );
+    };
+    setHeight();
+    const observer = new ResizeObserver(setHeight);
+    observer.observe(topbar);
+    window.addEventListener("resize", setHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", setHeight);
+      document.documentElement.style.removeProperty("--app-topbar-h");
+    };
+  }, [profile]);
 
   if (!profile) return <>{children}</>;
 
@@ -41,7 +63,7 @@ export function AppShell({ active, children }: { active: Active; children: React
       <a className="skip-link" href="#main">
         {pick("Ir para o conteúdo", "Skip to content")}
       </a>
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <div className="topbar-inner">
           <Link to={homeForRole(profile.role)} className="brand">
             <img
