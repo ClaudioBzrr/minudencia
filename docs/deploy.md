@@ -35,10 +35,14 @@ Em **Settings → Secrets and variables → Actions → Secrets**:
 
 | Secret | Conteúdo |
 |---|---|
-| `VPS_PASSWORD` | senha SSH do usuário de deploy |
+| `VPS_SSH_KEY` | chave privada SSH (ED25519, conteúdo completo) |
 | `DB_PASSWORD` | senha do Postgres; prefira `openssl rand -hex 32` |
 | `JWT_SECRET` | `openssl rand -base64 48` (mínimo 32 caracteres) |
 | `GHCR_TOKEN` | opcional; só para `docker compose pull` manual na VPS |
+
+O workflow também aceita a chave em `SSH_PRIVATE_KEY`, `PRIVATE_KEY` ou
+`SSH_KEY`. A pública correspondente precisa estar em
+`~/.ssh/authorized_keys` do usuário configurado em `VPS_USER`.
 
 ### Variables
 
@@ -68,7 +72,7 @@ Para este VPS, o mínimo é:
 VPS_HOST=ssh.emvoltadafogueira.xyz
 ```
 
-e os secrets `VPS_PASSWORD`, `DB_PASSWORD` e `JWT_SECRET`. O restante tem
+e os secrets `VPS_SSH_KEY`, `DB_PASSWORD` e `JWT_SECRET`. O restante tem
 default. Se você mudar `APP_HOST`, ajuste `FRONTEND_URL` e `API_PUBLIC_URL` para
 o mesmo host. `APP_HOST` é só o hostname, sem `https://`.
 
@@ -180,10 +184,11 @@ Traefik).
 
 ## Segurança
 
-- A autenticação por senha é temporária. O ideal é criar uma chave ED25519,
-  adicionar a pública em `/root/.ssh/authorized_keys` e, depois, trocar os inputs
-  `password` por `key` nos passos SSH/SCP e a validação de `VPS_PASSWORD` por
-  `VPS_SSH_KEY`.
-- Rotacione a senha root depois do hackathon; ela não deve ficar em texto puro.
+- A chave privada fica apenas no secret do GitHub. A chave pública correspondente
+  precisa estar em `~/.ssh/authorized_keys` do usuário `VPS_USER`.
+- Prefira uma chave ED25519 dedicada ao deploy, sem passphrase; se usar
+  passphrase, configure `VPS_SSH_PASSPHRASE` e adicione o input `passphrase` nos
+  passos SSH/SCP.
+- Rotacione a chave se ela for exposta ou ao fim do hackathon.
 - O `.env` de produção nunca é commitado; o `.gitignore` já cobre `.env`.
 - O workflow não imprime secrets; o GitHub Actions mascara os valores.
