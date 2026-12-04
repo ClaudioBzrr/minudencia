@@ -80,7 +80,7 @@ services:
     environment:
       - SERVER_UPSTREAM=http://server:${SERVER_PORT:-3000}
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost/ || exit 1"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1/ || exit 1"]
       interval: 20s
       timeout: 5s
       retries: 3
