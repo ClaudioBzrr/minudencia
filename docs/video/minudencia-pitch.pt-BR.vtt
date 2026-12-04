@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:01.100 --> 00:00:06.172
+Todo mÃªs, milhares de investidores recebem um extrato matematicamente correto.
+
+00:00:06.182 --> 00:00:09.281
+E continuam sem saber se ganharam ou perderam.
+
+00:00:09.281 --> 00:00:10.687
+Este Ã© o MinudÃªncia.
+
+00:00:10.687 --> 00:00:12.445
+O extrato que se explica.
+
+00:00:12.445 --> 00:00:16.559
+Hacklab Glina 2026, Desafio 3.
+
+00:00:21.100 --> 00:00:23.268
+Marina investe fora do paÃ­s.
+
+00:00:23.278 --> 00:00:28.226
+Em dezembro, o patrimÃ´nio subiu quatro mil, duzentos e cinquenta e quatro reais.
+
+00:00:28.226 --> 00:00:29.450
+Ela comemora.
+
+00:00:29.450 --> 00:00:32.054
+Mas dois mil reais vieram de um aporte.
+
+00:00:32.054 --> 00:00:35.401
+O restante veio do fundo, do dÃ³lar e das taxas.
+
+00:00:35.401 --> 00:00:40.544
+Sem essa separaÃ§Ã£o, o extrato parece certo, mas a decisÃ£o fica no escuro.
+
+00:00:40.544 --> 00:00:42.132
+Planilha nÃ£o resolve.
+
+00:00:42.132 --> 00:00:44.359
+ExplicaÃ§Ã£o resolve.
+
+00:00:50.599 --> 00:00:53.171
+O MinudÃªncia responde trÃªs perguntas.
+
+00:00:53.181 --> 00:00:55.400
+Quanto eu tenho, o que mudou e por quÃª.
+
+00:00:55.400 --> 00:01:03.225
+Na tela da Marina, o patrimÃ´nio aparece em reais e em dÃ³lares, com a variaÃ§Ã£o do mÃªs, o aporte e o resultado do investimento.
+
+00:01:03.225 --> 00:01:08.074
+O motor separa o efeito do fundo, do dÃ³lar, das taxas e o efeito combinado.
+
+00:01:08.074 --> 00:01:11.436
+E cada nÃºmero aponta para a linha do extrato que o originou.
+
+00:01:11.436 --> 00:01:18.491
+Quando ela pergunta por que setembro foi negativo, a Lina responde em linguagem simples, com a citaÃ§Ã£o da linha exata.
+
+00:01:18.491 --> 00:01:21.596
+Um clique leva ao extrato, com a linha destacada.
+
+00:01:21.596 --> 00:01:25.624
+Marina pode trocar o mÃªs e ver o mesmo raciocÃ­nio se repetir.
+
+00:01:25.624 --> 00:01:32.782
+O histÃ³rico de doze meses mostra o patrimÃ´nio, e a tabela acessÃ­vel oferece os mesmos dados sem depender do grÃ¡fico.
+
+00:01:32.782 --> 00:01:34.578
+Tudo em portuguÃªs e inglÃªs.
+
+00:01:34.578 --> 00:01:41.582
+O mesmo motor atende o assessor, com prioridades do mÃªs, clientes com resultado negativo e taxas fora do padrÃ£o.
+
+00:01:41.582 --> 00:01:44.867
+O gestor vÃª as duas agÃªncias, com escopo por perfil.
+
+00:01:44.867 --> 00:01:48.317
+E na auditoria, cento e quarenta e quatro meses fecham.
+
+00:01:48.317 --> 00:01:50.845
+O mesmo input gera o mesmo checksum.
+
+00:01:50.845 --> 00:01:52.563
+Sem esconder resÃ­duo.
+
+00:01:52.563 --> 00:01:54.129
+Sem inventar nÃºmero.
+
+00:01:54.129 --> 00:01:59.747
+E quando o mÃªs Ã© negativo, a perda Ã© explicada com transparÃªncia, sem esconder o que aconteceu.
+
+00:01:59.747 --> 00:02:05.494
+O assistente nÃ£o recomenda ativos, nÃ£o prevÃª mercado e se recusa quando os dados nÃ£o bastam.
+
+00:02:05.494 --> 00:02:07.354
+Cada resposta tem fonte.
+
+00:02:07.354 --> 00:02:09.843
+Cada fÃ³rmula Ã© auditÃ¡vel.
+
+00:02:10.798 --> 00:02:15.263
+O MinudÃªncia serve a investidores internacionais, assessores e gestores.
+
+00:02:15.273 --> 00:02:17.127
+Para o investidor, clareza.
+
+00:02:17.127 --> 00:02:19.121
+Para o assessor, priorizaÃ§Ã£o.
+
+00:02:19.121 --> 00:02:21.459
+Para o gestor, visÃ£o consolidada.
+
+00:02:21.459 --> 00:02:26.540
+O produto entra como camada de leitura sobre custodiantes e extratos existentes.
+
+00:02:26.540 --> 00:02:32.384
+Sem substituir o custodiante, sem exigir migraÃ§Ã£o de dados e sem prometer rentabilidade.
+
+00:02:32.384 --> 00:02:36.283
+O modelo pode ser B2B para escritÃ³rios e instituiÃ§Ãµes.
+
+00:02:36.283 --> 00:02:40.539
+A seguir, integrar PDFs reais e dados de custÃ³dia.
+
+00:02:40.899 --> 00:02:43.376
+MinudÃªncia nÃ£o promete rentabilidade.
+
+00:02:43.386 --> 00:02:46.731
+Entrega algo mais valioso: confianÃ§a no nÃºmero.
+
+00:02:46.731 --> 00:02:48.030
+Menos planilha.
+
+00:02:48.030 --> 00:02:49.253
+Mais clareza.
+
+00:02:49.253 --> 00:02:51.994
+E cada nÃºmero ligado Ã  linha que o originou.
+
+00:02:51.994 --> 00:02:53.730
+O extrato que se explica.
+
+00:02:53.730 --> 00:02:59.900
+Acesse minudencia ponto emvoltadafogueira ponto x y z. Hacklab Glina 2026.

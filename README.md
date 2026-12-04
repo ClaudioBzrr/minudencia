@@ -13,11 +13,13 @@
 
 ![Landing](docs/screenshots/landing.png)
 
-## Vídeo de demonstração
+## Vídeo de pitch
 
-[Assistir ao vídeo (1:56)](docs/video/minudencia-demo.mp4) · [roteiro, SRT e notas](docs/video/README.md)
+[Assistir ao pitch (3:00)](docs/video/minudencia-pitch.mp4) · [roteiro, legendas e notas](docs/video/pitch.md)
 
-O vídeo cobre o mês negativo da Marina, a atribuição linha a linha, a citação do assistente, a recusa a recomendações, a auditoria 144/144, o PDF, o inglês e o mobile.
+O pitch completo segue a estrutura do Hacklab — gancho, problema, solução com demo, impacto e encerramento — em linguagem de launch film: tipografia cinética, cards animados, produto em movimento, Lina em cena e transições diferentes entre os blocos.
+
+Também disponíveis: [teaser de lançamento (1:30)](docs/video/minudencia-launch.mp4) · [demo estendida (1:56)](docs/video/minudencia-demo.mp4) · [notas da demo](docs/video/README.md).
 
 ## A demo
 

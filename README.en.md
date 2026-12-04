@@ -13,11 +13,13 @@
 
 **English** · [Português](README.md)
 
-## Demo video
+## Pitch video
 
-[Watch the video (1:56)](docs/video/minudencia-demo.mp4) · [script, SRT and notes](docs/video/README.md)
+[Watch the pitch (3:00)](docs/video/minudencia-pitch.mp4) · [script, subtitles and notes](docs/video/pitch.md)
 
-The video covers Marina's negative month, line-level attribution, the assistant's citation, its refusal to give advice, the 144/144 audit, the PDF, English and mobile. Narration is in Portuguese with burned-in Portuguese captions.
+The full pitch follows the Hacklab structure — hook, problem, solution with demo, impact and closing — in launch-film language: kinetic typography, animated cards, product footage, Lina on screen and distinct transitions between sections.
+
+Also available: [launch teaser (1:30)](docs/video/minudencia-launch.mp4) · [extended demo (1:56)](docs/video/minudencia-demo.mp4) · [demo notes](docs/video/README.md).
 
 ## The demo
 
