@@ -98,7 +98,7 @@ jobs:
       contents: read
       packages: write
     env:
-      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_HOST: ${{ vars.VPS_HOST || secrets.VPS_HOST }}
       VPS_USER: ${{ vars.VPS_USER || 'root' }}
       VPS_PORT: ${{ vars.VPS_PORT || '22' }}
       VPS_APP_DIR: ${{ vars.VPS_APP_DIR || '/opt/minudencia' }}
@@ -120,7 +120,7 @@ jobs:
       - name: Validate deployment settings
         run: |
           set -e
-          test -n "${{ env.VPS_HOST }}" || { echo "Missing repository variable VPS_HOST"; exit 1; }
+          test -n "${{ env.VPS_HOST }}" || { echo "Missing VPS_HOST (repository variable or secret)"; exit 1; }
           test -n "${{ secrets.VPS_PASSWORD }}" || { echo "Missing secret VPS_PASSWORD"; exit 1; }
           test -n "${{ secrets.DB_PASSWORD }}" || { echo "Missing secret DB_PASSWORD"; exit 1; }
           test -n "${{ secrets.JWT_SECRET }}" || { echo "Missing secret JWT_SECRET"; exit 1; }
