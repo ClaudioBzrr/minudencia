@@ -4,6 +4,8 @@
 
 **Hacklab Glina 2026 · Desafio 3 — Extrato que qualquer um entende.**
 
+[![CI](https://github.com/ClaudioBzrr/minudencia/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ClaudioBzrr/minudencia/actions/workflows/ci.yml)
+
 **Português** · [English](README.en.md)
 
 > O extrato está matematicamente correto. E ainda assim o investidor não sabe se ganhou ou perdeu.

@@ -4,6 +4,8 @@
 
 **Hacklab Glina 2026 · Challenge 3 — A statement anyone can understand.**
 
+[![CI](https://github.com/ClaudioBzrr/minudencia/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ClaudioBzrr/minudencia/actions/workflows/ci.yml)
+
 > The statement is mathematically correct. And yet the investor does not know whether they gained or lost.
 > Minudência answers the three questions that matter — **how much I have, what changed and why** — in 30 seconds, with every number tied to the statement line that produced it.
 
