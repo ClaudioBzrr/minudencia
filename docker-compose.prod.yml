@@ -1,5 +1,6 @@
 # ── Prod override: Traefik TLS, tuned DB, backups ─────────────────────────
 # Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env up -d
+# Shared VPS with an existing Traefik: use docker-compose.vps.yml instead.
 services:
   traefik:
     image: traefik:v2.11

@@ -19,7 +19,7 @@ The video covers Marina's negative month, line-level attribution, the assistant'
 
 ## The demo
 
-- **Investor:** [http://localhost:5173](http://localhost:5173) → *View Marina's statement*
+- **Investor:** [https://minudencia.emvoltadafogueira.xyz](https://minudencia.emvoltadafogueira.xyz) → *View Marina's statement*
 - **Advisor:** *Enter as advisor* (Ana, Aurora) or *Bruno* (Meridiano)
 - **Manager:** *Enter as manager* (Carla, both agencies)
 - **No login, no install, no sign-up.** All data is fictional and the environment is read-only.
@@ -156,10 +156,14 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env 
 docker compose exec server npm run db:seed
 ```
 
+For the shared VPS with the existing Traefik and Cloudflare, use the GitHub
+Actions flow described in [`docs/deploy.md`](docs/deploy.md). It deploys
+`docker-compose.vps.yml`, which does not start a second Traefik.
+
 ### Tests
 
 ```bash
-# server: 103 tests (engine, services, auth, RBAC)
+# server: 106 tests (engine, services, auth, RBAC)
 docker compose exec server npm test
 
 # frontend: typecheck + build

@@ -19,7 +19,7 @@ O vídeo cobre o mês negativo da Marina, a atribuição linha a linha, a citaç
 
 ## A demo
 
-- **Investidor:** [http://localhost:5173](http://localhost:5173) → *Ver o extrato da Marina*
+- **Investidor:** [https://minudencia.emvoltadafogueira.xyz](https://minudencia.emvoltadafogueira.xyz) → *Ver o extrato da Marina*
 - **Assessor:** *Sou assessor* (Ana, Aurora) ou *Bruno* (Meridiano)
 - **Gestor:** *Sou gestor* (Carla, as duas agências)
 - **Sem login, sem instalação, sem cadastro.** Todos os dados são fictícios e o ambiente é read-only.
@@ -156,10 +156,14 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env 
 docker compose exec server npm run db:seed
 ```
 
+Para a VPS compartilhada com o Traefik existente e a Cloudflare, use o fluxo do
+GitHub Actions em [`docs/deploy.md`](docs/deploy.md). Ele publica o
+`docker-compose.vps.yml`, que não sobe um segundo Traefik.
+
 ### Testes
 
 ```bash
-# servidor: 103 testes (motor, serviços, auth, RBAC)
+# servidor: 106 testes (motor, serviços, auth, RBAC)
 docker compose exec server npm test
 
 # frontend: typecheck + build
